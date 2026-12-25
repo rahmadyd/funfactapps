@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hasJapanese } from "./japanese";
 
 export const CATEGORIES = [
   "python",
@@ -15,6 +16,7 @@ export const CATEGORIES = [
   "nosql",
   "excel",
   "ielts",
+  "ieltssentences",
   "affirmation",
   "linux",
   "git",
@@ -52,6 +54,11 @@ export const FactSchema = z.object({
   example: workedContent,
   exampleFormat: z.enum(["code", "text"]).optional(),
   codeWalkthrough: z.array(nonEmptyText).min(1).optional(),
+  japaneseExamples: z.array(z.object({
+    japanese: nonEmptyText.refine((text) => hasJapanese(text) && !/\r?\n/.test(text)),
+    romaji: nonEmptyText.refine((text) => !hasJapanese(text) && !/\r?\n/.test(text) && /[a-z]/i.test(text)),
+    label: nonEmptyText.max(36).optional(),
+  })).min(1).max(2).optional(),
   result: workedContent,
   why: nonEmptyText,
   howTo: z.array(nonEmptyText).min(1).max(8),
@@ -83,6 +90,13 @@ export function getCodeLines(example: string) {
 }
 
 export const PracticeFactSchema = FactSchema
+  .refine((fact) => fact.category !== "japanese" || (
+    fact.exampleFormat === "text" && fact.japaneseExamples?.length
+    && (fact.japaneseExamples.length === 1 || fact.japaneseExamples.every((example) => example.label))
+  ), {
+    path: ["japaneseExamples"],
+    message: "Pasangkan setiap contoh Jepang dengan romajinya dan beri label jika ada dua bentuk.",
+  })
   .refine((fact) => fact.category !== "python" || fact.exampleFormat === "code", {
     path: ["exampleFormat"],
     message: "Contoh Python harus berupa kode.",

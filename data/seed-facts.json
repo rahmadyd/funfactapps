@@ -300,45 +300,127 @@
   {
     "category": "japanese",
     "title": "は dibaca wa, bukan ha",
-    "body": "Kalau は dipakai buat menandai topik kalimat, bacanya wa. Lihat bedanya waktu huruf ini muncul sebagai bagian dari kata.",
-    "example": "こんにちは\nKonnichiwa\n\n私{わたし}は学生{がくせい}です\nWatashi wa gakusei desu",
-    "result": "Halo (selamat siang).\nSaya adalah siswa/mahasiswa.",
-    "why": "Ini adalah pengecualian sejarah dalam bahasa Jepang yang sudah menjadi standar.",
-    "howTo": [
-      "Ingat: は sebagai partikel selalu wa",
-      "Sebagai huruf dalam kata, tetap ha (misal: はし hashi = jembatan)",
-      "Tidak ada aturan khusus, hafal saja pengecualian ini"
+    "body": "Kalau は jadi penanda topik, bacanya wa. Kalau は bagian dari kata seperti はし, bacanya bisa ha.",
+    "example": "私{わたし}は学生{がくせい}です。\nWatashi wa gakusei desu.\n\nはし\nHashi",
+    "exampleFormat": "text",
+    "japaneseExamples": [
+      {
+        "label": "Partikel は",
+        "japanese": "私{わたし}は学生{がくせい}です。",
+        "romaji": "Watashi wa gakusei desu."
+      },
+      {
+        "label": "Huruf は dalam kata",
+        "japanese": "はし",
+        "romaji": "Hashi"
+      }
     ],
-    "usage": "Membaca dan menulis kalimat dasar dengan partikel yang benar."
+    "result": "**Partikel は** — Saya pelajar.\n**Huruf は dalam kata** — Jembatan.",
+    "why": "Di kalimat pertama, は menandai bahwa pembicara sedang membahas dirinya. Di contoh kedua, は bagian dari kata hashi.",
+    "howTo": [
+      "Coba baca は di kedua contoh dengan cara yang sesuai."
+    ],
+    "usage": "Pakai waktu ketemu huruf は di kalimat pendek."
   },
   {
     "category": "japanese",
-    "title": "います untuk hidup, あります untuk benda",
-    "body": "Dalam bahasa Jepang, kamu pakai います buat bilang orang atau hewan ada di suatu tempat. Untuk benda, pakai あります.",
-    "example": "猫{ねこ}がいます\nNeko ga imasu\n\n本{ほん}があります\nHon ga arimasu",
-    "result": "Ada kucing.\nAda buku.",
-    "why": "Bahasa Jepang membedakan keberadaan berdasarkan kemampuan bergerak/hidup.",
-    "howTo": [
-      "Hewan, orang, serangga: pakai います (imasu)",
-      "Benda, tanaman, barang: pakai あります (arimasu)",
-      "Ingat: i untuk hidup, a untuk benda"
+    "title": "います untuk orang atau hewan, あります untuk benda",
+    "body": "Kalau bilang ada kucing, pakai います. Kalau bilang ada buku, pakai あります.",
+    "example": "猫{ねこ}がいます。\nNeko ga imasu.\n\n本{ほん}があります。\nHon ga arimasu.",
+    "exampleFormat": "text",
+    "japaneseExamples": [
+      {
+        "label": "Hewan",
+        "japanese": "猫{ねこ}がいます。",
+        "romaji": "Neko ga imasu."
+      },
+      {
+        "label": "Benda",
+        "japanese": "本{ほん}があります。",
+        "romaji": "Hon ga arimasu."
+      }
     ],
-    "usage": "Menjelaskan apa yang ada di suatu tempat dengan tepat."
+    "result": "**Hewan** — Ada kucing.\n**Benda** — Ada buku.",
+    "why": "Di dua contoh ini yang berubah adalah kata untuk bilang ada, sesuai dengan hal yang disebut.",
+    "howTo": [
+      "Coba pilih bentuk untuk bilang ada anjing."
+    ],
+    "usage": "Pakai waktu menyebut apa yang ada di satu tempat."
   },
   {
     "category": "japanese",
-    "title": "こ、そ、あ、ど untuk penunjuk",
-    "body": "Mau nunjuk benda dalam bahasa Jepang? Pilih bentuknya dari posisi benda itu atau pakai ど kalau kamu lagi bertanya.",
-    "example": "これ (kore) = ini (dekat saya)\nそれ (sore) = itu (dekat kamu)\nあれ (are) = itu (jauh dari kita)\nどれ (dore) = yang mana?\n\n私{わたし}の本{ほん}はこれです\nWatashi no hon wa kore desu",
-    "result": "Ini (dekat saya), itu (dekat kamu), itu (jauh), yang mana?\nBuku saya adalah ini.",
-    "why": "Sistem ini membantu komunikasi spasial yang jelas tanpa menunjuk langsung.",
-    "howTo": [
-      "こ (ko): dekat saya (kore = benda ini, koko = tempat ini)",
-      "そ (so): dekat kamu (sore = benda itu, soko = tempat itu)",
-      "あ (a): jauh (are = benda itu jauh, asoko = tempat itu jauh)",
-      "ど (do): tanya (dore = yang mana, doko = di mana)"
+    "title": "これ atau それ? Lihat bendanya dekat siapa",
+    "body": "Pakai これ untuk benda dekat kamu yang lagi bicara. Pakai それ untuk benda dekat orang yang kamu ajak bicara.",
+    "example": "これは本{ほん}です。\nKore wa hon desu.\n\nそれは本{ほん}です。\nSore wa hon desu.",
+    "exampleFormat": "text",
+    "japaneseExamples": [
+      {
+        "label": "Dekat pembicara",
+        "japanese": "これは本{ほん}です。",
+        "romaji": "Kore wa hon desu."
+      },
+      {
+        "label": "Dekat lawan bicara",
+        "japanese": "それは本{ほん}です。",
+        "romaji": "Sore wa hon desu."
+      }
     ],
-    "usage": "Bertanya dan menunjukkan benda dalam percakapan sehari-hari."
+    "result": "**Dekat pembicara** — Ini buku.\n**Dekat lawan bicara** — Itu buku.",
+    "why": "Posisi bukunya menentukan kata tunjuk di awal kalimat.",
+    "howTo": [
+      "Pilih kata yang pas kalau bukunya ada di tangan temanmu."
+    ],
+    "usage": "Pakai waktu menunjuk barang saat ngobrol."
+  },
+  {
+    "category": "japanese",
+    "title": "Baca buku atau nggak baca buku?",
+    "body": "読む berarti membaca. Bentuk よまない berarti tidak membaca.",
+    "example": "本{ほん}を読{よ}む。\nHon o yomu.\n\n本{ほん}を読{よ}まない。\nHon o yomanai.",
+    "exampleFormat": "text",
+    "japaneseExamples": [
+      {
+        "label": "Positif",
+        "japanese": "本{ほん}を読{よ}む。",
+        "romaji": "Hon o yomu."
+      },
+      {
+        "label": "Negatif",
+        "japanese": "本{ほん}を読{よ}まない。",
+        "romaji": "Hon o yomanai."
+      }
+    ],
+    "result": "**Positif** — Membaca buku.\n**Negatif** — Tidak membaca buku.",
+    "why": "Untuk kata ini, akhir む berubah jadi ま sebelum ditambah ない. Bagian 本を tetap sama.",
+    "howTo": [
+      "Coba baca yomu dan yomanai pelan-pelan."
+    ],
+    "usage": "Pakai saat latihan bentuk biasa positif dan negatif dalam percakapan santai."
+  },
+  {
+    "category": "japanese",
+    "title": "Satu buku dan dua buku",
+    "body": "Kata 本 berarti buku. Untuk menyebut jumlahnya, pakai angka dan penghitung 冊.",
+    "example": "本{ほん}が一冊{いっさつ}あります。\nHon ga issatsu arimasu.\n\n本{ほん}が二冊{にさつ}あります。\nHon ga nisatsu arimasu.",
+    "exampleFormat": "text",
+    "japaneseExamples": [
+      {
+        "label": "Satu buku",
+        "japanese": "本{ほん}が一冊{いっさつ}あります。",
+        "romaji": "Hon ga issatsu arimasu."
+      },
+      {
+        "label": "Dua buku",
+        "japanese": "本{ほん}が二冊{にさつ}あります。",
+        "romaji": "Hon ga nisatsu arimasu."
+      }
+    ],
+    "result": "**Satu buku** — Ada satu buku.\n**Dua buku** — Ada dua buku.",
+    "why": "Kata 本 tetap sama. Bagian 一冊 atau 二冊 yang memberi tahu berapa banyak bukunya.",
+    "howTo": [
+      "Tunjuk satu atau dua buku, lalu baca contoh yang sesuai."
+    ],
+    "usage": "Pakai saat menyebut jumlah buku atau benda berjilid."
   },
   {
     "category": "machinelearning",
@@ -2036,5 +2118,135 @@
       "Coba ucapkan kalimatnya sekali seperti lagi pesan di kasir."
     ],
     "usage": "Pakai saat mau pesan teh hangat di kafe."
+  },
+  {
+    "category": "ieltssentences",
+    "title": "Kenalin isi grafik",
+    "body": "Academic Writing Task 1. Pakai ini di awal untuk menyebut apa yang ditampilkan grafik.",
+    "example": "**The chart shows** how many people visited the city library each month.",
+    "exampleFormat": "text",
+    "result": "Grafik itu menunjukkan berapa banyak orang yang mengunjungi perpustakaan kota setiap bulan.",
+    "why": "Bagian the chart shows langsung memberi tahu pembaca topik grafiknya.",
+    "howTo": [
+      "Ganti pengunjung perpustakaan dengan hal lain yang diukur grafikmu."
+    ],
+    "usage": "Pakai buat memperkenalkan topik grafik."
+  },
+  {
+    "category": "ieltssentences",
+    "title": "Sebut pola besarnya dulu",
+    "body": "Academic Writing Task 1. Pakai ini saat mau merangkum tren utama tanpa menyebut semua angkanya.",
+    "example": "**Overall**, the number of bus passengers increased over the period.",
+    "exampleFormat": "text",
+    "result": "Secara keseluruhan, jumlah penumpang bus meningkat selama periode itu.",
+    "why": "Overall membuka gambaran besar sebelum kamu membahas detail.",
+    "howTo": [
+      "Ganti increased dengan decreased kalau arah trennya turun."
+    ],
+    "usage": "Pakai buat bagian ringkasan tren utama."
+  },
+  {
+    "category": "ieltssentences",
+    "title": "Jelasin angka awal dan angka akhir",
+    "body": "Academic Writing Task 1. Pakai pola ini ketika kamu tahu nilai awal dan akhir dari satu perubahan.",
+    "example": "The number of visitors rose **from 200 to 350** between January and June.",
+    "exampleFormat": "text",
+    "result": "Jumlah pengunjung naik dari 200 menjadi 350 antara Januari dan Juni.",
+    "why": "From mengenalkan angka awal. To mengenalkan angka akhirnya.",
+    "howTo": [
+      "Coba ganti dua angka itu dengan 100 dan 150."
+    ],
+    "usage": "Pakai untuk menjelaskan perubahan jumlah pada rentang waktu tertentu."
+  },
+  {
+    "category": "ieltssentences",
+    "title": "Bandingin dua angka dalam satu kalimat",
+    "body": "Academic Writing Task 1. Pakai ini untuk membandingkan dua angka yang bisa langsung disejajarkan.",
+    "example": "In May, the museum received 700 visitors, **compared with** 500 at the gallery.",
+    "exampleFormat": "text",
+    "result": "Pada bulan Mei, museum menerima 700 pengunjung, dibandingkan dengan 500 pengunjung di galeri.",
+    "why": "Compared with menghubungkan dua angka yang kamu bandingkan.",
+    "howTo": [
+      "Coba ganti tempatnya dengan dua tempat yang kamu kenal."
+    ],
+    "usage": "Pakai saat kedua angka memakai ukuran dan konteks waktu yang sama."
+  },
+  {
+    "category": "ieltssentences",
+    "title": "Nyatakan pendapatmu dengan jelas",
+    "body": "Writing Task 2. Pakai ini saat pertanyaan meminta pendapatmu.",
+    "example": "**In my view**, cities should invest more in public transport.",
+    "exampleFormat": "text",
+    "result": "Menurut saya, kota-kota sebaiknya lebih banyak berinvestasi pada transportasi umum.",
+    "why": "In my view memberi tanda bahwa ini pendapatmu.",
+    "howTo": [
+      "Ganti usulnya dengan perubahan yang ingin kamu lihat di kotamu."
+    ],
+    "usage": "Pakai saat perlu memperjelas posisi dalam esai pendapat."
+  },
+  {
+    "category": "ieltssentences",
+    "title": "Kasih satu alasan buat pendapatmu",
+    "body": "Writing Task 2. Pakai ini setelah kamu menyebut pendapat yang ingin kamu jelaskan.",
+    "example": "**One reason is that** reliable buses can make it easier for people to get to work.",
+    "exampleFormat": "text",
+    "result": "Salah satu alasannya adalah bus yang bisa diandalkan dapat memudahkan orang berangkat kerja.",
+    "why": "One reason is that membantu pembaca mengenali alasan yang mendukung poin tadi.",
+    "howTo": [
+      "Tulis satu alasan pendek untuk pendapatmu sendiri."
+    ],
+    "usage": "Pakai untuk mulai menjelaskan alasan di paragraf utama."
+  },
+  {
+    "category": "ieltssentences",
+    "title": "Masukin contoh yang nyambung",
+    "body": "Writing Task 2. Pakai ini setelah menyebut manfaat umum dan mau memberi contoh yang konkret.",
+    "example": "**For example**, a student can use a free online course to practise a new skill.",
+    "exampleFormat": "text",
+    "result": "Misalnya, seorang siswa bisa memakai kursus online gratis untuk melatih keterampilan baru.",
+    "why": "For example menandai bahwa kalimat ini memberi contoh, jadi kaitkan dengan gagasan sebelumnya.",
+    "howTo": [
+      "Coba ganti kursus online dengan contoh lain yang masih mendukung gagasan awal."
+    ],
+    "usage": "Pakai saat satu contoh nyata bisa membantu menjelaskan poinmu."
+  },
+  {
+    "category": "ieltssentences",
+    "title": "Tunjukkan perbedaan dua hal",
+    "body": "Writing Task 2. Pakai ini saat kamu mau menunjukkan bahwa satu hal berlaku berbeda untuk hal lain.",
+    "example": "Working from home can save travel time, **whereas** working in an office may make it easier to ask colleagues for help.",
+    "exampleFormat": "text",
+    "result": "Kerja dari rumah bisa menghemat waktu perjalanan, sedangkan kerja di kantor bisa memudahkan kita minta bantuan rekan kerja.",
+    "why": "Whereas menghubungkan dua gagasan yang sedang kamu bandingkan.",
+    "howTo": [
+      "Coba pakai whereas buat membandingkan belajar sendiri dan belajar bareng teman."
+    ],
+    "usage": "Pakai saat menjelaskan dua sisi dalam satu kalimat."
+  },
+  {
+    "category": "ieltssentences",
+    "title": "Jawab soal kebiasaan dengan satu detail",
+    "body": "IELTS Speaking. Pakai ini saat ditanya apa yang biasa kamu lakukan di waktu luang.",
+    "example": "I **usually** go for a short walk after dinner.",
+    "exampleFormat": "text",
+    "result": "Aku biasanya jalan kaki sebentar setelah makan malam.",
+    "why": "Usually menunjukkan kebiasaan. After dinner menambah satu detail waktu.",
+    "howTo": [
+      "Ganti go for a short walk dengan kebiasaanmu sendiri."
+    ],
+    "usage": "Pakai saat menjawab pertanyaan singkat tentang rutinitas."
+  },
+  {
+    "category": "ieltssentences",
+    "title": "Mulai cerita dari kapan kejadiannya",
+    "body": "IELTS Speaking. Pakai ini kalau diminta cerita pengalaman dan bingung mulai dari mana.",
+    "example": "**Last year**, I went on a short trip with my family.",
+    "exampleFormat": "text",
+    "result": "Tahun lalu, aku pergi liburan singkat bersama keluargaku.",
+    "why": "Menyebut waktu di awal memberi pendengar pegangan sebelum kamu menambah detail cerita.",
+    "howTo": [
+      "Ganti last year dengan waktu yang cocok dengan pengalamanmu sendiri."
+    ],
+    "usage": "Pakai untuk membuka cerita pengalaman dengan satu detail yang gampang diingat."
   }
 ]

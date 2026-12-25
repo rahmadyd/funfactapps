@@ -107,30 +107,6 @@
   }
 }
 
-/* Furigana styling for Japanese text */
-.furigana-container {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  vertical-align: baseline;
-  line-height: 1;
-  margin: 0 1px;
-}
-
-.furigana-text {
-  font-size: 0.65em;
-  color: #71717a;
-  line-height: 1;
-  margin-bottom: 2px;
-  font-family: "Hiragino Kaku Gothic Pro", "Meiryo", sans-serif;
-}
-
-.kanji-text {
-  font-size: 1.05em;
-  line-height: 1.1;
-  font-family: "Hiragino Mincho Pro", "MS Mincho", serif;
-}
-
 /* Animations — will be disabled by reduced-motion */
 @keyframes fadeInSlide {
   from {

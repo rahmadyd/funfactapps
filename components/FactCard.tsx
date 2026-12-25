@@ -1,6 +1,7 @@
 "use client";
 
 import { categoryUsesCode, getCodeLines, hasCodeExample, type Fact } from "@/lib/schema";
+import { readLegacyJapaneseExamples } from "@/lib/japanese";
 import { saveFavorite, removeFavorite, getFavorites } from "@/lib/storage";
 import { useState, useEffect } from "react";
 
@@ -14,6 +15,11 @@ interface FactCardProps {
 }
 
 const categoryMeta: Record<string, { name: string; tagClass: string; dotClass: string }> = {
+  ieltssentences: {
+    name: "Kalimat IELTS",
+    tagClass: "bg-amber-50 text-amber-800 border-amber-200/60",
+    dotClass: "bg-amber-500",
+  },
   everydayenglish: {
     name: "Inggris Sehari-hari",
     tagClass: "bg-emerald-50 text-emerald-800 border-emerald-200/60",
@@ -170,7 +176,7 @@ function renderWithFurigana(text: string): React.ReactNode {
 
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
-  const regex = /(\[[^\]]+\]\{[^}]+\}|[^\[]\{[^}]+\})/g;
+  const regex = /(?:\[([\u3400-\u9fff々〇]+)\]|([\u3400-\u9fff々〇]+))\{([^}]+)\}/g;
   let match;
 
   while ((match = regex.exec(text)) !== null) {
@@ -178,34 +184,11 @@ function renderWithFurigana(text: string): React.ReactNode {
       parts.push(text.substring(lastIndex, match.index));
     }
 
-    const matchText = match[0];
-    let kanji = '';
-    let hiragana = '';
-
-    if (matchText.startsWith('[')) {
-      const kanjiMatch = matchText.match(/\[([^\]]+)\]\{([^}]+)\}/);
-      if (kanjiMatch) {
-        kanji = kanjiMatch[1];
-        hiragana = kanjiMatch[2];
-      }
-    } else {
-      const kanjiMatch = matchText.match(/([^\{]+)\{([^}]+)\}/);
-      if (kanjiMatch) {
-        kanji = kanjiMatch[1];
-        hiragana = kanjiMatch[2];
-      }
-    }
-
-    if (kanji && hiragana) {
-      parts.push(
-        <span key={match.index} className="furigana-container">
-          <span className="furigana-text">{hiragana}</span>
-          <span className="kanji-text">{kanji}</span>
-        </span>
-      );
-    } else {
-      parts.push(matchText);
-    }
+    parts.push(
+      <ruby key={match.index}>
+        {match[1] ?? match[2]}<rt className="text-zinc-600 dark:text-zinc-300">{match[3]}</rt>
+      </ruby>
+    );
 
     lastIndex = regex.lastIndex;
   }
@@ -282,7 +265,8 @@ function formatScannableStep(step: string): React.ReactNode {
 function renderFormattedExample(
   example: string,
   category: string,
-  isCodeExample: boolean
+  isCodeExample: boolean,
+  japaneseExamples?: Fact["japaneseExamples"]
 ): React.ReactNode {
   if (isCodeExample) {
     return (
@@ -294,25 +278,29 @@ function renderFormattedExample(
 
   // Japanese with furigana/romaji
   if (category === "japanese") {
-    const lines = example.split("\n").map((l) => l.trim()).filter(Boolean);
-    const japaneseLine = lines[0] || example;
-    const romajiLine = lines.slice(1).join("\n");
+    const pairs = japaneseExamples ?? readLegacyJapaneseExamples(example);
+    if (!pairs.length) return <p className="whitespace-pre-line">{example}</p>;
     return (
-      <div className="space-y-3 py-1">
-        <div className="text-lg sm:text-2xl font-japanese text-zinc-950 dark:text-zinc-50 leading-loose">
-          {renderWithFurigana(japaneseLine)}
-        </div>
-        {romajiLine && (
-          <div className="pt-2 border-t border-rose-100/80 dark:border-rose-900/30 flex items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-100/80 dark:bg-rose-900/40 text-rose-800 dark:text-rose-300">
-              Romaji
-            </span>
-            <span className="text-xs sm:text-sm font-mono text-zinc-700 dark:text-zinc-300">
-              {romajiLine}
-            </span>
-          </div>
-        )}
-      </div>
+      <ul className="divide-y divide-zinc-200 dark:divide-zinc-700">
+        {pairs.map((pair, index) => (
+          <li key={index} className="py-3 first:pt-0 last:pb-0">
+            {(pair.label || pairs.length > 1) && (
+              <p className="mb-1 text-sm font-semibold text-zinc-700 dark:text-zinc-200">
+                {pair.label ?? `Contoh ${index + 1}`}
+              </p>
+            )}
+            <p lang="ja" className="text-xl sm:text-2xl font-japanese leading-loose text-zinc-950 dark:text-zinc-50">
+              {renderWithFurigana(pair.japanese)}
+            </p>
+            {pair.romaji && (
+              <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">
+                <span className="mr-2 text-xs font-semibold">Romaji</span>
+                <span lang="ja-Latn">{pair.romaji}</span>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
     );
   }
 
@@ -566,7 +554,7 @@ export default function FactCard({
 
   const isCodeExample = hasCodeExample(fact);
   const isInterview = fact.category === "interview";
-  const isEverydayEnglish = fact.category === "everydayenglish";
+  const isEnglishPhrase = fact.category === "everydayenglish" || fact.category === "ieltssentences";
   const codeLines = isCodeExample ? getCodeLines(fact.example) : [];
 
   const getExampleHeader = () => {
@@ -591,7 +579,7 @@ export default function FactCard({
       case "confidence": return "Latihan yang bisa kamu coba";
       case "interview": return "Pertanyaan interview";
       case "ielts": case "toefl": return "Contoh atau latihan";
-      case "everydayenglish": return "Kalimat yang bisa kamu pakai";
+      case "everydayenglish": case "ieltssentences": return "Kalimat yang bisa kamu pakai";
       case "javascript": return "Kode JavaScript / TypeScript";
       case "htmlcss": return "Markup HTML & CSS";
       case "dsa": return "Pseudocode / Algoritma";
@@ -606,7 +594,7 @@ export default function FactCard({
     switch (fact.category) {
       case "ielts": case "toefl": return "Jawaban dan alasannya";
       case "japanese": return "Artinya";
-      case "everydayenglish": return "Artinya";
+      case "everydayenglish": case "ieltssentences": return "Artinya";
       case "affirmation": return "Langkah kecil berikutnya";
       case "publicspeaking": return "Apa bedanya?";
       case "confidence": return "Coba perhatikan";
@@ -714,7 +702,7 @@ export default function FactCard({
       </h2>
 
       {/* Inti kartu */}
-      {!isEverydayEnglish && (
+      {!isEnglishPhrase && (
         <div className="mb-5 p-4 sm:p-5 bg-gradient-to-br from-amber-50/50 via-zinc-50 to-amber-50/20 dark:from-amber-950/20 dark:via-zinc-900 dark:to-amber-950/10 border border-amber-200/70 dark:border-amber-800/40 rounded-2xl shadow-xs">
           <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
             <span className="flex items-center justify-center w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-xs shadow-xs">💡</span>
@@ -750,11 +738,11 @@ export default function FactCard({
           )}
         </div>
         <div className="p-4 sm:p-5">
-          {isEverydayEnglish && (
+          {isEnglishPhrase && (
             <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{formatInlineMarkdown(fact.body)}</p>
           )}
-          <div lang={isEverydayEnglish ? "en" : undefined}>
-            {renderFormattedExample(fact.example, fact.category, isCodeExample)}
+          <div lang={isEnglishPhrase ? "en" : undefined}>
+            {renderFormattedExample(fact.example, fact.category, isCodeExample, fact.japaneseExamples)}
           </div>
         </div>
         {isCodeExample && (
@@ -813,7 +801,7 @@ export default function FactCard({
           >
             <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm">
               <span className="text-base group-hover:scale-110 transition-transform">👁️</span>
-              <span>{isInterview ? "Lihat contoh jawaban" : isEverydayEnglish ? "Lihat artinya" : "Lihat hasilnya"}</span>
+              <span>{isInterview ? "Lihat contoh jawaban" : isEnglishPhrase ? "Lihat artinya" : "Lihat hasilnya"}</span>
             </div>
           </button>
         )}

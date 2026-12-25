@@ -79,7 +79,8 @@ export const japaneseSubtopics = [
   "angka dan waktu (1-10, jam, hari)",
   "sapaan dan ucapan sehari-hari",
   "kosakata makanan dan minuman",
-  "kosakata tempat dan arah"
+  "kosakata tempat dan arah",
+  "satu buku dan dua buku dengan penghitung 冊"
 ];
 
 export const machinelearningSubtopics = [
@@ -168,6 +169,19 @@ export const excelSubtopics = [
   "Absolute reference ($A$1) vs Relative reference saat copy formula",
   "TEXTSPLIT, TEXTJOIN, dan CONCAT untuk manipulasi teks admin",
   "Pivot Table & Slicer untuk ringkasan laporan omset sekejap"
+];
+
+export const ieltsSentenceSubtopics = [
+  "Academic Writing Task 1: mengenalkan isi grafik dengan satu kalimat",
+  "Academic Writing Task 1: merangkum pola utama dengan overall",
+  "Academic Writing Task 1: menyebut perubahan dari satu angka ke angka lain",
+  "Academic Writing Task 1: membandingkan dua angka di grafik",
+  "Writing Task 2: menyampaikan pendapat dengan jelas",
+  "Writing Task 2: memberi satu alasan yang mendukung pendapat",
+  "Writing Task 2: menghubungkan satu contoh dengan gagasan sebelumnya",
+  "Writing Task 2: menunjukkan perbedaan antara dua gagasan",
+  "Speaking: menjawab pertanyaan tentang kebiasaan dengan satu detail",
+  "Speaking: membuka cerita pengalaman dengan menyebut waktu kejadiannya",
 ];
 
 export const ieltsSubtopics = [
@@ -441,6 +455,8 @@ export function getRandomSubtopic(category: Category): string {
       return excelSubtopics[Math.floor(Math.random() * excelSubtopics.length)];
     case "ielts":
       return ieltsSubtopics[Math.floor(Math.random() * ieltsSubtopics.length)];
+    case "ieltssentences":
+      return ieltsSentenceSubtopics[Math.floor(Math.random() * ieltsSentenceSubtopics.length)];
     case "affirmation":
       return affirmationSubtopics[Math.floor(Math.random() * affirmationSubtopics.length)];
     case "linux":
@@ -506,7 +522,7 @@ Skema JSON:
   "body": string,
   "example": string,
   "exampleFormat": "code" atau "text",
-${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris jika exampleFormat code,\n' : ""}  "result": string,
+${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris jika exampleFormat code,\n' : ""}${category === "japanese" ? '  "japaneseExamples": array objek { japanese: string, romaji: string, label: string (wajib untuk dua contoh) },\n' : ""}  "result": string,
   "why": string,
   "howTo": array berisi 1-4 string,
   "usage": string,
@@ -520,7 +536,7 @@ ${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris 
     everydayenglish: "Buat satu kartu percakapan Inggris Sehari-hari untuk pemula. Di body, gambarkan satu situasi nyata dalam satu kalimat Indonesia. Pakai exampleFormat text. Di example, tulis tepat satu kalimat Inggris yang pendek, wajar diucapkan, dan bisa langsung dipakai dalam situasi tadi. Di result, tulis hanya arti kalimat itu dalam bahasa Indonesia yang natural. Di why, jelaskan dengan singkat kapan ungkapannya terasa pas. Di howTo, beri satu latihan kecil, misalnya ucapkan kalimatnya sekali. Hindari dialog, daftar variasi, soal ujian, atau uraian grammar panjang.",
     toefl: "Buat latihan berbahasa Inggris yang sesuai subtopik TOEFL. Untuk kosakata dan grammar, beri kalimat dengan satu bagian yang perlu dipahami atau diperbaiki. Untuk Reading atau Listening, beri kutipan atau transkrip singkat dan satu pertanyaan. Untuk Speaking atau Writing, beri situasi dan satu tugas singkat. Result berisi jawaban atau respons contoh dalam bahasa yang sesuai, lalu alasan dalam bahasa Indonesia. Terjemahkan bila membantu.",
     design: "Ini kategori Ilustrasi Digital untuk pemula, mencakup gambar raster dan vektor. Pakai exampleFormat text. Pilih satu teknik dan satu objek sederhana yang bisa langsung digambar, seperti daun, gelas, wajah, atau karakter kecil. Misalnya atur pegangan kurva vektor, atur layer sketsa dan garis bersih, atau tentukan sisi gelap dari arah cahaya. Jelaskan istilah baru dengan kata sehari-hari. Di result, ceritakan perubahan yang bisa dilihat pada gambar. Di howTo, beri satu atau dua langkah kecil untuk dicoba di aplikasi gambar apa pun yang mendukung teknik itu. Fokus pada menggambar, hindari poster, logo, kemasan, tipografi, dan layout cetak.",
-    japanese: "Gunakan kosakata dan pola kalimat level pemula JLPT N5. Tulis exampleFormat text. Baris pertama example berisi kata atau kalimat Jepang dengan bacaan kanji memakai format kanji{hiragana}, misalnya 学生{がくせい}. Baris kedua berisi romaji yang sesuai. Result berisi arti bahasa Indonesia dan, bila relevan, fungsi pola yang diperkenalkan.",
+    japanese: "Pakai bahasa Jepang pemula JLPT N5, satu pola per kartu. Pakai exampleFormat text. Isi japaneseExamples dengan satu contoh pendek, atau dua jika benar-benar membandingkan bentuk. Setiap objek punya japanese berisi satu bentuk Jepang dengan furigana kanji{hiragana}, misalnya 学生{がくせい}, dan romaji yang hanya berisi cara baca bentuk itu dengan huruf Latin. Kalau ada dua bentuk, beri label singkat dalam bahasa Indonesia, misalnya Positif dan Negatif untuk bentuk nai, atau Satu buku dan Dua buku untuk penghitung. Untuk jumlah, gunakan angka dan kata penghitung yang sesuai. Salin pasangan yang sama ke example, satu baris Jepang lalu satu baris romaji per pasangan. Isi result dengan satu arti per contoh, urut dan gunakan label yang sama jika ada dua. Taruh catatan tambahan pendek di why. Isi howTo dengan satu hal kecil yang bisa dicoba.",
     machinelearning: "Fokus pada pilihan model, data, atau evaluasi. Beri dataset mini, perbandingan hasil eksperimen, atau pseudocode sesuai subtopik. Jelaskan hasil yang bisa disimpulkan dari contoh dan satu batasannya. Jangan mengklaim akurasi atau keunggulan yang tidak ditunjukkan contoh.",
     react: "Pusatkan kartu pada perilaku React seperti render, props, state, Hooks, atau boundaries. Beri potongan komponen yang relevan dan jelaskan aksi pengguna serta hasil render. Gunakan skenario untuk konsep arsitektur. Sebutkan versi atau mode React jika perilakunya bergantung pada itu.",
     nodejs: "Fokus pada perilaku runtime Node.js, modul bawaan, I/O, atau tooling ekosistem. Beri cuplikan runtime atau urutan operasi yang bisa ditelusuri. Sebutkan konteks modul dan versi jika memengaruhi hasil, terutama untuk event loop dan sistem modul.",
@@ -528,6 +544,7 @@ ${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris 
     nosql: "Fokus pada pemodelan dokumen, key-value, partisi, atau konsistensi. Sebut mesin atau model penyimpanan yang dipakai. Beri dokumen, operasi, atau skenario mini dan jelaskan konsekuensi untuk pembacaan, penulisan, atau penyimpanan.",
     excel: "Fokus pada pekerjaan admin. Untuk rumus, cantumkan sel dan nilai masukan, rumus, lalu nilai hasil. Untuk fitur seperti PivotTable, beri tabel mini dan tindakan yang dilakukan, lalu jelaskan perubahan di lembar kerja. Sebut versi atau pemisah argumen bila relevan.",
     ielts: "Buat satu latihan IELTS sesuai bagian ujian. Untuk True/False/Not Given, beri paragraf dan satu pernyataan, lalu jawab dengan bukti dari teks atau jelaskan informasi spesifik yang tidak tersedia. Untuk Listening, beri transkrip dan satu soal. Untuk Writing atau Speaking, beri tugas singkat dan model jawaban atau satu perbaikan dengan alasan. Jangan menebak band dari satu frasa.",
+    ieltssentences: "Buat satu kartu kalimat IELTS untuk pembaca yang belum tahu levelnya. Di body, sebut bagian yang sesuai seperti Academic Writing Task 1, Writing Task 2, atau Speaking, lalu jelaskan kapan memakai kalimatnya dalam satu kalimat pendek. Pakai exampleFormat text. Di example, tulis tepat satu kalimat Inggris utuh dan natural yang memperlihatkan pilihan kata atau satu pola dalam konteks. Kamu boleh menebalkan satu frasa pendek dengan **. Di result, beri artinya saja dalam bahasa Indonesia yang natural. Di why, jelaskan fungsi frasa itu dengan satu kalimat singkat. Di howTo, beri satu hal kecil yang bisa dicoba, misalnya ganti satu detail. Gunakan contoh orisinal dengan angka fiktif jika perlu. Lewati skor band, penilaian level, soal ujian, daftar sinonim, dan templat esai panjang.",
     affirmation: "Fokus pada satu kalimat pengingat diri yang realistis untuk situasi belajar atau kerja. Di example, beri situasi dan kalimat yang bisa dipakai. Di result, beri refleksi singkat atau langkah kecil yang bisa dipilih setelahnya. Jangan janjikan perubahan emosi atau manfaat kesehatan.",
     linux: "Fokus pada perilaku shell atau sistem Linux, misalnya file, proses, izin, dan log. Beri perintah ringkas serta kondisi awal yang menentukan hasil. Untuk operasi yang mengubah data atau layanan, gunakan contoh di lingkungan uji dan sebutkan dampaknya.",
     git: "Fokus pada riwayat, branch, commit, dan kolaborasi Git atau GitHub. Beri keadaan repo awal dan perintah atau skenario. Hasil menjelaskan perubahan riwayat, status, atau alur review. Bila riwayat atau berkas berubah, jelaskan dampaknya pada contoh repo uji.",
