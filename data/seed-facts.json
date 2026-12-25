@@ -1135,8 +1135,8 @@
     "body": "Cukup mulai dari kegiatanmu sekarang dan satu pengalaman yang nyambung ke posisi ini.",
     "example": "Di awal interview, pewawancara bertanya, “Boleh ceritakan sedikit tentang diri kamu?”",
     "exampleFormat": "text",
-    "result": "“Saya baru lulus dan sering bantu mengurus data di organisasi kampus. Salah satu tugas saya merapikan daftar peserta di Excel. Saya tertarik melanjutkan pengalaman itu di posisi admin ini.”",
-    "why": "Jawaban ini memberi gambaran singkat tentang siapa kamu, apa yang pernah kamu kerjakan, dan kenapa itu nyambung ke posisi yang kamu lamar.",
+    "result": "“Saya lagi belajar bikin alat sederhana pakai AI. Salah satu latihan saya adalah mencoba alat untuk merangkum catatan. Saya suka bagian mengecek apakah ringkasannya masih sesuai dengan isi catatan.”",
+    "why": "Pewawancara langsung tahu kamu lagi belajar apa. Satu contoh cukup untuk membuka obrolan lebih lanjut.",
     "howTo": [
       "Baca jawabannya dulu dan pilih satu pengalamanmu sendiri.",
       "Kalau siap, coba ucapkan kalimat pertamanya dengan versimu."
@@ -1147,15 +1147,29 @@
     "category": "interview",
     "title": "Kenapa kamu tertarik sama posisi ini?",
     "body": "Ambil satu bagian dari lowongannya yang memang menarik buat kamu. Hubungkan dengan hal yang pernah kamu coba.",
-    "example": "Pewawancara bertanya, “Apa yang bikin kamu tertarik dengan posisi ini?”",
+    "example": "Pewawancara bertanya, “Apa yang bikin kamu tertarik jadi AI Engineer?”",
     "exampleFormat": "text",
-    "result": "“Saya tertarik dengan bagian rekap data. Waktu mengurus kegiatan kampus, saya suka merapikan data pendaftaran supaya tim gampang melihat siapa yang sudah konfirmasi.”",
+    "result": "“Saya tertarik melihat kapan AI benar-benar bisa membantu. Waktu coba alat yang merangkum catatan, saya lihat sebagian ringkasannya membantu, tapi ada juga poin penting yang kelewat. Saya jadi pengin belajar bikin hasil yang lebih bisa diandalkan.”",
     "why": "Kamu menyebut bagian pekerjaan yang jelas dan memberi contoh kenapa pekerjaan itu menarik buatmu.",
     "howTo": [
       "Pilih satu tugas dari deskripsi lowongan.",
       "Coba sambung dengan satu pengalaman atau kegiatan yang benar-benar pernah kamu lakukan."
     ],
     "usage": "Pakai saat ditanya alasan melamar."
+  },
+  {
+    "category": "interview",
+    "title": "Gimana cara cerita proyek kecil biar gampang diikuti?",
+    "body": "Mulai dari masalahnya, lanjut ke bagian yang kamu kerjakan, lalu tutup dengan apa yang kamu pelajari.",
+    "example": "Pewawancara bertanya, “Bisa ceritain satu proyek AI yang pernah kamu coba?”",
+    "exampleFormat": "text",
+    "result": "“Saya coba bikin alat buat merangkum catatan rapat. Bagian yang saya kerjakan adalah mencoba beberapa catatan dan membandingkan ringkasannya dengan catatan asli. Saya nemu satu tugas penting yang kelewat, jadi saya tahu hasilnya masih perlu dicek.”",
+    "why": "Ceritanya jelas dari awal. Pewawancara tahu alatnya buat apa, kamu mengerjakan bagian mana, dan apa yang kamu temukan.",
+    "howTo": [
+      "Tulis tiga potongan pendek dari proyekmu: tujuannya, bagianmu, dan yang kamu pelajari.",
+      "Coba ucapkan satu kalimat pembuka yang bisa dimengerti teman di luar bidang AI."
+    ],
+    "usage": "Pakai saat pewawancara minta kamu cerita tentang proyek belajar, tugas kuliah, atau hal yang kamu coba sendiri."
   },
   {
     "category": "interview",
@@ -1203,13 +1217,13 @@
     "category": "interview",
     "title": "Kalau belum pernah pakai alat yang disebut interviewer",
     "body": "Sebut apa yang belum pernah kamu pakai. Kalau ada pengalaman yang mirip, ceritakan apa yang sudah bisa kamu lakukan.",
-    "example": "Pewawancara bertanya, “Sudah pernah pakai software pencatatan stok?”",
+    "example": "Pewawancara bertanya, “Kamu pernah pakai alat AI yang dipakai tim kami?” Kamu belum pernah dengar nama alatnya.",
     "exampleFormat": "text",
-    "result": "“Untuk software stok, saya belum pernah. Saya pernah bikin catatan barang masuk dan keluar di Excel. Kalau ada alur yang dipakai tim, saya bisa mulai dengan mempelajari cara input dan cek datanya.”",
-    "why": "Kamu menunjukkan pengalaman yang memang kamu punya dan cara kamu akan mulai belajar alat yang baru.",
+    "result": "“Saya belum pernah pakai alat itu. Boleh tahu biasanya tim memakainya buat apa? Kalau ada contoh sederhana yang bisa saya pelajari, saya mau mulai dari situ.”",
+    "why": "Jawaban ini jelas soal apa yang belum kamu coba dan apa langkah pertamamu untuk belajar.",
     "howTo": [
       "Tulis satu alat yang belum kamu kuasai.",
-      "Cari satu kegiatan mirip yang pernah kamu kerjakan, lalu coba sambungkan dalam satu kalimat."
+      "Coba ucapkan satu kalimat tentang apa yang ingin kamu pelajari dulu."
     ],
     "usage": "Pakai kalau pewawancara menanyakan alat atau proses yang belum pernah kamu coba."
   },
@@ -1247,7 +1261,7 @@
     "body": "Siapkan satu pertanyaan yang memang pengin kamu tahu. Bisa soal pekerjaan sehari-hari atau tahap setelah interview.",
     "example": "Di akhir obrolan, pewawancara bertanya, “Ada yang mau ditanyakan?”",
     "exampleFormat": "text",
-    "result": "“Ada. Untuk orang yang baru mulai di posisi ini, biasanya tugas apa yang jadi fokus di minggu-minggu pertama?”",
+    "result": "“Ada. Saya ingin tahu, waktu AI Engineer baru bergabung di tim ini, biasanya tugas pertamanya seperti apa?”",
     "why": "Pertanyaan ini membantumu membayangkan awal bekerja di posisi itu.",
     "howTo": [
       "Pilih satu hal soal pekerjaan yang belum jelas.",

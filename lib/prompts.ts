@@ -372,12 +372,13 @@ export const confidenceSubtopics = [
 ];
 
 export const interviewSubtopics = [
-  "Perkenalan di awal interview kerja dengan satu pengalaman yang relevan",
-  "Menjelaskan ketertarikan pada posisi dengan contoh konkret",
+  "Perkenalan di awal interview AI Engineer dengan satu pengalaman yang relevan",
+  "Menjelaskan ketertarikan pada posisi AI Engineer dengan kata sehari-hari",
+  "Menceritakan satu proyek kecil lewat tujuan, bagian yang kamu kerjakan, dan hal yang kamu pelajari",
   "Menjawab jika belum punya pengalaman kerja formal",
   "Meminta waktu sebentar untuk berpikir saat blank",
   "Meminta pewawancara mengulang atau memperjelas pertanyaan",
-  "Mengakui belum pernah memakai suatu alat dan menjelaskan cara kamu belajar",
+  "Mengakui belum pernah mencoba sesuatu dan menjelaskan langkah pertama untuk belajar",
   "Bercerita tentang kesalahan dengan konteks, tindakan, dan hasil",
   "Menjelaskan perbedaan pendapat tanpa menyalahkan orang lain",
   "Bertanya balik tentang pekerjaan sehari-hari atau tahap berikutnya",
@@ -505,7 +506,7 @@ Skema JSON:
     tailwind: "Fokus pada penerapan utility, modifier, breakpoint, atau konfigurasi Tailwind. Beri markup atau konfigurasi yang diperlukan dan jelaskan efek pada kondisi tertentu. Sebut versi yang digunakan bila sintaks atau konfigurasi bergantung pada versi.",
     publicspeaking: "Pusatkan kartu pada hal yang bisa didengar audiens, seperti urutan pesan, jeda, atau cara menjawab. Beri satu situasi serta kalimat yang wajar diucapkan atau latihan singkat. Untuk membandingkan dua cara bicara, gunakan penanda ❌ Hindari: dan ✔ Coba bilang:. Result menyebut perbedaan yang bisa diamati, misalnya poin utama disebut lebih awal. Jangan menjamin reaksi orang lain.",
     confidence: "Pusatkan kartu pada latihan perilaku yang dilakukan dan diamati sendiri. Beri satu latihan ringan dengan patokan sederhana, misalnya berapa percobaan dilakukan atau apa yang terasa lebih mudah setelahnya. Jelaskan kegunaan latihan tanpa mengarang mekanisme biologis, menjanjikan efek instan, atau menyamakan keberhasilan dengan persetujuan orang lain.",
-    interview: "Latih satu momen interview kerja pertama. Pakai exampleFormat text. Di example, beri konteks satu baris dan satu pertanyaan yang wajar dari pewawancara. Di result, tulis satu contoh jawaban pendek yang bisa langsung diucapkan dalam bahasa Indonesia yang sopan dan natural, pakai saya. Kalau subtopiknya blank atau pertanyaan kurang jelas, beri kalimat untuk minta jeda atau klarifikasi. Pakai contoh dari kuliah, proyek pribadi, magang, atau kegiatan lain kalau relevan. Di why, jelaskan satu alasan jawaban itu mudah diikuti. Di howTo, beri dua langkah kecil, misalnya baca jawabannya dulu lalu coba satu kalimat dengan pengalaman sendiri. Tekankan jawaban yang jujur. Jangan menilai performa, mewajibkan hafalan atau timer, menjanjikan kelulusan, atau menambahkan kutipan.",
+    interview: "Latih satu momen awal interview untuk posisi AI Engineer. Fokus pada cara ngobrol dengan pewawancara: kenalan, alasan tertarik, cerita proyek, kerja sama, atau merespons saat belum tahu. Pakai konteks AI hanya ketika membantu membayangkan situasinya. Hindari soal teknis seperti coding, rumus, arsitektur model, atau hafalan istilah. Pakai exampleFormat text. Di example, beri konteks satu baris dan satu pertanyaan yang wajar. Di result, beri contoh jawaban yang sopan, natural, dan singkat dengan saya. Kalau subtopiknya blank atau pertanyaan kurang jelas, beri satu kalimat untuk minta jeda atau klarifikasi. Untuk cerita proyek kecil, sebut tujuan, bagian yang benar-benar dikerjakan, dan apa yang dipelajari, dengan bahasa yang juga dipahami orang di luar AI. Contoh boleh dari proyek belajar, kuliah, atau magang. Di why, sebut satu hal konkret yang membuat jawaban mudah diikuti. Di howTo, beri dua langkah kecil untuk mencoba dengan pengalaman sendiri. Jangan mengarang pengalaman untuk pengguna, menilai performa, mewajibkan hafalan atau timer, menjanjikan kelulusan, atau menambahkan kutipan.",
     javascript: "Fokus pada perilaku bahasa JavaScript atau sistem tipe TypeScript. Beri kode dan keluaran yang cocok. Untuk pemeriksaan tipe, sebut hasil kompilasi atau diagnosis dan bedakan dari perilaku runtime. Jadikan fitur bahasa sebagai fokus, bukan framework atau API khusus Node.js.",
     htmlcss: "Fokus pada HTML dan CSS standar, termasuk semantik, aksesibilitas, dan layout. Beri markup atau CSS secukupnya beserta keadaan yang diuji, misalnya lebar viewport atau fokus keyboard. Result menjelaskan efek di browser.",
     dsa: "Fokus pada operasi struktur data atau langkah algoritma. Beri masukan kecil dan pseudocode atau simulasi singkat, lalu tunjukkan keluaran atau urutan langkah. Jika menyebut kompleksitas, jelaskan asumsi dan kasusnya.",

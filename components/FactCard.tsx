@@ -557,6 +557,7 @@ export default function FactCard({
     "javascript", "htmlcss", "dsa", "networking", "restapi", "testing",
   ].includes(fact.category);
   const isCodeExample = usesCodeLayout && fact.exampleFormat !== "text";
+  const isInterview = fact.category === "interview";
 
   const getExampleHeader = () => {
     if (usesCodeLayout && !isCodeExample) return "Contoh";
@@ -752,6 +753,12 @@ export default function FactCard({
             <div className="mt-1">
               {renderFormattedResult(fact.result, isCodeExample)}
             </div>
+            {isInterview && (
+              <p className="mt-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+                <strong>Kenapa jawaban ini jelas? </strong>
+                {formatInlineMarkdown(fact.why)}
+              </p>
+            )}
           </div>
         ) : (
           <button
@@ -760,9 +767,9 @@ export default function FactCard({
           >
             <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm">
               <span className="text-base group-hover:scale-110 transition-transform">👁️</span>
-              <span>{fact.category === "interview" ? "Lihat contoh jawaban" : "Lihat hasilnya"}</span>
+              <span>{isInterview ? "Lihat contoh jawaban" : "Lihat hasilnya"}</span>
             </div>
-            {fact.category !== "affirmation" && fact.category !== "confidence" && fact.category !== "interview" && (
+            {fact.category !== "affirmation" && fact.category !== "confidence" && !isInterview && (
               <span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-normal">
                 Coba tebak dulu.
               </span>
@@ -796,7 +803,7 @@ export default function FactCard({
           onClick={() => setShowDetails(!showDetails)}
           className="w-full py-2.5 px-4 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center justify-between transition-colors shadow-sm"
         >
-          <span>{showDetails ? "Tutup penjelasan" : "Baca alasan dan cara mencobanya"}</span>
+          <span>{showDetails ? "Tutup penjelasan" : isInterview ? "Coba latihan ini" : "Baca alasan dan cara mencobanya"}</span>
           <svg
             className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${showDetails ? "rotate-180" : ""}`}
             fill="none"
@@ -809,15 +816,17 @@ export default function FactCard({
 
         {showDetails && (
           <div className="animate-pop-in mt-4 space-y-4 pt-1">
-            <div className="p-4 bg-zinc-50/70 dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-2">
-                <span className="text-zinc-500">❓</span>
-                <span>Kenapa bisa begitu?</span>
+            {!isInterview && (
+              <div className="p-4 bg-zinc-50/70 dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-2">
+                  <span className="text-zinc-500">❓</span>
+                  <span>Kenapa bisa begitu?</span>
+                </div>
+                <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed whitespace-pre-line">
+                  {formatInlineMarkdown(fact.why)}
+                </p>
               </div>
-              <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed whitespace-pre-line">
-                {formatInlineMarkdown(fact.why)}
-              </p>
-            </div>
+            )}
 
             <div className="p-4 bg-zinc-50/70 dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700">
               <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-2.5">

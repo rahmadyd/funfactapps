@@ -465,8 +465,8 @@ export default function HomePage() {
             <main className="mb-6" aria-busy={isLoading}>
               {isInterview && (
                 <div className="max-w-2xl mx-auto mb-4 rounded-xl border border-indigo-200/60 dark:border-indigo-800/60 bg-indigo-50/60 dark:bg-indigo-950/25 px-4 py-3 text-sm leading-relaxed text-indigo-950 dark:text-indigo-100">
-                  <p>Interview kerja sering dimulai dengan kenalan, lanjut ngobrol soal pengalaman, lalu kamu bisa tanya balik.</p>
-                  <p className="mt-1">Baca pertanyaannya dulu. Kamu boleh langsung buka contoh jawaban dan, kalau siap, coba ucapkan satu kalimat dengan versimu.</p>
+                  <p>Latihan ngobrol buat interview AI Engineer, mulai dari kenalan sampai cerita pengalamanmu.</p>
+                  <p className="mt-1">Boleh langsung lihat contoh jawabannya. Kalau mau coba, pilih satu kalimat dan ganti detailnya pakai pengalamanmu sendiri.</p>
                 </div>
               )}
               {isLoading ? <FactCardSkeleton /> : currentFact?.category === selectedCategory ? (
