@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { buildMessages, pickCategory } from "@/lib/prompts";
-import { FactSchema, CATEGORIES, FACT_REQUEST_TIMEOUT_MS } from "@/lib/schema";
+import { FactSchema, PythonFactSchema, CATEGORIES, FACT_REQUEST_TIMEOUT_MS } from "@/lib/schema";
 import { pickSeedFact } from "@/lib/seed-facts";
 import seed from "@/data/seed-facts.json";
 
@@ -218,7 +218,7 @@ export async function POST(req: Request) {
           continue;
         }
 
-        const validated = FactSchema.safeParse(jsonData);
+        const validated = (cat === "python" ? PythonFactSchema : FactSchema).safeParse(jsonData);
         if (!validated.success) {
           const schemaErrors = validated.error.flatten();
           const errMsg = `[attempt ${attempt + 1}] Schema validation failed (model: ${model}): ${JSON.stringify(schemaErrors.fieldErrors)}`;

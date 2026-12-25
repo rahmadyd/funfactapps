@@ -21,6 +21,7 @@ interface TopicGroup {
 
 const allTopics: TopicItem[] = [
   { id: "python", label: "Python", icon: "🐍" },
+  { id: "rust", label: "Rust Dasar", icon: "🦀" },
   { id: "javascript", label: "JavaScript & TypeScript", icon: "⚡" },
   { id: "htmlcss", label: "HTML & CSS", icon: "🌐" },
   { id: "react", label: "React.js", icon: "⚛️" },
@@ -29,6 +30,7 @@ const allTopics: TopicItem[] = [
   { id: "sql", label: "Database SQL", icon: "🗄️" },
   { id: "nosql", label: "Database NoSQL", icon: "🍃" },
   { id: "machinelearning", label: "Data & ML", icon: "🤖" },
+  { id: "llm", label: "LLM", icon: "💬" },
   { id: "dsa", label: "Data Structures & Algorithms", icon: "🧩" },
   { id: "networking", label: "Networking & HTTP", icon: "🌍" },
   { id: "restapi", label: "REST API & Auth", icon: "🔐" },
@@ -53,6 +55,7 @@ const topicGroups: TopicGroup[] = [
     name: "Pemrograman",
     items: [
       { id: "python", label: "Python", icon: "🐍" },
+      { id: "rust", label: "Rust Dasar", icon: "🦀" },
       { id: "javascript", label: "JavaScript & TypeScript", icon: "⚡" },
       { id: "htmlcss", label: "HTML & CSS", icon: "🌐" },
       { id: "react", label: "React.js", icon: "⚛️" },
@@ -61,11 +64,12 @@ const topicGroups: TopicGroup[] = [
     ],
   },
   {
-    name: "Data",
+    name: "Data & AI",
     items: [
       { id: "sql", label: "Database SQL", icon: "🗄️" },
       { id: "nosql", label: "Database NoSQL", icon: "🍃" },
       { id: "machinelearning", label: "Data & ML", icon: "🤖" },
+      { id: "llm", label: "LLM", icon: "💬" },
     ],
   },
   {

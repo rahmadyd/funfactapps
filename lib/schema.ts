@@ -2,6 +2,8 @@ import { z } from "zod";
 
 export const CATEGORIES = [
   "python",
+  "rust",
+  "llm",
   "toefl",
   "design",
   "japanese",
@@ -48,11 +50,24 @@ export const FactSchema = z.object({
   body: nonEmptyText,
   example: workedContent,
   exampleFormat: z.enum(["code", "text"]).optional(),
+  codeWalkthrough: z.array(nonEmptyText).min(1).max(4).optional(),
   result: workedContent,
   why: nonEmptyText,
   howTo: z.array(nonEmptyText).min(1).max(8),
   usage: nonEmptyText,
   quote: z.string().optional(), // Optional quote for design, affirmation, publicspeaking & confidence
+});
+
+export const PythonFactSchema = FactSchema.extend({
+  category: z.literal("python"),
+  exampleFormat: z.literal("code"),
+  codeWalkthrough: z.array(nonEmptyText).min(1).max(4),
+}).refine((fact) => {
+  const codeLines = fact.example.split("\n").filter((line) => line.trim());
+  return fact.codeWalkthrough.length === codeLines.length;
+}, {
+  path: ["codeWalkthrough"],
+  message: "Beri satu penjelasan untuk tiap baris kode yang tidak kosong.",
 });
 
 export type Fact = z.infer<typeof FactSchema>;

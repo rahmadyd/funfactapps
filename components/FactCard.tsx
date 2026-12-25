@@ -15,6 +15,16 @@ interface FactCardProps {
 }
 
 const categoryMeta: Record<string, { name: string; tagClass: string; dotClass: string }> = {
+  rust: {
+    name: "Rust Dasar",
+    tagClass: "bg-orange-50 text-orange-800 border-orange-200/60",
+    dotClass: "bg-orange-600",
+  },
+  llm: {
+    name: "LLM",
+    tagClass: "bg-violet-50 text-violet-800 border-violet-200/60",
+    dotClass: "bg-violet-500",
+  },
   python: {
     name: "Python",
     tagClass: "bg-indigo-50 text-indigo-700 border-indigo-200/60",
@@ -552,12 +562,17 @@ export default function FactCard({
   };
 
   const usesCodeLayout = [
-    "python", "machinelearning", "react", "nodejs", "sql", "nosql",
+    "python", "rust", "machinelearning", "react", "nodejs", "sql", "nosql",
     "excel", "linux", "git", "cicd", "docker", "tailwind",
     "javascript", "htmlcss", "dsa", "networking", "restapi", "testing",
   ].includes(fact.category);
   const isCodeExample = usesCodeLayout && fact.exampleFormat !== "text";
   const isInterview = fact.category === "interview";
+  const isPythonCode = fact.category === "python" && isCodeExample;
+  const pythonLines = isPythonCode
+    ? fact.example.split("\n").map((code, index) => ({ code: code.trimEnd(), number: index + 1 }))
+      .filter(({ code }) => code.trim())
+    : [];
 
   const getExampleHeader = () => {
     if (usesCodeLayout && !isCodeExample) return "Contoh";
@@ -568,6 +583,8 @@ export default function FactCard({
       case "react": return "Kode Komponen / Hook";
       case "nodejs": return "Kode Runtime Node.js";
       case "python": return "Kode Python";
+      case "rust": return "Kode Rust";
+      case "llm": return "Contoh singkat";
       case "machinelearning": return "Pseudocode / Kode ML";
       case "linux": return "Perintah Terminal Linux";
       case "git": return "Perintah Git / Skenario";
@@ -733,6 +750,28 @@ export default function FactCard({
         <div className="p-4 sm:p-5">
           {renderFormattedExample(fact.example, fact.category, isCodeExample)}
         </div>
+        {isPythonCode && (
+          <section className="border-t border-zinc-200/80 dark:border-zinc-700 px-4 py-4 sm:px-5">
+            <h3 className="mb-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Cara baca kode</h3>
+            {fact.codeWalkthrough ? (
+              <ol className="space-y-3">
+                {fact.codeWalkthrough.map((explanation, index) => {
+                  const line = pythonLines[index];
+                  if (!line) return null;
+                  return (
+                    <li key={line.number} className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+                      <span className="block text-xs text-zinc-500 dark:text-zinc-400">Baris {line.number}</span>
+                      <code className="block whitespace-pre-wrap break-words text-xs text-zinc-900 dark:text-zinc-100">{line.code}</code>
+                      <p>{formatInlineMarkdown(explanation)}</p>
+                    </li>
+                  );
+                })}
+              </ol>
+            ) : (
+              <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{formatInlineMarkdown(fact.why)}</p>
+            )}
+          </section>
+        )}
       </div>
 
       {/* 3. Tebak & Lihat Hasilnya */}

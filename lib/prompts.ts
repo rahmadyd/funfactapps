@@ -11,6 +11,25 @@ export const pythonSubtopics = [
   "membuat dan memanggil fungsi tanpa argumen"
 ];
 
+export const rustSubtopics = [
+  "menampilkan teks dengan println!",
+  "menyimpan nilai dengan let",
+  "mengubah nilai dengan let mut",
+  "memilih tindakan dengan if dan else",
+  "mengulang dengan for dan rentang angka",
+  "fungsi sederhana dengan satu nilai balik",
+];
+
+export const llmSubtopics = [
+  "cara kerja LLM dan kenapa jawabannya perlu dicek",
+  "RAG untuk menjawab pertanyaan dari dokumen",
+  "membagi dokumen jadi potongan yang lebih mudah dicari",
+  "Document AI untuk mengambil kolom dari faktur dan mengecek hasilnya",
+  "AI agent yang memakai alat untuk membaca informasi",
+  "alur agentic AI dengan langkah cari, cek, dan berhenti",
+  "menguji jawaban AI dengan contoh dan sumber yang jelas",
+];
+
 export const toeflSubtopics = [
   "kosakata akademik",
   "kata sambung dan transisi",
@@ -391,6 +410,10 @@ export function getRandomSubtopic(category: Category): string {
   switch (category) {
     case "python":
       return pythonSubtopics[Math.floor(Math.random() * pythonSubtopics.length)];
+    case "rust":
+      return rustSubtopics[Math.floor(Math.random() * rustSubtopics.length)];
+    case "llm":
+      return llmSubtopics[Math.floor(Math.random() * llmSubtopics.length)];
     case "toefl":
       return toeflSubtopics[Math.floor(Math.random() * toeflSubtopics.length)];
     case "design":
@@ -475,7 +498,7 @@ Skema JSON:
   "body": string,
   "example": string,
   "exampleFormat": "code" atau "text",
-  "result": string,
+${category === "python" ? '  "codeWalkthrough": array penjelasan per baris kode,\n' : ""}  "result": string,
   "why": string,
   "howTo": array berisi 1-4 string,
   "usage": string,
@@ -483,7 +506,9 @@ Skema JSON:
 }`;
 
   const categorySpecificRules: Record<Category, string> = {
-    python: "Anggap ini kali pertama pembaca belajar Python. Jelaskan satu konsep dasar dari subtopik yang dipilih. Pakai nama seperti nama, harga, atau buah dan jelaskan arti kata baru saat muncul. Di example, beri 1-4 baris kode Python 3 utuh yang bisa langsung dijalankan, tanpa impor, pustaka tambahan, masukan ketik, atau trik satu baris. Pakai exampleFormat code dan tulis output persis di result. Di body, jelaskan intinya dengan satu kalimat pendek. Di why, jelaskan satu alasan kenapa hasilnya begitu. Di howTo, beri satu perubahan kecil yang bisa dicoba, misalnya mengganti satu angka. Skip topik seperti generator, comprehension, class, file, dan detail internal Python.",
+    python: "Anggap ini kali pertama pembaca belajar Python. Jelaskan satu konsep dasar dari subtopik yang dipilih. Pakai nama seperti nama, harga, atau buah. Di example, beri 1-4 baris kode Python 3 utuh yang bisa langsung dijalankan, tanpa impor, pustaka tambahan, masukan ketik, atau trik satu baris. Pakai exampleFormat code dan tulis output persis di result. Isi codeWalkthrough dengan satu penjelasan pendek untuk setiap baris kode yang tidak kosong, sesuai urutannya. Jelaskan simbol atau kata yang baru muncul, bagian mana yang dijalankan, dan apa arti spasi di awal jika relevan. Hindari membocorkan output persis di penjelasan. Di body, jelaskan intinya dengan satu kalimat pendek. Di why, jelaskan kenapa hasilnya begitu. Di howTo, beri satu perubahan kecil yang bisa dicoba. Hindari generator, comprehension, class, file, dan detail internal Python.",
+    rust: "Anggap pembaca baru mulai belajar Rust. Bahas satu konsep dari subtopik. Pakai exampleFormat code dan beri program Rust utuh dengan fn main, tanpa crate tambahan atau masukan ketik. Tulis keluaran persis di result. Di why, jelaskan satu bagian kode dengan bahasa sederhana, seperti tanda seru di println! atau kapan perlu mut. Beri satu perubahan kecil untuk dicoba. Hindari kepemilikan lanjutan, lifetime, trait, async, dan unsafe.",
+    llm: "Bahas satu konsep AI berbasis LLM dengan bahasa pemula. Pakai exampleFormat text dan skenario pendek dari catatan, dokumen, atau alat baca. Untuk RAG, tunjukkan potongan sumber yang ditemukan dan jawaban yang merujuk ke sumber. Untuk Document AI, tunjukkan satu informasi yang diambil dan cara mengeceknya. Untuk agent atau alur agentic, tunjukkan langkah memilih alat, membaca, mengecek, dan berhenti sesuai tujuan. Pakai data fiktif dan alat baca saja. Jelaskan istilah seperti RAG saat pertama muncul. Result harus langsung menjawab atau menunjukkan hasil dari contoh yang sama.",
     toefl: "Buat latihan berbahasa Inggris yang sesuai subtopik TOEFL. Untuk kosakata dan grammar, beri kalimat dengan satu bagian yang perlu dipahami atau diperbaiki. Untuk Reading atau Listening, beri kutipan atau transkrip singkat dan satu pertanyaan. Untuk Speaking atau Writing, beri situasi dan satu tugas singkat. Result berisi jawaban atau respons contoh dalam bahasa yang sesuai, lalu alasan dalam bahasa Indonesia. Terjemahkan bila membantu.",
     design: "Fokus pada desain grafis seperti tipografi, warna, komposisi, identitas visual, atau materi cetak. Beri satu skenario, misalnya poster dengan judul sulit terbaca. Hasil menjelaskan dampak perubahan yang bisa dilihat. Gunakan contoh dari poster, logo, kemasan, sampul, atau materi cetak.",
     japanese: "Gunakan kosakata dan pola kalimat level pemula JLPT N5. Tulis exampleFormat text. Baris pertama example berisi kata atau kalimat Jepang dengan bacaan kanji memakai format kanji{hiragana}, misalnya 学生{がくせい}. Baris kedua berisi romaji yang sesuai. Result berisi arti bahasa Indonesia dan, bila relevan, fungsi pola yang diperkenalkan.",

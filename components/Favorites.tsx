@@ -12,6 +12,8 @@ interface FavoritesProps {
 
 const categoryDotColor: Record<string, string> = {
   python: "bg-indigo-500",
+  rust: "bg-orange-600",
+  llm: "bg-violet-500",
   toefl: "bg-amber-500",
   design: "bg-purple-500",
   japanese: "bg-rose-500",
@@ -41,6 +43,8 @@ const categoryDotColor: Record<string, string> = {
 
 const categoryNames: Record<string, string> = {
   python: "Python",
+  rust: "Rust Dasar",
+  llm: "LLM",
   toefl: "TOEFL",
   design: "Desain",
   japanese: "Jepang",

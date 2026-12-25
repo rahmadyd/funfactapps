@@ -10,7 +10,10 @@
     "howTo": [
       "Ganti Halo! dengan sapaanmu sendiri."
     ],
-    "usage": "Pakai `print()` untuk lihat apa yang sedang dikerjakan program."
+    "usage": "Pakai `print()` untuk lihat apa yang sedang dikerjakan program.",
+    "codeWalkthrough": [
+      "`print(...)` meminta Python menampilkan sesuatu. Tanda kutip bilang bahwa isi kurungnya adalah teks."
+    ]
   },
   {
     "category": "python",
@@ -23,7 +26,11 @@
     "howTo": [
       "Ganti Rani dengan namamu, lalu jalankan lagi."
     ],
-    "usage": "Pakai variabel kalau sebuah nilai mau kamu pakai lagi di baris lain."
+    "usage": "Pakai variabel kalau sebuah nilai mau kamu pakai lagi di baris lain.",
+    "codeWalkthrough": [
+      "`nama` adalah tempat menyimpan nilai. Tanda `=` menyimpan teks di sebelah kanan ke nama di sebelah kiri.",
+      "`print(nama)` mengambil nilai yang disimpan di `nama`. Tanpa tanda kutip, Python membaca `nama` sebagai variabel."
+    ]
   },
   {
     "category": "python",
@@ -36,7 +43,11 @@
     "howTo": [
       "Ganti 3 dengan 4 di kedua baris dan lihat bedanya."
     ],
-    "usage": "Beguna saat mau tahu apakah nilai yang kamu punya siap dihitung atau masih berbentuk teks."
+    "usage": "Beguna saat mau tahu apakah nilai yang kamu punya siap dihitung atau masih berbentuk teks.",
+    "codeWalkthrough": [
+      "Angkanya ditulis tanpa tanda kutip. Python menghitung penjumlahannya dulu, baru menampilkan hasilnya.",
+      "Tanda kutip membuat kedua nilai jadi teks. Kali ini `+` menyambung kedua teks."
+    ]
   },
   {
     "category": "python",
@@ -49,7 +60,12 @@
     "howTo": [
       "Ganti harga susunya jadi 8000."
     ],
-    "usage": "Coba pakai ini buat hitung total belanja sederhana."
+    "usage": "Coba pakai ini buat hitung total belanja sederhana.",
+    "codeWalkthrough": [
+      "Simpan harga roti dengan nama `harga_roti`. Garis bawah menggantikan spasi di nama variabel.",
+      "Simpan harga susu di variabel lain supaya kedua harga bisa dipakai lagi.",
+      "Ambil kedua harga, jumlahkan dengan `+`, lalu tampilkan totalnya dengan `print()`."
+    ]
   },
   {
     "category": "python",
@@ -62,7 +78,13 @@
     "howTo": [
       "Ganti angka 5 dengan 2."
     ],
-    "usage": "Pakai saat program perlu memilih tindakan berdasarkan satu kondisi."
+    "usage": "Pakai saat program perlu memilih tindakan berdasarkan satu kondisi.",
+    "codeWalkthrough": [
+      "`if` artinya “kalau”. Python mengecek apakah 5 lebih besar dari 3. Tanda `:` membuka bagian di bawahnya.",
+      "Empat spasi di depan `print()` menunjukkan bahwa baris ini milik `if`. Baris ini berjalan kalau syaratnya benar.",
+      "`else` berarti “kalau selain itu”. Bagian ini dipakai kalau syarat tadi salah.",
+      "Spasi di depan menandai bahwa `print()` ini milik `else`. Python melewati baris ini kalau sudah menjalankan bagian `if`."
+    ]
   },
   {
     "category": "python",
@@ -75,7 +97,11 @@
     "howTo": [
       "Ubah `[0]` jadi `[1]` dan lihat buah mana yang muncul."
     ],
-    "usage": "Pakai saat kamu mau mengambil satu item dari sebuah daftar."
+    "usage": "Pakai saat kamu mau mengambil satu item dari sebuah daftar.",
+    "codeWalkthrough": [
+      "Kurung siku membuat sebuah daftar. Koma memisahkan setiap item di dalamnya.",
+      "`[0]` memilih item pertama dari `buah`. `print()` menampilkan item yang dipilih."
+    ]
   },
   {
     "category": "python",
@@ -88,7 +114,11 @@
     "howTo": [
       "Tambahkan mangga di daftar buahnya."
     ],
-    "usage": "Pakai saat kamu mau melakukan hal yang sama pada beberapa item."
+    "usage": "Pakai saat kamu mau melakukan hal yang sama pada beberapa item.",
+    "codeWalkthrough": [
+      "`for` mengambil item satu per satu dari daftar. Tiap giliran, item itu disimpan sementara dengan nama `buah`.",
+      "Spasi di depan menandakan bahwa `print()` bagian dari `for`, jadi baris ini jalan di setiap giliran."
+    ]
   },
   {
     "category": "python",
@@ -101,7 +131,12 @@
     "howTo": [
       "Tambah satu baris `sapa()` di akhir dan lihat berapa kali Halo! muncul."
     ],
-    "usage": "Pakai fungsi saat kamu mau menjalankan perintah yang sama lagi."
+    "usage": "Pakai fungsi saat kamu mau menjalankan perintah yang sama lagi.",
+    "codeWalkthrough": [
+      "`def` memberi nama `sapa` ke sekumpulan perintah. Kurung kosong berarti fungsi ini tidak butuh nilai masukan.",
+      "Spasi di awal menempatkan `print()` di dalam fungsi. Python menyimpan perintah ini untuk dijalankan nanti.",
+      "`sapa()` memanggil fungsi. Baru di sini Python menjalankan perintah yang ada di dalamnya."
+    ]
   },
   {
     "category": "toefl",
@@ -1330,5 +1365,174 @@
       "Kalau sudah dibahas, kamu bisa ganti dengan “Setelah interview ini, tahap berikutnya apa, ya?”"
     ],
     "usage": "Pakai saat dikasih giliran bertanya di akhir interview."
+  },
+  {
+    "category": "rust",
+    "title": "Bikin Rust menampilkan sapaan",
+    "body": "Pakai println! untuk menampilkan pesan dengan satu baris baru di akhir.",
+    "example": "fn main() {\n    println!(\"Halo!\");\n}",
+    "exampleFormat": "code",
+    "result": "Halo!",
+    "why": "fn main adalah tempat program mulai. Tanda seru adalah bagian dari cara memanggil println!.",
+    "howTo": [
+      "Ganti Halo! dengan sapaanmu sendiri."
+    ],
+    "usage": "Pakai waktu mau lihat programmu sudah berjalan."
+  },
+  {
+    "category": "rust",
+    "title": "Simpan angka dengan let",
+    "body": "let memberi nama ke sebuah nilai supaya bisa dipakai lagi.",
+    "example": "fn main() {\n    let harga = 5000;\n    println!(\"{}\", harga);\n}",
+    "exampleFormat": "code",
+    "result": "5000",
+    "why": "let menyimpan angka ke harga. Tanda {} menyiapkan tempat untuk nilainya saat dicetak.",
+    "howTo": [
+      "Ganti angka 5000 jadi 6000."
+    ],
+    "usage": "Berguna kalau kamu mau menyimpan angka sebelum memakainya."
+  },
+  {
+    "category": "rust",
+    "title": "Pakai mut kalau nilainya mau diubah",
+    "body": "Dengan let mut, kamu bisa mengganti nilai variabel setelah dibuat.",
+    "example": "fn main() {\n    let mut stok = 3;\n    stok += 1;\n    println!(\"{}\", stok);\n}",
+    "exampleFormat": "code",
+    "result": "4",
+    "why": "mut mengizinkan nilai stok berubah. Tanda += menambahkan angka ke nilai yang sudah ada.",
+    "howTo": [
+      "Ganti 1 menjadi 2 di baris penjumlahan."
+    ],
+    "usage": "Pakai buat jumlah yang bisa berubah, seperti stok."
+  },
+  {
+    "category": "rust",
+    "title": "if memilih bagian yang dijalankan",
+    "body": "Pakai if untuk mengecek satu kondisi, lalu else buat pilihan lainnya.",
+    "example": "fn main() {\n    if 5 > 3 {\n        println!(\"Lebih besar\");\n    } else {\n        println!(\"Tidak lebih besar\");\n    }\n}",
+    "exampleFormat": "code",
+    "result": "Lebih besar",
+    "why": "Kurung kurawal menandai baris yang ikut ke masing-masing pilihan.",
+    "howTo": [
+      "Ubah angka 5 jadi 2."
+    ],
+    "usage": "Pakai saat program perlu memilih satu dari dua tindakan."
+  },
+  {
+    "category": "rust",
+    "title": "Ulangi angka dengan for",
+    "body": "Rentang 1..=3 memberi angka dari 1 sampai 3, termasuk 3.",
+    "example": "fn main() {\n    for angka in 1..=3 {\n        println!(\"{}\", angka);\n    }\n}",
+    "exampleFormat": "code",
+    "result": "1\n2\n3",
+    "why": "for mengambil satu angka tiap giliran dan menjalankan isi kurung kurawalnya.",
+    "howTo": [
+      "Coba ganti angka 3 di rentang jadi 2."
+    ],
+    "usage": "Pakai saat kamu mau mengulang suatu langkah beberapa kali."
+  },
+  {
+    "category": "rust",
+    "title": "Fungsi bisa mengembalikan angka",
+    "body": "Kamu bisa kasih nama ke satu hitungan dan memanggilnya dari main.",
+    "example": "fn tambah_satu(angka: i32) -> i32 {\n    angka + 1\n}\n\nfn main() {\n    println!(\"{}\", tambah_satu(4));\n}",
+    "exampleFormat": "code",
+    "result": "5",
+    "why": "Tanda -> i32 menunjukkan jenis angka yang dikembalikan. Hitungan di baris terakhir fungsi menjadi hasilnya.",
+    "howTo": [
+      "Ganti angka yang dikirim dari 4 jadi 8."
+    ],
+    "usage": "Pakai saat hitungan yang sama perlu dipakai lagi."
+  },
+  {
+    "category": "llm",
+    "title": "Apa yang dilakukan LLM saat melengkapi teks?",
+    "body": "LLM, singkatan dari large language model, menghasilkan teks langkah demi langkah dari konteks yang diberikan.",
+    "example": "Instruksinya “Lengkapi satu kalimat: Hari ini hujan, jadi saya membawa…”",
+    "exampleFormat": "text",
+    "result": "Contoh keluaran: “Hari ini hujan, jadi saya membawa payung.”",
+    "why": "Payung adalah kelanjutan yang masuk akal dari konteks hujan. Kalimatnya menunjukkan contoh keluaran, tanpa informasi tentang kejadian nyata.",
+    "howTo": [
+      "Ganti “hujan” dengan “panas” dan bayangkan kelanjutan yang cocok."
+    ],
+    "usage": "Pakai untuk memahami kenapa petunjuk yang kamu tulis bisa memengaruhi jawaban."
+  },
+  {
+    "category": "llm",
+    "title": "RAG mencari bahan sebelum menjawab",
+    "body": "RAG atau retrieval-augmented generation memberi model potongan sumber yang relevan untuk menjawab pertanyaan.",
+    "example": "Pertanyaan: Kapan kantin buka?\nPotongan jadwal yang ditemukan: “Kantin buka Senin–Jumat pukul 08.00.”",
+    "exampleFormat": "text",
+    "result": "“Kantin buka Senin–Jumat pukul 08.00.” Sumbernya jadwal kantin.",
+    "why": "Model mendapat potongan jadwal yang bisa dipakai untuk menyusun jawaban dan dirujuk kembali.",
+    "howTo": [
+      "Coba tanyakan jam tutup. Cek apakah ada jawabannya di potongan jadwal itu."
+    ],
+    "usage": "Pakai saat bikin tanya jawab dari panduan, catatan, atau dokumen."
+  },
+  {
+    "category": "llm",
+    "title": "Pecah dokumen berdasarkan bagian yang masuk akal",
+    "body": "Untuk pencarian, kamu bisa membagi dokumen jadi beberapa bagian kecil yang tetap punya konteks.",
+    "example": "Panduan kelas punya bagian “Jadwal”, “Pembayaran”, dan “Aturan absensi”. Pertanyaannya “Kapan harus bayar?”",
+    "exampleFormat": "text",
+    "result": "Coba ambil bagian “Pembayaran” beserta judulnya sebagai bahan jawaban.",
+    "why": "Judul membantu menjelaskan konteks. Potongan tentang pembayaran memberi informasi yang lebih relevan untuk pertanyaan ini.",
+    "howTo": [
+      "Pilih bagian yang akan kamu cari kalau pertanyaannya tentang absen."
+    ],
+    "usage": "Pakai saat menyiapkan dokumen supaya pertanyaannya lebih gampang dicari."
+  },
+  {
+    "category": "llm",
+    "title": "Document AI bisa bantu baca kolom faktur",
+    "body": "Document AI memproses dokumen untuk menemukan informasi seperti tanggal, nomor, atau total.",
+    "example": "Faktur contoh punya dua angka: “Subtotal Rp70.000” dan “Total Rp77.000”. Tugasnya mengambil kolom Total.",
+    "exampleFormat": "text",
+    "result": "Total: Rp77.000. Cek label “Total” di faktur asli untuk memastikan angkanya.",
+    "why": "Label di sebelah angka membantu membedakan total dari subtotal. Pengecekan ke dokumen asli membantu menemukan hasil salin yang salah.",
+    "howTo": [
+      "Coba ambil subtotal dari faktur yang sama dan sebutkan label yang kamu cek."
+    ],
+    "usage": "Pakai saat mau memindahkan informasi dari dokumen ke tabel."
+  },
+  {
+    "category": "llm",
+    "title": "AI agent bisa memilih alat untuk mengecek informasi",
+    "body": "Dalam satu contoh sederhana, agent bisa memakai alat baca untuk mencari data sebelum menjawab.",
+    "example": "Kamu tanya apakah buku Laut tersedia. Agent punya alat baca katalog dan alat baca jadwal kelas.",
+    "exampleFormat": "text",
+    "result": "Agent memilih katalog, menemukan status “tersedia”, lalu menjawab bahwa buku Laut tersedia di katalog.",
+    "why": "Agent memilih alat yang punya data tentang buku. Keluaran alat itu jadi bahan jawabannya.",
+    "howTo": [
+      "Kalau pertanyaannya “Kelas mulai jam berapa?”, pilih alat yang cocok."
+    ],
+    "usage": "Pakai saat merancang asisten yang perlu mengambil informasi dari sumber tertentu."
+  },
+  {
+    "category": "llm",
+    "title": "Alur agentic AI bisa punya beberapa langkah cek",
+    "body": "Dalam alur agentic, AI bisa memilih langkah berikutnya berdasarkan hasil yang baru didapat.",
+    "example": "Tujuannya mencari tenggat kelas. Catatan pertama menyebut Jumat, tapi ada pengumuman revisi yang lebih baru.",
+    "exampleFormat": "text",
+    "result": "AI membaca catatan awal, mencari revisi, menemukan tenggat baru hari Senin, lalu melaporkan hasil itu dan berhenti.",
+    "why": "Langkah mencari revisi muncul karena catatan awal belum cukup meyakinkan. Alurnya selesai begitu tenggat terbaru ditemukan.",
+    "howTo": [
+      "Tentukan apa yang perlu dilaporkan kalau pengumuman revisinya belum ketemu."
+    ],
+    "usage": "Pakai saat kamu mau membayangkan cara asisten menyelesaikan tugas kecil bertahap."
+  },
+  {
+    "category": "llm",
+    "title": "Cek jawaban AI dengan pertanyaan yang punya sumber",
+    "body": "Mulai evaluasi dengan satu pertanyaan yang jawabannya bisa kamu cek di dokumen.",
+    "example": "Panduan bilang ruang kelas ada di lantai dua. Asisten menjawab lantai tiga.",
+    "exampleFormat": "text",
+    "result": "Tandai jawabannya salah, lalu catat kutipan “lantai dua” sebagai bukti.",
+    "why": "Contoh dengan jawaban yang bisa dicek membantu kamu melihat kesalahan yang spesifik.",
+    "howTo": [
+      "Tambahkan satu pertanyaan yang jawabannya tidak tersedia di panduan."
+    ],
+    "usage": "Pakai sebelum mengandalkan asisten untuk menjawab dari dokumen."
   }
 ]
