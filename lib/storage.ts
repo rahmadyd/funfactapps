@@ -1,4 +1,5 @@
-import { Fact } from "./schema";
+import { z } from "zod";
+import { FactSchema, type Fact } from "./schema";
 
 const FAVORITES_KEY = "ff-favs";
 const RECENT_KEY = "ff-recent";
@@ -10,6 +11,35 @@ const STREAK_KEY = "ff-streak";
 const LAST_VISIT_KEY = "ff-last-visit";
 const QUICK_NOTE_KEY = "ff-quick-note";
 const SHOW_ALL_ELEMENTS_KEY = "ff-show-all";
+const STUDY_SESSION_KEY = "ff-study-session";
+
+const StudySessionSchema = z.object({
+  fact: FactSchema,
+  source: z.enum(["ai", "seed"]),
+  count: z.number().int().nonnegative(),
+  revealed: z.boolean(),
+  status: z.enum(["reading", "paused", "complete"]),
+});
+
+export type StudySession = z.infer<typeof StudySessionSchema>;
+
+export function getStudySession(): StudySession | null {
+  try {
+    const stored = localStorage.getItem(STUDY_SESSION_KEY);
+    const parsed = StudySessionSchema.safeParse(stored ? JSON.parse(stored) : null);
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setStudySession(session: StudySession): void {
+  try {
+    localStorage.setItem(STUDY_SESSION_KEY, JSON.stringify(session));
+  } catch {
+    // Learning can continue with browser storage disabled.
+  }
+}
 
 export type ThemeOption = "light" | "cream" | "dark";
 
@@ -109,8 +139,8 @@ export function setLastTopic(topic: string): void {
 export function getSessionSize(): number {
   try {
     if (typeof window === "undefined") return 3;
-    const val = localStorage.getItem(SESSION_SIZE_KEY);
-    return val ? parseInt(val, 10) : 3;
+    const size = Number(localStorage.getItem(SESSION_SIZE_KEY));
+    return [1, 3, 5, 10].includes(size) ? size : 3;
   } catch {
     return 3;
   }

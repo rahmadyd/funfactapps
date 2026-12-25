@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+[data-quiet="true"] *,
+[data-quiet="true"] *::before,
+[data-quiet="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
 @layer base {
   /* ── Light Theme (default) ─────────────────────────── */
   :root,

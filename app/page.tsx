@@ -22,6 +22,9 @@ import {
   setShowAllElements,
   getQuickNote,
   setQuickNote,
+  getStudySession,
+  setStudySession,
+  type StudySession,
   type ThemeOption,
 } from "@/lib/storage";
 
@@ -37,11 +40,14 @@ export default function HomePage() {
   const [cooldown, setCooldown] = useState(false);
   const [isRevealed, setIsRevealed] = useState(false);
   const activeRequest = useRef<AbortController | null>(null);
+  const cardContainer = useRef<HTMLElement>(null);
+  const focusNextCard = useRef(false);
 
   // Session state
   const [sessionCount, setSessionCount] = useState(0);
   const [sessionSize, setSessionSizeState] = useState(3);
-  const [isSessionComplete, setIsSessionComplete] = useState(false);
+  const [sessionStatus, setSessionStatus] = useState<StudySession["status"]>("reading");
+  const isReading = sessionStatus === "reading";
 
   // Recent topics for dropdown
   const [recentTopics, setRecentTopics] = useState<string[]>([]);
@@ -174,7 +180,17 @@ export default function HomePage() {
     setShowAll(getShowAllElements());
     setQuickNoteState(getQuickNote());
     setRecentTopics(getRecentTopics());
-    fetchRandomFact(initialTopic);
+    const savedSession = getStudySession();
+    if (savedSession?.fact.category === initialTopic) {
+      setCurrentFact(savedSession.fact);
+      setSource(savedSession.source);
+      setSessionCount(savedSession.count);
+      setIsRevealed(savedSession.revealed);
+      setSessionStatus(savedSession.status);
+      setIsLoading(false);
+    } else {
+      fetchRandomFact(initialTopic);
+    }
 
     return () => {
       activeRequest.current?.abort();
@@ -183,19 +199,38 @@ export default function HomePage() {
   }, [fetchRandomFact]);
 
   useEffect(() => {
+    if (isLoading || currentFact?.category !== selectedCategory) return;
+    setStudySession({
+      fact: currentFact,
+      source,
+      count: sessionCount,
+      revealed: isRevealed,
+      status: sessionStatus,
+    });
+  }, [currentFact, isLoading, isRevealed, selectedCategory, sessionCount, sessionStatus, source]);
+
+  useEffect(() => {
+    if (!focusNextCard.current || !isReading || !currentFact || isLoading) return;
+    focusNextCard.current = false;
+    cardContainer.current?.focus({ preventScroll: true });
+    cardContainer.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [currentFact, isReading, isLoading]);
+
+  useEffect(() => {
     if (isLoading || !cooldown) return;
     const timeout = window.setTimeout(() => setCooldown(false), 500);
     return () => window.clearTimeout(timeout);
   }, [isLoading, cooldown]);
 
   const handleNextFact = useCallback(() => {
-    if (!isClient || isSessionComplete || isLoading || cooldown || activeRequest.current) return;
+    if (!isClient || !isReading || isLoading || cooldown || activeRequest.current) return;
     if (currentFact && sessionCount >= sessionSize) {
-      setIsSessionComplete(true);
+      setSessionStatus("complete");
       return;
     }
+    focusNextCard.current = true;
     fetchRandomFact(selectedCategory);
-  }, [isClient, isSessionComplete, isLoading, cooldown, currentFact, sessionCount, sessionSize, fetchRandomFact, selectedCategory]);
+  }, [isClient, isReading, isLoading, cooldown, currentFact, sessionCount, sessionSize, fetchRandomFact, selectedCategory]);
 
   const toggleReveal = useCallback(() => {
     setIsRevealed((prev) => !prev);
@@ -203,6 +238,7 @@ export default function HomePage() {
 
   // Keyboard shortcuts
   useEffect(() => {
+    if (!showAll) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.repeat || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (e.target instanceof Element && e.target.closest(
@@ -210,7 +246,7 @@ export default function HomePage() {
       )) {
         return;
       }
-      if (!currentFact || isSessionComplete || isLoading) return;
+      if (!currentFact || !isReading || isLoading) return;
 
       if (e.code === "Space" || e.code === "ArrowRight") {
         e.preventDefault();
@@ -223,17 +259,19 @@ export default function HomePage() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentFact, isSessionComplete, isLoading, handleNextFact, toggleReveal]);
+  }, [currentFact, isReading, isLoading, showAll, handleNextFact, toggleReveal]);
 
   const handleCategorySelect = (topic: string) => {
     const parsed = FactSchema.shape.category.safeParse(topic);
     if (!parsed.success) return;
     const category = parsed.data;
+    if (category === selectedCategory && currentFact && isReading && !isLoading) return;
     setSelectedCategory(category);
     setLastTopic(category);
     addRecentTopic(category);
     setSessionCount(0);
-    setIsSessionComplete(false);
+    setSessionStatus("reading");
+    focusNextCard.current = true;
     fetchRandomFact(category);
   };
 
@@ -253,8 +291,12 @@ export default function HomePage() {
     setCurrentFact(fact);
     setSource("seed");
     setIsRevealed(true);
-    setIsSessionComplete(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setSessionStatus("reading");
+    if (currentFact === fact && isReading) {
+      cardContainer.current?.focus();
+    } else {
+      focusNextCard.current = true;
+    }
   };
 
   const handleFavoritesUpdate = () => {
@@ -266,8 +308,10 @@ export default function HomePage() {
   };
 
   const handleSessionContinue = () => {
+    focusNextCard.current = true;
+    setSessionStatus("reading");
+    if (sessionStatus === "paused") return;
     setSessionCount(0);
-    setIsSessionComplete(false);
     fetchRandomFact(selectedCategory);
   };
 
@@ -293,39 +337,29 @@ export default function HomePage() {
     setQuickNote(note);
   };
 
-  // Focus level
-  const focusLevel = sessionCount <= 3 ? "Pemula Penasaran" : sessionCount <= 7 ? "Fokus Terpacu 🔥" : "Master Micro-Learning 🚀";
-
   const isInterview = selectedCategory === "interview";
   const progressLabel = isInterview ? "Latihan" : "Fakta";
   const progressCount = Math.min(sessionCount, sessionSize);
   const isLastFact = Boolean(currentFact) && sessionCount >= sessionSize;
 
   return (
-    <div className="min-h-screen bg-page text-page selection:bg-zinc-200 dark:selection:bg-zinc-700">
+    <div data-quiet={!showAll ? "true" : undefined} className="min-h-screen bg-page text-page selection:bg-zinc-200 dark:selection:bg-zinc-700">
       <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12">
         {/* Header — Minimal */}
         <header className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             {/* Session Progress Pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-700 dark:text-zinc-300 shadow-sm">
-              <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-              </span>
               <span>{progressLabel} <strong>{progressCount}</strong>/{sessionSize}</span>
-              {!isInterview && (
-                <>
-                  <span className="text-zinc-300 dark:text-zinc-600">•</span>
-                  <span className="text-zinc-500 dark:text-zinc-400 text-[11px]">{focusLevel}</span>
-                </>
-              )}
             </div>
           </div>
 
           {/* Settings gear */}
           <button
             onClick={() => setShowSettings(!showSettings)}
+            aria-label="Pengaturan"
+            aria-expanded={showSettings}
+            aria-controls={showSettings ? "study-settings" : undefined}
             className="p-2 text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 dark:hover:text-zinc-300 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
             title="Pengaturan"
           >
@@ -338,18 +372,19 @@ export default function HomePage() {
 
         {/* Settings Panel */}
         {showSettings && (
-          <div className="animate-pop-in mb-6 p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-sm">
+          <div id="study-settings" className="animate-pop-in mb-6 p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-sm">
             <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 mb-4">Pengaturan</h3>
 
             {/* Session Size */}
             <div className="mb-4">
               <label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-2 block">
-                Fakta per sesi
+                Kartu per sesi
               </label>
               <div className="flex gap-2">
-                {[3, 5, 10].map((size) => (
+                {[1, 3, 5, 10].map((size) => (
                   <button
                     key={size}
+                    aria-pressed={sessionSize === size}
                     onClick={() => handleSessionSizeChange(size)}
                     className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-all ${
                       sessionSize === size
@@ -392,12 +427,15 @@ export default function HomePage() {
 
             {/* Show All Elements */}
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
-                Tampilkan semua elemen
-              </label>
+              <span id="extras-label" className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+                Aktifkan animasi, info tambahan, dan pintasan
+              </span>
               <button
                 onClick={handleShowAllToggle}
-                className={`relative w-10 h-5 rounded-full transition-colors ${
+                role="switch"
+                aria-checked={showAll}
+                aria-labelledby="extras-label"
+                className={`relative w-10 h-5 shrink-0 rounded-full transition-colors ${
                   showAll ? "bg-emerald-500" : "bg-zinc-300 dark:bg-zinc-600"
                 }`}
               >
@@ -412,13 +450,13 @@ export default function HomePage() {
         )}
 
         {/* Welcome back message (no punishment) */}
-        {isClient && isReturning && (
+        {showAll && isClient && isReturning && (
           <div className="mb-4 px-4 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/40 text-sm text-emerald-800 dark:text-emerald-300 font-medium animate-card-in">
             👋 Lanjut dari sini. Senang kamu kembali!
           </div>
         )}
 
-        {isClient && !isReturning && streakDays > 1 && (
+        {showAll && isClient && !isReturning && streakDays > 1 && (
           <div className="mb-4 px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-700 text-sm text-zinc-600 dark:text-zinc-400 font-medium animate-card-in">
             🔥 Sudah {streakDays} hari belajar. Mantap!
           </div>
@@ -432,12 +470,13 @@ export default function HomePage() {
         />
 
         {/* Session Complete Screen */}
-        {isSessionComplete ? (
+        {!isReading ? (
           <>
             <SessionComplete
               factsSeen={sessionCount}
               itemLabel={isInterview ? "latihan" : "fakta"}
-              streakDays={streakDays}
+              isPaused={sessionStatus === "paused"}
+              streakDays={showAll ? streakDays : 0}
               onContinue={handleSessionContinue}
             />
 
@@ -451,6 +490,7 @@ export default function HomePage() {
               </button>
               {showQuickNote && (
                 <textarea
+                  aria-label="Catatan cepat"
                   value={quickNote}
                   onChange={(e) => handleQuickNoteChange(e.target.value)}
                   placeholder="Pikiran yang lewat..."
@@ -462,7 +502,7 @@ export default function HomePage() {
         ) : (
           <>
             {/* Main Fact Card */}
-            <main className="mb-6" aria-busy={isLoading}>
+            <main ref={cardContainer} tabIndex={-1} aria-label="Kartu belajar" className="mb-6 scroll-mt-4 outline-none" aria-busy={isLoading}>
               {isInterview && (
                 <div className="max-w-2xl mx-auto mb-4 rounded-xl border border-indigo-200/60 dark:border-indigo-800/60 bg-indigo-50/60 dark:bg-indigo-950/25 px-4 py-3 text-sm leading-relaxed text-indigo-950 dark:text-indigo-100">
                   <p>Latihan ngobrol buat interview AI Engineer, mulai dari kenalan sampai cerita pengalamanmu.</p>
@@ -478,7 +518,6 @@ export default function HomePage() {
                   isRevealed={isRevealed}
                   onToggleReveal={toggleReveal}
                   showAllElements={showAll}
-                  sessionProgress={`${progressLabel} ${progressCount}/${sessionSize}`}
                 />
               ) : (
                 <p role="status" className="py-8 text-center text-sm text-zinc-600 dark:text-zinc-400">
@@ -514,6 +553,15 @@ export default function HomePage() {
                   </>
                 )}
               </button>
+              {currentFact && !isLoading && (
+                <button
+                  type="button"
+                  onClick={() => setSessionStatus("paused")}
+                  className="px-4 py-3 text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:underline"
+                >
+                  Jeda dulu
+                </button>
+              )}
             </section>
           </>
         )}

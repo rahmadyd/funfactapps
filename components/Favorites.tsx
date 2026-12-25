@@ -85,34 +85,22 @@ export default function Favorites({ favorites, onFavoriteClick, onFavoritesUpdat
     return null;
   }
 
-  const handleRemoveFavorite = (title: string, e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleRemoveFavorite = (title: string) => {
     removeFavorite(title);
     onFavoritesUpdate();
   };
 
   return (
-    <section className="mt-16 max-w-3xl mx-auto pt-8 border-t border-zinc-200/80 dark:border-zinc-700">
-      <div className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-2">
-          <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight">
-            Fakta Tersimpan
-          </h3>
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">
-            {favorites.length}
-          </span>
-        </div>
-        <p className="text-xs text-zinc-400 dark:text-zinc-500">
-          Klik kartu untuk meninjau kembali
-        </p>
-      </div>
+    <details className="max-w-2xl mx-auto mt-8 pt-4 border-t border-zinc-200/80 dark:border-zinc-700">
+      <summary className="cursor-pointer py-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+        Kartu tersimpan ({favorites.length})
+      </summary>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         {favorites.map((fact) => (
           <div
             key={fact.title}
-            onClick={() => onFavoriteClick(fact)}
-            className="group cursor-pointer p-4 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-600 hover:shadow-sm transition-all duration-200 relative"
+            className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
           >
             <div className="flex justify-between items-center mb-2.5">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700 px-2 py-0.5 rounded">
@@ -121,9 +109,9 @@ export default function Favorites({ favorites, onFavoriteClick, onFavoritesUpdat
               </span>
 
               <button
-                onClick={(e) => handleRemoveFavorite(fact.title, e)}
+                onClick={() => handleRemoveFavorite(fact.title)}
                 title="Hapus dari tersimpan"
-                className="opacity-0 group-hover:opacity-100 p-1 text-zinc-400 hover:text-red-500 rounded transition-opacity"
+                className="p-2 text-zinc-600 dark:text-zinc-300 hover:text-red-600 rounded"
                 aria-label={`Hapus ${fact.title}`}
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -132,15 +120,19 @@ export default function Favorites({ favorites, onFavoriteClick, onFavoritesUpdat
               </button>
             </div>
 
-            <h4 className="font-semibold text-sm text-zinc-900 dark:text-zinc-100 line-clamp-1 mb-1 group-hover:text-zinc-700 dark:group-hover:text-zinc-300 transition-colors">
+            <button
+              type="button"
+              onClick={() => onFavoriteClick(fact)}
+              className="block w-full text-left py-1 font-semibold text-sm text-zinc-900 dark:text-zinc-100 hover:underline"
+            >
               {fact.title}
-            </h4>
+            </button>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">
               {fact.body}
             </p>
           </div>
         ))}
       </div>
-    </section>
+    </details>
   );
 }

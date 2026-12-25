@@ -11,7 +11,6 @@ interface FactCardProps {
   isRevealed?: boolean;
   onToggleReveal?: () => void;
   showAllElements?: boolean;
-  sessionProgress?: string; // e.g. "Fakta 2/3"
 }
 
 const categoryMeta: Record<string, { name: string; tagClass: string; dotClass: string }> = {
@@ -513,7 +512,6 @@ export default function FactCard({
   isRevealed = false,
   onToggleReveal,
   showAllElements = false,
-  sessionProgress,
 }: FactCardProps) {
   const [isSaved, setIsSaved] = useState(false);
   const [isClient, setIsClient] = useState(false);
@@ -623,14 +621,11 @@ export default function FactCard({
     dotClass: "bg-zinc-500",
   };
 
-  // Body text: limit to 2 lines (~120 chars) unless expanded
-  const bodyText = fact.body;
-  const isBodyLong = bodyText.length > 120;
-  const displayBody = bodyExpanded || !isBodyLong ? bodyText : bodyText.slice(0, 120) + "...";
+  const isBodyLong = fact.body.length > 120;
 
   return (
     <article className="animate-card-in bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-700 rounded-2xl p-5 sm:p-8 max-w-2xl mx-auto card-shadow hover:card-shadow-hover transition-all duration-300">
-      {/* Top Meta Bar — Clean default: only category tag + session progress */}
+      {/* Category and card actions */}
       <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-zinc-100 dark:border-zinc-800">
         <div className="flex items-center gap-2">
           {/* Category Tag */}
@@ -639,12 +634,6 @@ export default function FactCard({
             {currentCategory.name}
           </span>
 
-          {/* Session Progress */}
-          {sessionProgress && (
-            <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500">
-              {sessionProgress}
-            </span>
-          )}
         </div>
 
         {/* More actions button (⋯) — hidden elements revealed here */}
@@ -664,10 +653,6 @@ export default function FactCard({
           {/* Popup with hidden elements */}
           {showMoreActions && (
             <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl shadow-lg z-40 py-1 animate-pop-in">
-              {/* Timer */}
-              <div className="px-3 py-2 text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
-                <span>⏱️</span> <span>~20 dtk baca</span>
-              </div>
               {/* AI Badge */}
               <div className="px-3 py-2 text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
                 <span className={`w-1.5 h-1.5 rounded-full ${source === "ai" ? "bg-emerald-500" : "bg-amber-400"}`} />
@@ -697,9 +682,6 @@ export default function FactCard({
       {/* Elements shown when showAllElements is true */}
       {showAllElements && (
         <div className="flex items-center gap-2 mb-3 -mt-2">
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded text-zinc-500 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-700">
-            ⏱️ 20 dtk
-          </span>
           {source === "ai" ? (
             <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/50">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -730,6 +712,27 @@ export default function FactCard({
       <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug mb-4">
         {fact.title}
       </h2>
+
+      {/* Inti kartu */}
+      {!isEverydayEnglish && (
+        <div className="mb-5 p-4 sm:p-5 bg-gradient-to-br from-amber-50/50 via-zinc-50 to-amber-50/20 dark:from-amber-950/20 dark:via-zinc-900 dark:to-amber-950/10 border border-amber-200/70 dark:border-amber-800/40 rounded-2xl shadow-xs">
+          <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
+            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-xs shadow-xs">💡</span>
+            <span>Intinya</span>
+          </div>
+          <p className={`text-zinc-800 dark:text-zinc-200 text-sm sm:text-base leading-relaxed whitespace-pre-line ${isBodyLong && !bodyExpanded ? "line-clamp-3" : ""}`}>
+            {formatInlineMarkdown(fact.body)}
+          </p>
+          {isBodyLong && !bodyExpanded && (
+            <button
+              onClick={() => setBodyExpanded(true)}
+              className="mt-1 text-xs text-amber-700 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-300 font-medium underline underline-offset-2"
+            >
+              Baca lanjutannya
+            </button>
+          )}
+        </div>
+      )}
 
       {/* 2. Code / Example */}
       <div className="mb-5 rounded-xl border border-zinc-200 dark:border-zinc-700 overflow-hidden bg-zinc-50/70 dark:bg-zinc-800/50 shadow-sm">
@@ -812,35 +815,9 @@ export default function FactCard({
               <span className="text-base group-hover:scale-110 transition-transform">👁️</span>
               <span>{isInterview ? "Lihat contoh jawaban" : isEverydayEnglish ? "Lihat artinya" : "Lihat hasilnya"}</span>
             </div>
-            {fact.category !== "affirmation" && fact.category !== "confidence" && !isInterview && !isEverydayEnglish && (
-              <span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-normal">
-                Coba tebak dulu.
-              </span>
-            )}
           </button>
         )}
       </div>
-
-      {/* 4. Penjelasan Singkat — limited to 2 lines by default */}
-      {!isEverydayEnglish && (
-        <div className="mb-5 p-4 sm:p-5 bg-gradient-to-br from-amber-50/50 via-zinc-50 to-amber-50/20 dark:from-amber-950/20 dark:via-zinc-900 dark:to-amber-950/10 border border-amber-200/70 dark:border-amber-800/40 rounded-2xl shadow-xs">
-          <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
-            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-xs shadow-xs">💡</span>
-            <span>Intinya</span>
-          </div>
-          <p className="text-zinc-800 dark:text-zinc-200 text-sm sm:text-base font-normal leading-relaxed whitespace-pre-line pl-0.5">
-            {formatInlineMarkdown(displayBody)}
-          </p>
-          {isBodyLong && !bodyExpanded && (
-            <button
-              onClick={() => setBodyExpanded(true)}
-              className="mt-1 text-xs text-amber-700 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-300 font-medium underline underline-offset-2"
-            >
-              Baca lanjutannya
-            </button>
-          )}
-        </div>
-      )}
 
       {/* 5. Bedah Logika & Langkah Praktis — collapsed by default */}
       <div className="pt-2">

@@ -124,8 +124,16 @@ export default function TopicDropdown({
   onCategorySelect,
 }: TopicDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const current = getTopicLabel(selectedCategory);
+  const search = query.trim().toLowerCase();
+  const visibleGroups = topicGroups.map((group) => ({
+    ...group,
+    items: group.items.filter(({ id, label }) => label.toLowerCase().includes(search) || id.includes(search)),
+  })).filter(({ items }) => items.length > 0);
 
   // Close on outside click
   useEffect(() => {
@@ -143,9 +151,13 @@ export default function TopicDropdown({
   // Close on Escape
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key === "Escape") {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
     }
     if (isOpen) {
+      searchRef.current?.focus();
       document.addEventListener("keydown", handleKey);
       return () => document.removeEventListener("keydown", handleKey);
     }
@@ -154,10 +166,11 @@ export default function TopicDropdown({
   const handleSelect = (id: string) => {
     onCategorySelect(id);
     setIsOpen(false);
+    triggerRef.current?.focus({ preventScroll: true });
   };
 
   // Build recent/favorite topics (up to 5, excluding current)
-  const recentItems = recentTopics
+  const recentItems = (search ? [] : recentTopics)
     .filter((id) => id !== selectedCategory)
     .slice(0, 4)
     .map((id) => getTopicLabel(id));
@@ -166,9 +179,13 @@ export default function TopicDropdown({
     <div ref={dropdownRef} className="relative inline-block mb-6">
       {/* Trigger Button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        ref={triggerRef}
+        onClick={() => {
+          setQuery("");
+          setIsOpen(!isOpen);
+        }}
         className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors shadow-sm"
-        aria-haspopup="listbox"
+        aria-controls={isOpen ? "topic-options" : undefined}
         aria-expanded={isOpen}
       >
         <span>{current.icon}</span>
@@ -185,7 +202,18 @@ export default function TopicDropdown({
 
       {/* Dropdown Panel */}
       {isOpen && (
-        <div className="absolute left-0 top-full mt-2 w-72 sm:w-80 max-h-[70vh] overflow-y-auto rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-xl z-50 animate-pop-in">
+        <div id="topic-options" className="absolute left-0 top-full mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] max-h-[65dvh] overflow-y-auto rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-xl z-50 animate-pop-in">
+          <div className="sticky top-0 z-10 bg-white dark:bg-zinc-900 p-3 border-b border-zinc-100 dark:border-zinc-800">
+            <input
+              ref={searchRef}
+              type="search"
+              aria-label="Cari topik"
+              placeholder="Cari topik"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-600 bg-transparent px-3 py-2 text-base"
+            />
+          </div>
           {/* Recent / Favorites */}
           {recentItems.length > 0 && (
             <div className="px-3 pt-3 pb-1">
@@ -214,12 +242,12 @@ export default function TopicDropdown({
 
           {/* All Topics (grouped) */}
           <div className="px-3 py-2">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2 px-1">
-              Semua topik
-            </p>
-            {topicGroups.map((group) => (
+            {visibleGroups.length === 0 && (
+              <p role="status" className="px-1 py-3 text-sm text-zinc-600 dark:text-zinc-300">Belum ketemu topiknya. Coba kata lain.</p>
+            )}
+            {visibleGroups.map((group) => (
               <div key={group.name} className="mb-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-300 dark:text-zinc-600 px-1 mb-1">
+                <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300 px-1 mb-1">
                   {group.name}
                 </p>
                 <div className="space-y-0.5">
