@@ -29,20 +29,35 @@ export const CATEGORIES = [
   "testing",
 ] as const;
 
+const nonEmptyText = z.string().trim().min(1);
+const workedContent = z.string().refine((value) => {
+  const content = value
+    .replace(/[\u200B-\u200D\u2060\uFEFF]/g, "")
+    .trim()
+    .replace(/^```[^\r\n]*\r?\n([\s\S]*?)```$/, "$1")
+    .trim();
+  return content.length > 0
+    && !/^[-–—.…?*`_\s]+$/.test(content)
+    && !/^(?:n\s*\/\s*a|tbd|placeholder|belum tersedia|tidak ada (?:contoh|hasil))\.?$/i.test(content);
+}, "Isi contoh atau hasil harus konkret.");
+
 export const FactSchema = z.object({
   category: z.enum(CATEGORIES),
-  title: z.string().max(250),
-  body: z.string(),
-  example: z.string(),
-  result: z.string(),
-  why: z.string(),
-  howTo: z.array(z.string()).min(1).max(8),
-  usage: z.string(),
+  title: nonEmptyText.max(250),
+  body: nonEmptyText,
+  example: workedContent,
+  exampleFormat: z.enum(["code", "text"]).optional(),
+  result: workedContent,
+  why: nonEmptyText,
+  howTo: z.array(nonEmptyText).min(1).max(8),
+  usage: nonEmptyText,
   quote: z.string().optional(), // Optional quote for design, affirmation, publicspeaking & confidence
 });
 
 export type Fact = z.infer<typeof FactSchema>;
 export type Category = Fact["category"];
+
+export const FACT_REQUEST_TIMEOUT_MS = 6000;
 
 export const RequestSchema = z.object({
   category: z.enum([...CATEGORIES, "mixed"]),

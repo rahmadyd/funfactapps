@@ -7,7 +7,6 @@ import { useState, useEffect } from "react";
 interface FactCardProps {
   fact: Fact;
   source?: "ai" | "seed";
-  isLoading?: boolean;
   onSaveToggle?: (saved: boolean) => void;
   isRevealed?: boolean;
   onToggleReveal?: () => void;
@@ -472,10 +471,24 @@ function renderFormattedResult(
   );
 }
 
+export function FactCardSkeleton() {
+  return (
+    <div aria-hidden="true" className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700 rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto shadow-sm">
+      <div className="flex justify-between items-center mb-6">
+        <div className="h-6 w-28 bg-zinc-100 dark:bg-zinc-800 rounded-full animate-pulse" />
+        <div className="h-7 w-20 bg-zinc-100 dark:bg-zinc-800 rounded-lg animate-pulse" />
+      </div>
+      <div className="h-8 w-3/4 bg-zinc-100 dark:bg-zinc-800 rounded-md mb-3 animate-pulse" />
+      <div className="h-5 w-full bg-zinc-100 dark:bg-zinc-800 rounded-md mb-6 animate-pulse" />
+      <div className="h-28 w-full bg-zinc-100 dark:bg-zinc-800 rounded-xl mb-4 animate-pulse" />
+      <div className="h-10 w-full bg-zinc-100 dark:bg-zinc-800 rounded-xl animate-pulse" />
+    </div>
+  );
+}
+
 export default function FactCard({
   fact,
   source = "ai",
-  isLoading = false,
   onSaveToggle,
   isRevealed = false,
   onToggleReveal,
@@ -533,13 +546,15 @@ export default function FactCard({
     } catch { /* ignore */ }
   };
 
-  const isCodeExample = [
+  const usesCodeLayout = [
     "python", "machinelearning", "react", "nodejs", "sql", "nosql",
     "excel", "linux", "git", "cicd", "docker", "tailwind",
     "javascript", "htmlcss", "dsa", "networking", "restapi", "testing",
   ].includes(fact.category);
+  const isCodeExample = usesCodeLayout && fact.exampleFormat !== "text";
 
   const getExampleHeader = () => {
+    if (usesCodeLayout && !isCodeExample) return "Contoh";
     switch (fact.category) {
       case "excel": return "Kasus & Rumus Excel";
       case "sql": return "Query SQL";
@@ -556,7 +571,7 @@ export default function FactCard({
       case "affirmation": return "Afirmasi Harian";
       case "publicspeaking": return "Script Percakapan & Cara Praktik Langsung";
       case "confidence": return "Latihan Aksi & Teknik Fisik/Mental";
-      case "ielts": case "toefl": return "Contoh Frasa / Kalimat";
+      case "ielts": case "toefl": return "Contoh atau Latihan";
       case "javascript": return "Kode JavaScript / TypeScript";
       case "htmlcss": return "Markup HTML & CSS";
       case "dsa": return "Pseudocode / Algoritma";
@@ -568,6 +583,7 @@ export default function FactCard({
   };
 
   const getResultHeader = () => {
+    if (usesCodeLayout && !isCodeExample) return "Hasil & Penjelasan";
     switch (fact.category) {
       case "excel": return "Hasil Sel / Output";
       case "sql": case "nosql": return "Hasil Query / Output";
@@ -577,10 +593,10 @@ export default function FactCard({
       case "cicd": return "Hasil Eksekusi Pipeline";
       case "docker": return "Hasil Container / Image";
       case "tailwind": return "Efek Tampilan & Styling";
-      case "affirmation": return "Refleksi & Mindset Shift";
-      case "publicspeaking": return "Respon Lawan Bicara & Efek Diplomatis";
-      case "confidence": return "Sensasi Fisik & Hasil Latihan";
-      case "ielts": case "toefl": return "Arti & Analisa";
+      case "affirmation": return "Refleksi & Langkah Berikutnya";
+      case "publicspeaking": return "Perbedaan yang Bisa Diamati";
+      case "confidence": return "Hasil Pengamatan";
+      case "ielts": case "toefl": return "Jawaban & Penjelasan";
       case "javascript": case "htmlcss": case "dsa": case "testing": return "Hasil Eksekusi";
       case "networking": case "restapi": return "Response / Efek";
       default: return "Arti / Hasil";
@@ -589,8 +605,8 @@ export default function FactCard({
 
   const getWhyHeader = () => {
     switch (fact.category) {
-      case "publicspeaking": return "Kenapa Trik Ini Meluluhkan Lawan Bicara?";
-      case "confidence": return "Mekanisme Otak & Tubuh di Balik Latihan Ini";
+      case "publicspeaking": return "Mengapa Ini Membantu Komunikasi?";
+      case "confidence": return "Mengapa Latihan Ini Membantu?";
       default: return "Mengapa Bisa Begini?";
     }
   };
@@ -620,21 +636,6 @@ export default function FactCard({
   const bodyText = fact.body;
   const isBodyLong = bodyText.length > 120;
   const displayBody = bodyExpanded || !isBodyLong ? bodyText : bodyText.slice(0, 120) + "...";
-
-  if (isLoading) {
-    return (
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700 rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto shadow-sm">
-        <div className="flex justify-between items-center mb-6">
-          <div className="h-6 w-28 bg-zinc-100 dark:bg-zinc-800 rounded-full animate-pulse" />
-          <div className="h-7 w-20 bg-zinc-100 dark:bg-zinc-800 rounded-lg animate-pulse" />
-        </div>
-        <div className="h-8 w-3/4 bg-zinc-100 dark:bg-zinc-800 rounded-md mb-3 animate-pulse" />
-        <div className="h-5 w-full bg-zinc-100 dark:bg-zinc-800 rounded-md mb-6 animate-pulse" />
-        <div className="h-28 w-full bg-zinc-100 dark:bg-zinc-800 rounded-xl mb-4 animate-pulse" />
-        <div className="h-10 w-full bg-zinc-100 dark:bg-zinc-800 rounded-xl animate-pulse" />
-      </div>
-    );
-  }
 
   return (
     <article className="animate-card-in bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-700 rounded-2xl p-5 sm:p-8 max-w-2xl mx-auto card-shadow hover:card-shadow-hover transition-all duration-300">

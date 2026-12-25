@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import TopicDropdown from "@/components/TopicDropdown";
-import FactCard from "@/components/FactCard";
+import FactCard, { FactCardSkeleton } from "@/components/FactCard";
 import SessionComplete from "@/components/SessionComplete";
 import Favorites from "@/components/Favorites";
-import { Fact } from "@/lib/schema";
+import { FACT_REQUEST_TIMEOUT_MS, FactSchema, type Category, type Fact } from "@/lib/schema";
+import { pickSeedFact } from "@/lib/seed-facts";
 import {
   getFavorites,
   addToRecent,
@@ -23,19 +24,19 @@ import {
   setQuickNote,
   type ThemeOption,
 } from "@/lib/storage";
-import seed from "@/data/seed-facts.json";
 
 type Source = "ai" | "seed";
 
 export default function HomePage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("python");
+  const [selectedCategory, setSelectedCategory] = useState<Category>("python");
   const [currentFact, setCurrentFact] = useState<Fact | null>(null);
   const [source, setSource] = useState<Source>("ai");
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [favorites, setFavorites] = useState<Fact[]>([]);
   const [isClient, setIsClient] = useState(false);
   const [cooldown, setCooldown] = useState(false);
   const [isRevealed, setIsRevealed] = useState(false);
+  const activeRequest = useRef<AbortController | null>(null);
 
   // Session state
   const [sessionCount, setSessionCount] = useState(0);
@@ -62,42 +63,14 @@ export default function HomePage() {
   // Settings panel
   const [showSettings, setShowSettings] = useState(false);
 
-  useEffect(() => {
-    setIsClient(true);
-    setFavorites(getFavorites());
-
-    // Load from storage
-    const savedTopic = getLastTopic();
-    setSelectedCategory(savedTopic);
-
-    const savedSize = getSessionSize();
-    setSessionSizeState(savedSize);
-
-    const savedTheme = getTheme();
-    setThemeState(savedTheme);
-    applyTheme(savedTheme);
-
-    const streak = getStreak();
-    setStreakDays(streak.days);
-    setIsReturning(streak.isReturning);
-
-    setShowAll(getShowAllElements());
-    setQuickNoteState(getQuickNote());
-
-    // Build recent topics from recent fact titles — use localStorage topics
-    const storedRecent = getRecentTopics();
-    setRecentTopics(storedRecent);
-
-    // Auto-load fact for last topic
-    fetchRandomFact(savedTopic);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   function getRecentTopics(): string[] {
     try {
       if (typeof window === "undefined") return [];
       const val = localStorage.getItem("ff-recent-topics");
-      return val ? JSON.parse(val) : [];
+      const topics = val ? JSON.parse(val) : [];
+      return Array.isArray(topics)
+        ? topics.filter((topic) => FactSchema.shape.category.safeParse(topic).success)
+        : [];
     } catch {
       return [];
     }
@@ -127,73 +100,102 @@ export default function HomePage() {
     }
   }
 
-  const fetchRandomFact = useCallback(async (targetCategory?: string | unknown) => {
-    if (cooldown || isLoading) return;
-
-    const catToFetch = typeof targetCategory === "string" ? targetCategory : selectedCategory;
-
+  const fetchRandomFact = useCallback(async (category: Category) => {
+    const deadline = performance.now() + FACT_REQUEST_TIMEOUT_MS;
+    activeRequest.current?.abort();
+    const controller = new AbortController();
+    activeRequest.current = controller;
     setIsLoading(true);
     setCooldown(true);
     setIsRevealed(false);
+    setCurrentFact(null);
 
     const recentTitles = getRecent().slice(0, 15);
+    const finish = (candidate?: Fact, factSource: Source = "seed") => {
+      if (activeRequest.current !== controller) return;
+      activeRequest.current = null;
+      const fact = candidate ?? pickSeedFact(category, recentTitles);
+      if (fact) {
+        setCurrentFact(fact);
+        setSource(factSource);
+        addToRecent(fact.title);
+        setSessionCount((prev) => prev + 1);
+      }
+      setIsLoading(false);
+    };
+
+    const timeout = window.setTimeout(() => {
+      controller.abort();
+      finish();
+    }, Math.max(0, deadline - performance.now()));
 
     try {
       const response = await fetch("/api/fact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ category: catToFetch, avoid: recentTitles }),
+        body: JSON.stringify({ category, avoid: recentTitles }),
+        signal: controller.signal,
       });
 
       if (response.ok) {
         const data = await response.json();
-        setCurrentFact(data.fact);
-        setSource(data.source);
-
-        if (process.env.NODE_ENV === "development" || data.source === "seed") {
-          console.log(
-            `[funfact] source=${data.source}`,
-            data._model ? `model=${data._model}` : "",
-            data._fallbackReason ? `reason=${data._fallbackReason}` : ""
-          );
+        const parsed = FactSchema.safeParse(data?.fact);
+        if (parsed.success && parsed.data.category === category && performance.now() < deadline) {
+          finish(parsed.data, data.source === "ai" ? "ai" : "seed");
+          return;
         }
-
-        if (data.fact?.title) {
-          addToRecent(data.fact.title);
-        }
-
-        setSessionCount((prev) => prev + 1);
-      } else {
-        const pool = seed.filter((f) => f.category === catToFetch);
-        const fallbackFact = pool.length > 0
-          ? pool[Math.floor(Math.random() * pool.length)]
-          : seed[Math.floor(Math.random() * seed.length)];
-        setCurrentFact(fallbackFact as Fact);
-        setSource("seed");
-        setSessionCount((prev) => prev + 1);
       }
     } catch {
-      const pool = seed.filter((f) => f.category === catToFetch);
-      const fallbackFact = pool.length > 0
-        ? pool[Math.floor(Math.random() * pool.length)]
-        : seed[Math.floor(Math.random() * seed.length)];
-      setCurrentFact(fallbackFact as Fact);
-      setSource("seed");
-      setSessionCount((prev) => prev + 1);
+      // Use a local card if the connection fails or the request times out.
     } finally {
-      setIsLoading(false);
-      setTimeout(() => setCooldown(false), 500);
+      window.clearTimeout(timeout);
     }
-  }, [cooldown, isLoading, selectedCategory]);
+
+    finish();
+  }, []);
+
+  useEffect(() => {
+    setIsClient(true);
+    setFavorites(getFavorites());
+
+    const savedTopic = FactSchema.shape.category.safeParse(getLastTopic());
+    const initialTopic = savedTopic.success ? savedTopic.data : "python";
+    setSelectedCategory(initialTopic);
+    setSessionSizeState(getSessionSize());
+
+    const savedTheme = getTheme();
+    setThemeState(savedTheme);
+    applyTheme(savedTheme);
+
+    const streak = getStreak();
+    setStreakDays(streak.days);
+    setIsReturning(streak.isReturning);
+
+    setShowAll(getShowAllElements());
+    setQuickNoteState(getQuickNote());
+    setRecentTopics(getRecentTopics());
+    fetchRandomFact(initialTopic);
+
+    return () => {
+      activeRequest.current?.abort();
+      activeRequest.current = null;
+    };
+  }, [fetchRandomFact]);
+
+  useEffect(() => {
+    if (isLoading || !cooldown) return;
+    const timeout = window.setTimeout(() => setCooldown(false), 500);
+    return () => window.clearTimeout(timeout);
+  }, [isLoading, cooldown]);
 
   const handleNextFact = useCallback(() => {
-    // Check if session will be complete after this
-    if (sessionCount >= sessionSize) {
+    if (!isClient || isSessionComplete || isLoading || cooldown || activeRequest.current) return;
+    if (currentFact && sessionCount >= sessionSize) {
       setIsSessionComplete(true);
       return;
     }
-    fetchRandomFact();
-  }, [sessionCount, sessionSize, fetchRandomFact]);
+    fetchRandomFact(selectedCategory);
+  }, [isClient, isSessionComplete, isLoading, cooldown, currentFact, sessionCount, sessionSize, fetchRandomFact, selectedCategory]);
 
   const toggleReveal = useCallback(() => {
     setIsRevealed((prev) => !prev);
@@ -202,10 +204,13 @@ export default function HomePage() {
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
+      if (e.defaultPrevented || e.repeat || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.target instanceof Element && e.target.closest(
+        "button, a[href], input, textarea, select, summary, [contenteditable]:not([contenteditable='false']), [role='button'], [role='option']"
+      )) {
         return;
       }
+      if (!currentFact || isSessionComplete || isLoading) return;
 
       if (e.code === "Space" || e.code === "ArrowRight") {
         e.preventDefault();
@@ -218,9 +223,12 @@ export default function HomePage() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleNextFact, toggleReveal]);
+  }, [currentFact, isSessionComplete, isLoading, handleNextFact, toggleReveal]);
 
-  const handleCategorySelect = (category: string) => {
+  const handleCategorySelect = (topic: string) => {
+    const parsed = FactSchema.shape.category.safeParse(topic);
+    if (!parsed.success) return;
+    const category = parsed.data;
     setSelectedCategory(category);
     setLastTopic(category);
     addRecentTopic(category);
@@ -230,6 +238,18 @@ export default function HomePage() {
   };
 
   const handleFavoriteClick = (fact: Fact) => {
+    const category = FactSchema.shape.category.safeParse(fact.category);
+    if (!category.success) return;
+    activeRequest.current?.abort();
+    activeRequest.current = null;
+    setIsLoading(false);
+    setCooldown(false);
+    if (category.data !== selectedCategory) {
+      setSelectedCategory(category.data);
+      setLastTopic(category.data);
+      addRecentTopic(category.data);
+      setSessionCount(0);
+    }
     setCurrentFact(fact);
     setSource("seed");
     setIsRevealed(true);
@@ -245,15 +265,10 @@ export default function HomePage() {
     setFavorites(getFavorites());
   };
 
-  const handleSessionFinish = () => {
-    // Just stay on the completion screen — user is done
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   const handleSessionContinue = () => {
     setSessionCount(0);
     setIsSessionComplete(false);
-    fetchRandomFact();
+    fetchRandomFact(selectedCategory);
   };
 
   const handleThemeChange = (t: ThemeOption) => {
@@ -281,16 +296,7 @@ export default function HomePage() {
   // Focus level
   const focusLevel = sessionCount <= 3 ? "Pemula Penasaran" : sessionCount <= 7 ? "Fokus Terpacu 🔥" : "Master Micro-Learning 🚀";
 
-  if (!currentFact && !isSessionComplete) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-zinc-950">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-2 border-zinc-900 dark:border-zinc-100 border-t-transparent mx-auto" />
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Menyiapkan kartu...</p>
-        </div>
-      </div>
-    );
-  }
+  const isLastFact = Boolean(currentFact) && sessionCount >= sessionSize;
 
   return (
     <div className="min-h-screen bg-page text-page selection:bg-zinc-200 dark:selection:bg-zinc-700">
@@ -304,7 +310,7 @@ export default function HomePage() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span>Fakta <strong>{sessionCount}</strong>/{sessionSize}</span>
+              <span>Fakta <strong>{Math.min(sessionCount, sessionSize)}</strong>/{sessionSize}</span>
               <span className="text-zinc-300 dark:text-zinc-600">•</span>
               <span className="text-zinc-500 dark:text-zinc-400 text-[11px]">{focusLevel}</span>
             </div>
@@ -422,9 +428,8 @@ export default function HomePage() {
         {isSessionComplete ? (
           <>
             <SessionComplete
-              sessionSize={sessionSize}
+              factsSeen={sessionCount}
               streakDays={streakDays}
-              onFinish={handleSessionFinish}
               onContinue={handleSessionContinue}
             />
 
@@ -449,18 +454,22 @@ export default function HomePage() {
         ) : (
           <>
             {/* Main Fact Card */}
-            <main className="mb-6">
-              {currentFact && (
+            <main className="mb-6" aria-busy={isLoading}>
+              {isLoading ? <FactCardSkeleton /> : currentFact?.category === selectedCategory ? (
                 <FactCard
+                  key={currentFact.title}
                   fact={currentFact}
                   source={source}
-                  isLoading={isLoading}
                   onSaveToggle={handleSaveToggle}
                   isRevealed={isRevealed}
                   onToggleReveal={toggleReveal}
                   showAllElements={showAll}
-                  sessionProgress={`Fakta ${sessionCount}/${sessionSize}`}
+                  sessionProgress={`Fakta ${Math.min(sessionCount, sessionSize)}/${sessionSize}`}
                 />
+              ) : (
+                <p role="status" className="py-8 text-center text-sm text-zinc-600 dark:text-zinc-400">
+                  Fakta untuk topik ini belum tersedia. Coba lagi atau pilih topik lain.
+                </p>
               )}
             </main>
 
@@ -484,7 +493,7 @@ export default function HomePage() {
                   <span>Menyiapkan...</span>
                 ) : (
                   <>
-                    <span>Fakta Selanjutnya</span>
+                    <span>{isLastFact ? "Selesaikan sesi" : currentFact ? "Fakta Selanjutnya" : "Coba lagi"}</span>
                     <svg className="w-4 h-4 text-zinc-400 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>

@@ -68,7 +68,8 @@ export function getRecent(): string[] {
   try {
     if (typeof window === "undefined") return [];
     const data = localStorage.getItem(RECENT_KEY);
-    return data ? JSON.parse(data) : [];
+    const recent = data ? JSON.parse(data) : [];
+    return Array.isArray(recent) ? recent.filter((title) => typeof title === "string") : [];
   } catch {
     return [];
   }

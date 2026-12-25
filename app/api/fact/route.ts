@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { buildMessages, pickCategory } from "@/lib/prompts";
-import { FactSchema, CATEGORIES } from "@/lib/schema";
+import { FactSchema, CATEGORIES, FACT_REQUEST_TIMEOUT_MS } from "@/lib/schema";
+import { pickSeedFact } from "@/lib/seed-facts";
 import seed from "@/data/seed-facts.json";
 
 export const maxDuration = 30;
@@ -90,6 +91,7 @@ export async function GET() {
  * Prioritas: AI (Groq) → retry dengan model fallback → seed data.
  */
 export async function POST(req: Request) {
+  const deadline = performance.now() + FACT_REQUEST_TIMEOUT_MS;
   let bodyJson: unknown = {};
   try {
     bodyJson = await req.json();
@@ -131,12 +133,14 @@ export async function POST(req: Request) {
         (bodyJson as Record<string, unknown>).category = "testing";
     }
   } catch {
-    bodyJson = {};
+    return NextResponse.json({ error: "Permintaan fakta tidak valid." }, { status: 400 });
   }
 
   const parsed = ReqSchema.safeParse(bodyJson);
-  const category = parsed.success ? parsed.data.category : "mixed";
-  const avoid = parsed.success ? parsed.data.avoid : [];
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Permintaan fakta tidak valid." }, { status: 400 });
+  }
+  const { category, avoid } = parsed.data;
   const cat = pickCategory(category);
 
   const apiKey = cleanApiKey(process.env.GROQ_API_KEY);
@@ -146,7 +150,8 @@ export async function POST(req: Request) {
     apiKey.trim().length > 10;
 
   // ── AI Generation (Groq) dengan retry + fallback model ──────────────
-  if (isKeyValid) {
+  const timeLeft = Math.floor(deadline - performance.now());
+  if (isKeyValid && timeLeft > 0 && !req.signal.aborted) {
     const primaryModel = cleanModel(process.env.GROQ_MODEL);
     // Buat daftar model: primary dulu, lalu fallback yang belum ada
     const modelsToTry = [
@@ -154,11 +159,12 @@ export async function POST(req: Request) {
       ...FALLBACK_MODELS.filter((m) => m !== primaryModel),
     ];
 
-    const MAX_ATTEMPTS = 3; // Maks 3 percobaan total (bisa beda model tiap attempt)
+    const signal = AbortSignal.any([req.signal, AbortSignal.timeout(timeLeft)]);
     const errors: string[] = [];
 
-    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-      const model = modelsToTry[Math.min(attempt, modelsToTry.length - 1)];
+    for (let attempt = 0; attempt < modelsToTry.length; attempt++) {
+      if (signal.aborted || performance.now() >= deadline) break;
+      const model = modelsToTry[attempt];
 
       try {
         // Setiap attempt menggunakan subtopik random baru (karena buildMessages panggil getRandomSubtopic)
@@ -180,7 +186,7 @@ export async function POST(req: Request) {
               max_tokens: 2048,
               response_format: { type: "json_object" },
             }),
-            signal: AbortSignal.timeout(15000),
+            signal,
           }
         );
 
@@ -202,8 +208,7 @@ export async function POST(req: Request) {
           continue;
         }
 
-        // Parse JSON dari AI
-        let jsonData: Record<string, unknown>;
+        let jsonData: unknown;
         try {
           jsonData = JSON.parse(raw);
         } catch {
@@ -213,26 +218,7 @@ export async function POST(req: Request) {
           continue;
         }
 
-        // Auto-fix untuk masalah umum sebelum validasi schema
-        if (jsonData.howTo && !Array.isArray(jsonData.howTo)) {
-          jsonData.howTo = [String(jsonData.howTo)];
-        } else if (!jsonData.howTo || !Array.isArray(jsonData.howTo) || jsonData.howTo.length === 0) {
-          jsonData.howTo = ["Terapkan konsep ini dalam alur kerja atau latihan harian Anda."];
-        }
-        if (typeof jsonData.title === "string" && jsonData.title.length > 250) {
-          jsonData.title = jsonData.title.substring(0, 247) + "...";
-        }
-        if (!jsonData.title) jsonData.title = `Fakta Menarik ${cat.toUpperCase()}`;
-        if (!jsonData.body) jsonData.body = "Konsep esensial yang sangat berguna dipahami.";
-        if (!jsonData.example) jsonData.example = "-";
-        if (!jsonData.result) jsonData.result = "-";
-        if (!jsonData.why) jsonData.why = String(jsonData.body || "");
-        if (!jsonData.usage) jsonData.usage = "Dapat diaplikasikan langsung dalam praktik sehari-hari.";
-        // Hapus field category dari AI response (kita set manual dari request)
-        delete jsonData.category;
-
-        // Validasi dengan Zod safeParse
-        const validated = FactSchema.safeParse({ ...jsonData, category: cat });
+        const validated = FactSchema.safeParse(jsonData);
         if (!validated.success) {
           const schemaErrors = validated.error.flatten();
           const errMsg = `[attempt ${attempt + 1}] Schema validation failed (model: ${model}): ${JSON.stringify(schemaErrors.fieldErrors)}`;
@@ -241,13 +227,19 @@ export async function POST(req: Request) {
           continue;
         }
 
-        // ✅ Sukses! Return AI-generated fact
+        if (validated.data.category !== cat) {
+          errors.push(`[attempt ${attempt + 1}] Unexpected category: ${validated.data.category}`);
+          continue;
+        }
+
+        if (signal.aborted || performance.now() >= deadline) break;
         return NextResponse.json({
           fact: validated.data,
           source: "ai" as const,
           _model: model,
         });
       } catch (err) {
+        if (signal.aborted) break;
         const errMsg = `[attempt ${attempt + 1}] Exception (model: ${model}): ${err instanceof Error ? err.message : String(err)}`;
         console.error(`[funfact] ${errMsg}`);
         errors.push(errMsg);
@@ -255,50 +247,17 @@ export async function POST(req: Request) {
       }
     }
 
-    // Semua attempt AI gagal — log semua error untuk debugging
-    console.error(
-      `[funfact] ❌ All ${MAX_ATTEMPTS} AI attempts failed for category "${cat}". Errors:\n` +
-        errors.map((e, i) => `  ${i + 1}. ${e}`).join("\n")
-    );
-
-    // Return seed dengan info error (untuk debugging di production)
-    const pool = (seed as any[]).filter((f) => f.category === cat);
-    const fact =
-      pool.length > 0
-        ? pool[Math.floor(Math.random() * pool.length)]
-        : seed[Math.floor(Math.random() * seed.length)];
-
-    return NextResponse.json({
-      fact,
-      source: "seed" as const,
-      _fallbackReason: errors[errors.length - 1] || "unknown",
-      _allErrors: errors,
-    });
+    if (!req.signal.aborted) {
+      if (signal.aborted || performance.now() >= deadline) {
+        errors.push(`Groq time budget exceeded (${FACT_REQUEST_TIMEOUT_MS} ms)`);
+      }
+      console.error(`[funfact] AI generation failed for category "${cat}":\n${errors.join("\n")}`);
+    }
   }
 
-  // ── API Key tidak ada → seed data ──────────────────────────────────
-  console.warn(
-    "[funfact] ⚠️ Groq API key is not configured. Set GROQ_API_KEY in environment variables."
-  );
-
-  try {
-    const pool = (seed as any[]).filter((f) => f.category === cat);
-    const fact =
-      pool.length > 0
-        ? pool[Math.floor(Math.random() * pool.length)]
-        : seed[Math.floor(Math.random() * seed.length)];
-
-    return NextResponse.json({
-      fact,
-      source: "seed" as const,
-      _fallbackReason: "GROQ_API_KEY not configured",
-    });
-  } catch {
-    const fallback = seed[0];
-    return NextResponse.json({
-      fact: fallback,
-      source: "seed" as const,
-      _fallbackReason: "seed pool error",
-    });
+  const fact = pickSeedFact(cat, avoid);
+  if (!fact) {
+    return NextResponse.json({ error: "Fakta untuk topik ini belum tersedia." }, { status: 503 });
   }
+  return NextResponse.json({ fact, source: "seed" as const });
 }

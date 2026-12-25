@@ -11,7 +11,7 @@ export const pythonSubtopics = [
   "integer dan float",
   "generator dan iterator",
   "file dan path",
-  "sifat unik bahasa Python (Zen of Python, sejarah, nama)",
+  "sejarah dan prinsip Zen of Python yang terlihat dalam praktik",
   "trik satu baris yang berguna"
 ];
 
@@ -151,7 +151,7 @@ export const excelSubtopics = [
 ];
 
 export const ieltsSubtopics = [
-  "Band 7+ Academic Collocations & Vocabulary",
+  "Academic Collocations & Vocabulary dalam konteks soal IELTS",
   "Writing Task 1: Ragam kosakata tren grafik (plummet, surge, plateau)",
   "Writing Task 2: Struktur esai efektif (PEEL paragraph method)",
   "Writing Task 2: Menghindari overgeneralization (tentative language / hedging)",
@@ -160,20 +160,20 @@ export const ieltsSubtopics = [
   "Reading: Trik membedakan FALSE vs NOT GIVEN",
   "Listening: Waspada terhadap distractor (perubahan info mendadak)",
   "Signposting & Cohesive Devices (Furthermore, Conversely, In contrast)",
-  "Grammar: Menggunakan Inversion dan Conditional Clauses untuk Band 8+"
+  "Grammar: memilih struktur kalimat yang jelas dan akurat"
 ];
 
 export const affirmationSubtopics = [
-  "Mengatasi Impostor Syndrome (merasa tidak cukup pintar)",
-  "Memulai hari tanpa rasa cemas dan overwhelmed",
-  "Menerima kesalahan kode/tugas sebagai proses iterasi belajar",
-  "Berani mengutarakan ide dan bertanya tanpa takut dihakimi",
-  "Growth Mindset: 'Belum bisa' bukan berarti 'tidak mampu'",
-  "Detoks perbandingan diri dengan pencapaian orang lain di medsos",
-  "Stoic Control: Fokus hanya pada usaha dan respon pribadimu",
-  "Merayakan Small Wins harian untuk menjaga motivasi belajar",
-  "Menghargai istirahat dan batasan diri tanpa rasa bersalah",
-  "Kepercayaan diri saat menghadapi wawancara kerja dan tantangan baru"
+  "Kalimat pengingat saat merasa belum cukup mampu",
+  "Kalimat untuk memilih satu prioritas saat tugas menumpuk",
+  "Membingkai ulang kesalahan sebagai bahan belajar",
+  "Pengingat untuk meminta bantuan saat buntu",
+  "Mengubah 'aku tidak bisa' menjadi kalimat yang memberi ruang belajar",
+  "Pengingat saat membandingkan diri dengan orang lain di media sosial",
+  "Mengarahkan perhatian ke hal yang bisa diusahakan",
+  "Mengakui kemajuan kecil dari usaha hari ini",
+  "Memberi diri izin untuk beristirahat",
+  "Kalimat pengingat sebelum mencoba tugas baru"
 ];
 
 export const linuxSubtopics = [
@@ -252,18 +252,18 @@ export const tailwindSubtopics = [
 ];
 
 export const publicspeakingSubtopics = [
-  "Cara Menolak Permintaan Atasan/Orang Penting Tanpa Terkesan Membangkang (Diplomatic Cushion)",
-  "Cara Menjawab Spontan saat Ditodong Bicara Mendadak di Depan Rapat (Metode Jam 3 Arah / PREP)",
-  "Cara Bicara Diplomatis saat Menegur atau Tidak Sependapat dengan Pimpinan Tanpa Emosional",
-  "Cara Menghilangkan Gagap dan Kebiasaan 'Eee... / Ummm...' saat Berbicara (The 2-Second Lock)",
-  "Cara Mengatasi Otak Blank / Lupa Materi di Tengah Panggung atau Rapat Tanpa Panik",
-  "Cara Menyampaikan Kabar Buruk atau Kesalahan Kerja ke Klien Besar Secara Solutif & Berwibawa",
-  "Cara Negosiasi Gaji atau Anggaran Menggunakan Teknik Calibrated Questions (Kata Apa & Bagaimana)",
-  "Cara Menghadapi Orang Penting yang Sedang Emosi / Skeptis dengan Validasi Emosional Taktis",
-  "Cara Menghindari Jebakan 'Terlalu Banyak Minta Maaf' yang Bikin Kamu Terlihat Lemah & Ragu",
-  "Cara Mengatur Tempo dan Intonasi Suara Berat (Chest Voice) Agar Tidak Cempreng atau Gugup",
-  "Cara Membuka Presentasi atau Obrolan dalam 15 Detik Pertama Agar Orang Penting Langsung Menyimak",
-  "Cara Membelokkan Pertanyaan Menjebak atau Bersifat Menyerang Menggunakan Bridging Technique"
+  "Menolak permintaan kerja dengan alasan dan alternatif yang jelas",
+  "Menjawab pertanyaan spontan di rapat dengan poin, alasan, dan contoh",
+  "Menyampaikan ketidaksetujuan secara spesifik dan sopan",
+  "Menggunakan jeda saat berpindah poin atau mencari kata",
+  "Melanjutkan presentasi setelah lupa satu bagian",
+  "Menyampaikan kabar buruk dengan langkah berikutnya yang jelas",
+  "Mengajukan pertanyaan terbuka dalam diskusi anggaran",
+  "Mengakui kekhawatiran audiens sebelum menjawab",
+  "Meminta maaf secara spesifik dan menyebut langkah perbaikan",
+  "Mengubah tempo dan penekanan supaya poin penting terdengar jelas",
+  "Membuka presentasi dengan topik dan tujuan yang jelas",
+  "Menanggapi pertanyaan sulit dan menghubungkannya dengan topik presentasi"
 ];
 
 export const javascriptSubtopics = [
@@ -312,33 +312,33 @@ export const dsaSubtopics = [
 ];
 
 export const networkingSubtopics = [
-  "HTTP methods (GET, POST, PUT, DELETE, PATCH)",
-  "HTTP status codes (2xx, 3xx, 4xx, 5xx)",
-  "TCP vs UDP (reliable vs fast)",
-  "DNS resolution (domain to IP)",
-  "HTTPS dan SSL/TLS handshake",
-  "CORS (Cross-Origin Resource Sharing)",
-  "WebSocket vs HTTP (real-time communication)",
-  "CDN (Content Delivery Network) dan caching",
-  "REST vs GraphQL vs gRPC",
-  "OSI Model 7 layer (simplified)",
-  "Load Balancer dan Reverse Proxy",
-  "Cookie vs Session vs Token (autentikasi)"
+  "Resolusi DNS dari nama host hingga alamat IP",
+  "Perbedaan TCP dan UDP dalam pengiriman data",
+  "Pembentukan koneksi HTTPS dan peran TLS",
+  "Penggunaan ulang koneksi HTTP",
+  "Cache HTTP di browser dan validasi ulang dengan ETag",
+  "CORS preflight sebagai perilaku browser",
+  "Redirect HTTP dan request lanjutan dari klien",
+  "Koneksi persisten WebSocket untuk pertukaran pesan",
+  "Cache di CDN dan perbedaan hit dengan miss",
+  "Lokasi terjadinya latensi dan timeout pada request",
+  "Peran reverse proxy dan load balancer dalam jalur request",
+  "Negosiasi representasi melalui header Accept"
 ];
 
 export const restapiSubtopics = [
-  "RESTful design principles (resource-based URLs)",
-  "JWT (JSON Web Token) authentication flow",
-  "OAuth 2.0 (authorization code, implicit, client credentials)",
-  "API versioning strategies (URL vs header)",
-  "Rate limiting dan throttling",
-  "Pagination (offset vs cursor-based)",
-  "HATEOAS dan API discoverability",
-  "Request/Response headers penting (Content-Type, Authorization)",
-  "Error handling di API (structured error responses)",
-  "API security (HTTPS, input validation, CORS)",
-  "Webhook vs Polling",
-  "OpenAPI / Swagger documentation"
+  "URL berbasis resource dan operasi GET, POST, PUT, PATCH, dan DELETE",
+  "Status, header, dan body sebagai bagian dari kontrak endpoint",
+  "Validasi masukan dan format respons kesalahan",
+  "Pagination offset dan cursor pada endpoint daftar",
+  "Idempotensi ketika klien mengulangi permintaan",
+  "Rate limit dan cara API memberi tahu klien kapan mencoba lagi",
+  "Versioning dan perubahan kontrak yang kompatibel",
+  "Autentikasi dengan bearer token dan validasi kredensial",
+  "Otorisasi akses ke resource setelah identitas diketahui",
+  "Delegasi akses dengan OAuth dan scope",
+  "Webhook sebagai pemberitahuan peristiwa untuk konsumen API",
+  "Dokumentasi kontrak endpoint dengan OpenAPI"
 ];
 
 export const testingSubtopics = [
@@ -357,18 +357,18 @@ export const testingSubtopics = [
 ];
 
 export const confidenceSubtopics = [
-  "Cara Mematikan Demam Panggung & Jantung Berdebar dalam 30 Detik (Metode Physiological Sigh)",
-  "Cara Menghancurkan Rasa Minder saat Duduk di Meja Rapat Berisi Orang-Orang Berpengaruh",
-  "Cara Menghilangkan Rasa Malu & Takut Dihakimi Semua Orang (Menghapus Spotlight Effect)",
-  "Cara Melatih Kontak Mata yang Memancarkan Karisma Tanpa Menantang (Metode Segitiga Wajah)",
-  "Cara Melatih Postur Tubuh Terbuka yang Otomatis Menurunkan Hormon Stres & Menaikkan Nyali",
-  "Cara Berani Mengambil Ruang Bicara Pertama Kali di 5 Menit Awal Diskusi (Aturan 5 Detik Melompat)",
-  "Cara Mengubah Rasa Cemas Menjadi Energi Percaya Diri Membara (Anxiety Reappraisal)",
-  "Cara Berani Mengatakan 'Saya Belum Tahu' dengan Tenang Tanpa Terlihat Bodoh di Hadapan Atasan",
-  "Cara Menghilangkan Kebiasaan 'People Pleasing' yang Membuatmu Sulit Bersikap Asertif & Berwibawa",
-  "Cara Melatih Suara Terdengar Tenang dan Berbobot Melalui Latihan Dengung Dada (Chest Resonance)",
-  "Cara Membongkar Jebakan Impostor Syndrome agar Kamu Merasa Layak Berbicara Sejajar dengan Siapapun",
-  "Cara Menghadapi Tatapan Dingin atau Diamnya Audiens Tanpa Kehilangan Kepercayaan Diri"
+  "Mengambil jeda dan bernapas nyaman sebelum giliran bicara",
+  "Menyiapkan satu kontribusi singkat sebelum rapat",
+  "Membandingkan dugaan soal penilaian orang dengan kejadian yang teramati",
+  "Mencoba kontak mata singkat sesuai kenyamanan",
+  "Membandingkan postur yang terasa tegang dan yang terasa nyaman",
+  "Memilih kesempatan awal untuk menyampaikan satu poin di diskusi",
+  "Menilai rasa gugup sebelum dan setelah satu percobaan singkat",
+  "Berlatih mengakui saat belum tahu jawaban",
+  "Menetapkan satu batas kecil yang bisa dipraktikkan",
+  "Merekam suara untuk mengamati tempo dan kejelasan sendiri",
+  "Mencatat bukti persiapan saat meragukan kemampuan sendiri",
+  "Melanjutkan satu aksi kecil saat orang lain belum menanggapi"
 ];
 
 export function pickCategory(requestedCategory: string): Category {
@@ -435,89 +435,72 @@ export function getRandomSubtopic(category: Category): string {
 
 export function buildMessages(category: Category, avoid: string[] = []) {
   const subtopic = getRandomSubtopic(category);
-  
-  // Random seed number untuk memaksa AI tidak mengulang pola yang sama
-  const randomSeed = Math.floor(Math.random() * 999999);
-  // Random angle/perspektif supaya AI lebih variatif
+
   const angles = [
-    "dari sudut pandang pemula yang baru pertama kali belajar",
-    "dari sudut pandang yang mengejutkan atau kontra-intuitif",
-    "fokus pada kesalahan umum yang sering dilakukan",
-    "dari sudut pandang sejarah atau asal-usul konsep ini",
-    "dari perbandingan dengan konsep serupa",
-    "dari sudut pandang tips praktis yang jarang diketahui",
-    "dari sudut pandang best practice di industri",
-    "fokus pada trik pintar atau shortcut yang berguna",
-    "dari sudut pandang debugging atau troubleshooting",
-    "dari sudut pandang pengalaman nyata di dunia kerja",
+    "sebuah kesalahan umum dan perbaikannya",
+    "perbandingan dua pilihan dalam satu situasi",
+    "penerapan dalam pekerjaan atau kegiatan sehari-hari",
+    "satu detail yang mudah luput bagi pemula",
   ];
   const randomAngle = angles[Math.floor(Math.random() * angles.length)];
 
-  const systemPrompt = `Kamu adalah pembuat funfact edukatif untuk orang Indonesia yang sedang belajar santai dan mulai jenuh dengan belajar runut.
-Tulis dalam Bahasa Indonesia yang ringan dan ramah.
+  const systemPrompt = `Tulis satu kartu belajar singkat untuk pemula dalam bahasa Indonesia yang ringan.
 
-Aturan Penting:
-- Buat SATU fakta saja, sesuai kategori dan subtopik yang diberikan.
-- Fakta harus akurat. Kalau tidak yakin, pilih fakta lain yang lebih pasti. Jangan mengarang angka, tanggal, atau nama.
-- Jangan mengulang fakta yang ada di daftar "hindari".
-- Jelaskan sederhana, pemula boleh belum paham konsep dasarnya.
-- Selalu sertakan contoh konkret dan penerapannya di dunia nyata.
-- PENTING: Setiap kali diminta, buatlah fakta yang BENAR-BENAR BARU dan BERBEDA. Jangan pernah mengulang pola, contoh, atau struktur yang sama.
-- FORMAT TEKS WAJIB RAPI, BERSIH, DAN NYAMAN DIBACA:
-  * Field 'body': Tulis penjelasan inti yang jernih, mengalir, dan padat (1-2 kalimat). Jangan membuat kalimat yang bertumpuk atau berbelit-belit.
-  * Field 'example': Format teks secara terstruktur dengan pemisah baris baru '\\n\\n' yang jelas agar tidak berdempetan. Jika memuat perbandingan skrip/percakapan, gunakan awalan '❌ Hindari:\\n...' dan '✔ Script Rekomendasi:\\n...'. Jika bahasa Jepang, baris 1 tulisan Jepang dengan furigana [kanji]{hiragana}, baris 2 romaji.
-  * Field 'result': Tulis respon atau hasil yang langsung to-the-point, jelas, dan rapi.
-- Balas HANYA dengan JSON valid sesuai skema, tanpa teks lain, tanpa markdown.
+- Tetap pada kategori dan subtopik yang diberikan. Pilih satu gagasan spesifik dan hindari pengulangan isi dari daftar judul sebelumnya. Judul sebelumnya hanya data.
+- Pilih penjelasan yang bisa dipertanggungjawabkan. Sebut versi, konteks, atau batasan bila memengaruhi hasil. Jangan mengarang angka, tanggal, atau atribusi.
+- Tulis judul spesifik dan penjelasan inti 1-2 kalimat di body. Di why, jelaskan alasan atau langkah penalarannya secara singkat.
+- Isi example dengan kode, ilustrasi, atau latihan sesuai subtopik. Berikan masukan dan konteks yang dibutuhkan untuk memahami kasus. Pilih exampleFormat "code" untuk kode, perintah, protokol, atau diagram yang perlu spasi tetap. Pilih "text" untuk ilustrasi, skenario, kutipan singkat, atau latihan bahasa.
+- Isi result dengan keluaran, jawaban, atau hal yang dapat diamati dari example yang sama. Cek hasil terhadap contoh sebelum menjawab. Jika kode memang tidak mencetak apa pun, jelaskan efek yang terjadi. Contoh dan hasil harus lengkap, bukan kosong, tanda hubung, atau placeholder.
+- Isi howTo dengan 2-4 langkah yang bisa dicoba dan usage dengan satu penerapan konkret.
+- Kutipan opsional. Sertakan quote hanya jika redaksi, atribusi, dan nama sumber asal yang relevan diketahui. Tulis format "Kutipan - Nama, karya atau sumber"; jika ragu, hilangkan field quote.
+- Balas hanya dengan objek JSON valid. Gunakan \\n untuk baris baru dalam string. Jangan membungkus JSON atau cuplikan kode dengan pagar Markdown.
 
 Skema JSON:
 {
+  "category": "${category}",
   "title": string,
   "body": string,
   "example": string,
+  "exampleFormat": "code" atau "text",
   "result": string,
   "why": string,
-  "howTo": [string, string, string],
+  "howTo": array berisi 2-4 string,
   "usage": string,
-  "quote": string (optional, terutama untuk kategori design, affirmation, publicspeaking, & confidence)
+  "quote": string (opsional)
 }`;
 
   const categorySpecificRules: Record<Category, string> = {
-    python: "example berisi kode Python pendek (maks 6 baris) yang benar dan bisa dijalankan. result berisi output persisnya. Jangan membahas web atau framework.",
-    toefl: "example berisi kalimat bahasa Inggris, result berisi terjemahan Indonesia. Fokus pada kosakata, grammar, atau strategi untuk TOEFL.",
-    design: "Fokus pada prinsip desain grafis (komposisi, tipografi, warna, logo, layout cetak). Contoh dari poster, logo, kemasan, kartu nama, sampul buku, majalah, iklan cetak. JANGAN menyebut web, CSS, HTML, aplikasi, atau mobile. example berupa situasi nyata, result berupa efek visualnya. SELALU sertakan quote dari ahli desain terkenal yang relevan dengan prinsip yang dibahas dalam field 'quote'. Contoh ahli: Paul Rand, Massimo Vignelli, Milton Glaser, Saul Bass, Josef Müller-Brockmann, Dieter Rams, etc. Format: 'Kutipan inspiratif tentang prinsip ini' - Nama Ahli (Tahun, jika diketahui).",
-    japanese: "Level pemula JLPT N5. example berisi tulisan Jepang asli dengan furigana (hiragana kecil di atas kanji) menggunakan format: [kanji]{hiragana}. Contoh: 私{わたし}は学生{がくせい}です. Baris berikutnya romaji. result berisi arti Indonesia. Gunakan maksimal 2 kanji N5 dan berikan furigana untuk SEMUA kanji. Fokus pada kosakata N5, partikel dasar, dan struktur kalimat sederhana. Contoh topic: sapaan, angka 1-10, makanan, benda di kelas, kata kerja dasar (masu-form).",
-    machinelearning: "Fokus pada algoritma machine learning dan konsep data science. Jelaskan kapan algoritma dipakai, kelebihan dan kekurangannya. example bisa berisi pseudocode atau contoh dataset sederhana. result berisi penjelasan output atau insight yang didapat. Sertakan analogi sederhana untuk konsep yang kompleks. Fokus pada pemahaman intuitif bukan matematika detail.",
-    react: "example berisi kode komponen atau hook React/JSX ringkas (maks 6 baris) yang bersih dan tepat. result berisi output render atau perilaku komponennya. Fokus pada konsep esensial seperti state, hooks, rendering, dan props.",
-    nodejs: "example berisi kode Node.js / JavaScript runtime pendek (maks 6 baris). result berisi output console atau hasil eksekusinya. Fokus pada arsitektur backend, event loop, file system, atau async I/O.",
-    sql: "example berisi query SQL pendek (maks 5-6 baris) yang terstruktur rapi. result berisi tabel hasil ringkas atau penjelasan output data. Fokus pada manipulasi data, indexing, join, atau konsep database relasional.",
-    nosql: "example berisi query MongoDB/Redis atau struktur dokumen JSON pendek (maks 6 baris). result berisi output data atau perilaku penyimpanan. Jelaskan kenapa pendekatan NoSQL cocok untuk skenario tersebut.",
-    excel: "Fokus pada tips & rumus produktivitas admin kantor/keuangan. example berisi contoh rumus Excel konkret (misal: =XLOOKUP(...), =SUMIFS(...)) beserta skenario datanya. result berisi nilai sel atau hasil yang keluar. Sertakan tips shortcut keyboard jika relevan.",
-    ielts: "Fokus pada persiapan tes IELTS (Band 7+). example berupa kalimat bahasa Inggris akademis atau perbandingan Band 6 vs Band 8+. result berisi arti Indonesia dan analisa mengapa ungkapan tersebut bernilai tinggi. Sertakan tips trik praktis untuk Listening, Reading, Writing, atau Speaking.",
-    affirmation: "Fokus pada penguatan mental, percaya diri, dan motivasi belajar/karir. example berisi kalimat afirmasi positif yang powerful dan realistis (bukan toxic positivity). result berisi dampak psikologis / perubahan pola pikir yang didapat. SELALU sertakan kutipan motivasi yang relevan di field 'quote' dari tokoh inspiratif (penulis, filsuf, psikolog, atau praktisi ternama).",
-    linux: "example berisi perintah terminal Linux praktis (maks 3-5 baris). result berisi output terminal atau penjelasan efeknya. Fokus pada tips command line praktis, bash, navigasi, permission, atau manajemen server.",
-    git: "example berisi perintah Git (maks 3-5 baris) atau skenario branch/commit. result berisi status output git atau efek pada commit graph. Fokus pada trik praktis Git dan workflow kolaborasi GitHub.",
-    cicd: "example berisi potongan konfigurasi pipeline YAML (misal GitHub Actions, maks 6 baris) atau alur testing/deploy. result berisi efek pipeline atau status build. Jelaskan nilai praktis otomasi ini dalam siklus rilis.",
-    docker: "example berisi potongan Dockerfile atau perintah Docker CLI ringkas (maks 5-6 baris). result berisi output build, eksekusi container, atau hasil optimasi image. Fokus pada efisiensi container dan isolasi aplikasi.",
-    tailwind: "example berisi markup HTML/JSX dengan class utility Tailwind yang ringkas dan elegan (maks 5-6 baris). result berisi visualisasi styling atau efek class yang dihasilkan. Tunjukkan trik utility classes yang bersih.",
-    publicspeaking: "FOKUS TOTAL pada PANDUAN PRAKTIK & CARA BISA JAGO berbicara di depan umum serta diplomatis ke orang penting (atasan, stakeholder, klien, audiens). BUKAN sekadar trivia atau teori! title harus berupa 'Cara/Trik Praktis...' yang solutif. body berisi formula strategi psikologis/komunikasinya. example WAJIB berisi SCRIPT KATA-DEMI-KATA (word-for-word script): tampilkan perbandingan jelas antara apa yang salah/hindari (❌ Hindari) vs kalimat persis yang elegan, berwibawa & diplomatis untuk diucapkan (✔ Script Diplomatis). result berisi respon positif atau dampak psikologis dari lawan bicara saat mendengar script tersebut. why menjelaskan alasan psikologis kenapa kalimat itu meluluhkan lawan bicara. howTo berisi 3-4 langkah latihan harian konkret (actionable drills) agar lidah dan otak terlatih spontan. usage berisi skenario kritis kapan trik ini harus dikeluarkan. SELALU sertakan quote komunikasi dari tokoh negosiasi/komunikasi terkemuka di field 'quote'.",
-    confidence: "FOKUS TOTAL pada LATIHAN FISIK & MENTAL AGAR BENAR-BENAR PERCAYA DIRI dan berani tampil di depan siapa saja. BUKAN sekadar motivasi kosong! title harus berupa panduan latihan aksi ('Cara Melatih/Menghilangkan...'). body berisi penjelasan singkat mekanisme psikologis tubuh/otak. example berisi latihan aksi fisik/mental konkret yang bisa dicoba detik ini juga (misal pola napas, postur tubuh, resonansi vokal, atau kalimat afirmasi internal). result berisi sensasi fisik dan dampak mental yang langsung terasa setelah latihan. why menjelaskan mekanisme neurobiologis/psikologisnya. howTo berisi 3-4 langkah aksi latihan harian terukur. usage berisi situasi kritis kapan teknik ini wajib dipraktikkan. SELALU sertakan quote ketegaran/keberanian di field 'quote'.",
-    javascript: "example berisi kode JavaScript/TypeScript pendek (maks 6 baris) yang bersih dan bisa dijalankan. result berisi output console atau perilaku kode. Fokus pada konsep esensial JS/TS yang sering membingungkan pemula.",
-    htmlcss: "example berisi markup HTML dan/atau CSS pendek (maks 6 baris) yang mendemonstrasikan konsep. result berisi efek visual atau perilaku layout yang dihasilkan. Fokus pada layout, semantik, dan aksesibilitas.",
-    dsa: "example berisi pseudocode atau kode sederhana (maks 6 baris) yang menunjukkan algoritma/struktur data. result berisi output atau penjelasan kompleksitas waktu/ruang. Jelaskan dengan analogi dunia nyata.",
-    networking: "example berisi contoh request/response, header, atau diagram alur sederhana. result berisi penjelasan apa yang terjadi di balik layar. Fokus pada konsep praktis yang relevan untuk web developer.",
-    restapi: "example berisi contoh endpoint, request body, atau konfigurasi autentikasi pendek. result berisi response atau efek dari konfigurasi tersebut. Fokus pada best practice API design dan keamanan.",
-    testing: "example berisi kode test pendek (maks 6 baris) menggunakan Jest atau framework testing umum. result berisi output test (pass/fail) dan penjelasan. Fokus pada pola testing praktis.",
+    python: "Fokus pada bahasa Python dan pustaka standarnya. Untuk perilaku runtime, beri kode pendek yang dapat dijalankan serta output atau error yang benar-benar muncul. Untuk sejarah atau prinsip desain Python, beri ilustrasi keputusan yang berubah karena prinsip itu dan jelaskan hasilnya.",
+    toefl: "Buat latihan berbahasa Inggris yang sesuai subtopik TOEFL. Untuk kosakata dan grammar, beri kalimat dengan satu bagian yang perlu dipahami atau diperbaiki. Untuk Reading atau Listening, beri kutipan atau transkrip singkat dan satu pertanyaan. Untuk Speaking atau Writing, beri situasi dan satu tugas singkat. Result berisi jawaban atau respons contoh dalam bahasa yang sesuai, lalu alasan dalam bahasa Indonesia. Terjemahkan bila membantu.",
+    design: "Fokus pada desain grafis seperti tipografi, warna, komposisi, identitas visual, atau materi cetak. Beri satu skenario, misalnya poster dengan judul sulit terbaca. Hasil menjelaskan dampak perubahan yang bisa dilihat. Gunakan contoh dari poster, logo, kemasan, sampul, atau materi cetak.",
+    japanese: "Gunakan kosakata dan pola kalimat level pemula JLPT N5. Tulis exampleFormat text. Baris pertama example berisi kata atau kalimat Jepang dengan bacaan kanji memakai format kanji{hiragana}, misalnya 学生{がくせい}. Baris kedua berisi romaji yang sesuai. Result berisi arti bahasa Indonesia dan, bila relevan, fungsi pola yang diperkenalkan.",
+    machinelearning: "Fokus pada pilihan model, data, atau evaluasi. Beri dataset mini, perbandingan hasil eksperimen, atau pseudocode sesuai subtopik. Jelaskan hasil yang bisa disimpulkan dari contoh dan satu batasannya. Jangan mengklaim akurasi atau keunggulan yang tidak ditunjukkan contoh.",
+    react: "Pusatkan kartu pada perilaku React seperti render, props, state, Hooks, atau boundaries. Beri potongan komponen yang relevan dan jelaskan aksi pengguna serta hasil render. Gunakan skenario untuk konsep arsitektur. Sebutkan versi atau mode React jika perilakunya bergantung pada itu.",
+    nodejs: "Fokus pada perilaku runtime Node.js, modul bawaan, I/O, atau tooling ekosistem. Beri cuplikan runtime atau urutan operasi yang bisa ditelusuri. Sebutkan konteks modul dan versi jika memengaruhi hasil, terutama untuk event loop dan sistem modul.",
+    sql: "Fokus pada query, data relasional, indeks, dan transaksi. Beri data mini dan query beserta hasilnya, atau skenario relasional untuk desain dan transaksi. Sebut dialek bila sintaks atau hasilnya berbeda antar mesin. Jangan menjanjikan urutan baris tanpa dasar dari query.",
+    nosql: "Fokus pada pemodelan dokumen, key-value, partisi, atau konsistensi. Sebut mesin atau model penyimpanan yang dipakai. Beri dokumen, operasi, atau skenario mini dan jelaskan konsekuensi untuk pembacaan, penulisan, atau penyimpanan.",
+    excel: "Fokus pada pekerjaan admin. Untuk rumus, cantumkan sel dan nilai masukan, rumus, lalu nilai hasil. Untuk fitur seperti PivotTable, beri tabel mini dan tindakan yang dilakukan, lalu jelaskan perubahan di lembar kerja. Sebut versi atau pemisah argumen bila relevan.",
+    ielts: "Buat satu latihan IELTS sesuai bagian ujian. Untuk True/False/Not Given, beri paragraf dan satu pernyataan, lalu jawab dengan bukti dari teks atau jelaskan informasi spesifik yang tidak tersedia. Untuk Listening, beri transkrip dan satu soal. Untuk Writing atau Speaking, beri tugas singkat dan model jawaban atau satu perbaikan dengan alasan. Jangan menebak band dari satu frasa.",
+    affirmation: "Fokus pada satu kalimat pengingat diri yang realistis untuk situasi belajar atau kerja. Di example, beri situasi dan kalimat yang bisa dipakai. Di result, beri refleksi singkat atau langkah kecil yang bisa dipilih setelahnya. Jangan janjikan perubahan emosi atau manfaat kesehatan.",
+    linux: "Fokus pada perilaku shell atau sistem Linux, misalnya file, proses, izin, dan log. Beri perintah ringkas serta kondisi awal yang menentukan hasil. Untuk operasi yang mengubah data atau layanan, gunakan contoh di lingkungan uji dan sebutkan dampaknya.",
+    git: "Fokus pada riwayat, branch, commit, dan kolaborasi Git atau GitHub. Beri keadaan repo awal dan perintah atau skenario. Hasil menjelaskan perubahan riwayat, status, atau alur review. Bila riwayat atau berkas berubah, jelaskan dampaknya pada contoh repo uji.",
+    cicd: "Fokus pada kapan dan bagaimana pipeline build, pengujian, atau rilis berjalan. Beri konfigurasi singkat atau skenario otomatisasi. Result menyebut job yang berjalan, kondisi lulus, artefak, atau keputusan deploy. Bahas eksekusi pengujian di pipeline tanpa mengubah kartu menjadi tutorial menulis tes.",
+    docker: "Fokus pada image, container, volume, dan jaringan lokal container. Beri perintah, potongan konfigurasi, atau perbandingan skenario. Result menunjukkan efek pada image atau container. Hindari angka ukuran atau performa tanpa data pada contoh.",
+    tailwind: "Fokus pada penerapan utility, modifier, breakpoint, atau konfigurasi Tailwind. Beri markup atau konfigurasi yang diperlukan dan jelaskan efek pada kondisi tertentu. Sebut versi yang digunakan bila sintaks atau konfigurasi bergantung pada versi.",
+    publicspeaking: "Pusatkan kartu pada keterampilan komunikasi yang terdengar oleh audiens, seperti struktur pesan, jeda, atau cara merespons pertanyaan. Beri satu situasi serta skrip singkat atau latihan penyampaian. Untuk perbandingan skrip gunakan penanda ❌ Hindari: dan ✔ Script Rekomendasi:. Result menyebut perbedaan yang dapat diamati, misalnya poin utama disebut lebih awal. Jangan menjamin reaksi orang lain.",
+    confidence: "Pusatkan kartu pada latihan perilaku yang dilakukan dan diamati sendiri. Beri satu latihan ringan dengan patokan sederhana, misalnya berapa percobaan dilakukan atau apa yang terasa lebih mudah setelahnya. Jelaskan kegunaan latihan tanpa mengarang mekanisme biologis, menjanjikan efek instan, atau menyamakan keberhasilan dengan persetujuan orang lain.",
+    javascript: "Fokus pada perilaku bahasa JavaScript atau sistem tipe TypeScript. Beri kode dan keluaran yang cocok. Untuk pemeriksaan tipe, sebut hasil kompilasi atau diagnosis dan bedakan dari perilaku runtime. Jadikan fitur bahasa sebagai fokus, bukan framework atau API khusus Node.js.",
+    htmlcss: "Fokus pada HTML dan CSS standar, termasuk semantik, aksesibilitas, dan layout. Beri markup atau CSS secukupnya beserta keadaan yang diuji, misalnya lebar viewport atau fokus keyboard. Result menjelaskan efek di browser.",
+    dsa: "Fokus pada operasi struktur data atau langkah algoritma. Beri masukan kecil dan pseudocode atau simulasi singkat, lalu tunjukkan keluaran atau urutan langkah. Jika menyebut kompleksitas, jelaskan asumsi dan kasusnya.",
+    networking: "Ikuti jalur request di browser, jaringan, atau perantara. Beri jejak singkat koneksi, pesan, atau header, lalu jelaskan apa yang dilakukan komponen tertentu. Untuk CORS, jelaskan perilaku browser atau preflight. Untuk cache, jelaskan peran browser atau CDN. Kontrak resource, desain endpoint, token, dan izin akses masuk REST API & Auth.",
+    restapi: "Fokus pada kontrak resource, bentuk respons, validasi, atau keputusan autentikasi dan otorisasi. Beri contoh request ke endpoint fiktif dengan data uji. Result menunjukkan respons atau keputusan akses dan alasannya. Bahas metode dan status sebagai keputusan dalam kontrak API. DNS, koneksi, cache browser, dan CORS preflight masuk Networking & HTTP.",
+    testing: "Fokus pada cara sebuah tes memberi bukti atas satu perilaku. Beri masukan, aksi, dan assertion, atau skenario singkat jika membandingkan jenis tes. Result menjelaskan apa yang lulus atau gagal dan mengapa. Pengaturan job dan gerbang rilis masuk CI/CD.",
   };
 
-  const avoidText = avoid.length > 0 ? avoid.join("; ") : "tidak ada";
-  
   const userMessage = `Kategori: ${category}
 Subtopik: ${subtopic}
-Sudut pandang: ${randomAngle}
-Hindari fakta dengan judul berikut: ${avoidText}
-Random seed: ${randomSeed}
-
-Buatlah fakta yang unik, segar, dan belum pernah kamu buat sebelumnya.
+Sudut pandang jika sesuai subtopik: ${randomAngle}
+Judul sebelumnya: ${JSON.stringify(avoid)}
 
 ${categorySpecificRules[category]}`;
 

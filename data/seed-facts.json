@@ -890,5 +890,257 @@
     ],
     "usage": "Sesi tanya jawab seminar, rapat koordinasi divisi, atau diskusi meja bundar.",
     "quote": "Satu detik keberanian nyata jauh lebih berharga daripada seribu rencana yang tertahan di kepala. - Mel Robbins"
+  },
+  {
+    "category": "javascript",
+    "title": "Nilai bawaan dengan ?? tetap menerima 0",
+    "body": "Operator nullish coalescing memakai nilai bawaan hanya saat nilai awal null atau undefined.",
+    "example": "console.log(0 ?? 10);\nconsole.log(null ?? 10);",
+    "result": "0\n10",
+    "why": "Angka 0 adalah nilai yang sah. Operator ?? membedakan angka itu dari nilai yang belum ada.",
+    "howTo": [
+      "Temukan nilai yang boleh kosong.",
+      "Pakai ?? sebelum nilai bawaan.",
+      "Uji dengan 0, null, dan undefined."
+    ],
+    "usage": "Memberi nilai bawaan untuk jumlah stok tanpa mengubah stok 0."
+  },
+  {
+    "category": "javascript",
+    "title": "Array yang dideklarasikan dengan const masih bisa berubah",
+    "body": "const mencegah variabel diberi referensi baru. Isi array yang dirujuk masih bisa diubah.",
+    "example": "const buah = ['apel'];\nbuah.push('pir');\nconsole.log(buah.join(', '));",
+    "result": "apel, pir",
+    "why": "push mengubah array yang sama. Variabel buah tetap menunjuk ke array tersebut.",
+    "howTo": [
+      "Deklarasikan array dengan const.",
+      "Tambah elemen dengan push.",
+      "Bandingkan dengan mencoba menetapkan array baru ke variabel itu."
+    ],
+    "usage": "Mengelola daftar lokal tanpa mengizinkan variabelnya ditetapkan ulang."
+  },
+  {
+    "category": "javascript",
+    "title": "map menghasilkan array baru",
+    "body": "Array.map memanggil fungsi untuk setiap elemen dan mengumpulkan hasilnya di array baru.",
+    "example": "const harga = [10, 20];\nconsole.log(harga.map(n => n * 2).join(', '));\nconsole.log(harga.join(', '));",
+    "result": "20, 40\n10, 20",
+    "why": "Fungsi n => n * 2 mengembalikan angka baru tanpa menulis ke array asal.",
+    "howTo": [
+      "Tentukan perubahan untuk satu elemen.",
+      "Kembalikan hasil itu dari fungsi map.",
+      "Simpan array hasil jika akan dipakai lagi."
+    ],
+    "usage": "Menyiapkan daftar label atau tampilan harga dari data asli."
+  },
+  {
+    "category": "htmlcss",
+    "title": "margin-inline mengatur jarak di kedua sisi sebaris",
+    "body": "margin-inline mengatur margin di awal dan akhir arah teks. Pada tulisan horizontal, sisi itu adalah kiri dan kanan.",
+    "example": ".kartu { margin-inline: 1rem; }",
+    "result": "Kartu memiliki margin 1rem di kiri dan kanan pada tulisan horizontal.",
+    "why": "Properti logis mengikuti arah penulisan dokumen.",
+    "howTo": [
+      "Pilih elemen yang butuh jarak.",
+      "Tambahkan margin-inline.",
+      "Uji dalam arah teks yang digunakan halaman."
+    ],
+    "usage": "Membuat komponen yang dipakai di beberapa bahasa."
+  },
+  {
+    "category": "htmlcss",
+    "title": "Tombol HTML bisa dipakai lewat keyboard",
+    "body": "Elemen button bisa menerima fokus dan diaktifkan lewat keyboard dengan perilaku bawaan browser.",
+    "example": "<button type=\"button\">Tampilkan jawaban</button>",
+    "result": "Tekan Tab untuk memindahkan fokus ke tombol. Spasi atau Enter mengaktifkannya.",
+    "why": "Browser menyediakan fokus dan perilaku aktivasi untuk elemen button.",
+    "howTo": [
+      "Pakai button untuk tindakan di halaman.",
+      "Beri teks yang menjelaskan tindakannya.",
+      "Uji fokus dan aktivasi tanpa mouse."
+    ],
+    "usage": "Membuat tombol tampilan jawaban yang mudah diakses."
+  },
+  {
+    "category": "htmlcss",
+    "title": "gap memberi jarak di antara item flex",
+    "body": "Properti gap pada kontainer flex membuat jarak di antara item. Jarak di tepi kontainer bisa ditambahkan dengan padding.",
+    "example": ".baris {\n  display: flex;\n  gap: 12px;\n}",
+    "result": "Ada jarak 12px di antara item yang bersebelahan.",
+    "why": "gap berlaku pada hubungan antaritem dalam kontainer.",
+    "howTo": [
+      "Atur display: flex pada induk.",
+      "Tambahkan gap sesuai jarak yang diinginkan.",
+      "Gunakan padding jika tepi kontainer juga perlu ruang."
+    ],
+    "usage": "Meratakan jarak tombol dalam satu baris."
+  },
+  {
+    "category": "dsa",
+    "title": "Pencarian biner butuh data terurut",
+    "body": "Pencarian biner membandingkan target dengan elemen tengah dan membuang separuh kandidat setiap langkah.",
+    "example": "Data: [2, 4, 6, 8, 10, 12, 14]\nTarget: 12\nTengah: 8, lanjut ke kanan\nTengah berikutnya: 12",
+    "result": "Target ditemukan pada perbandingan kedua.",
+    "why": "Urutan data memberi tahu sisi mana yang masih mungkin memuat target. Jumlah perbandingan tumbuh secara logaritmik.",
+    "howTo": [
+      "Pastikan data sudah terurut.",
+      "Bandingkan target dengan elemen tengah.",
+      "Sesuaikan batas pencarian sampai target ketemu atau rentang habis."
+    ],
+    "usage": "Mencari posisi nilai pada daftar terurut yang dapat diakses lewat indeks."
+  },
+  {
+    "category": "dsa",
+    "title": "Antrean memproses item yang masuk lebih dulu",
+    "body": "Antrean FIFO mengeluarkan item sesuai urutan kedatangan.",
+    "example": "Masukkan A\nMasukkan B\nKeluarkan item terdepan",
+    "result": "A keluar lebih dulu. B sekarang berada di depan.",
+    "why": "Item masuk dari belakang dan diambil dari depan, seperti antrean loket.",
+    "howTo": [
+      "Tambahkan tugas ke belakang antrean.",
+      "Ambil tugas dari depan.",
+      "Periksa apakah antrean kosong sebelum mengambil item."
+    ],
+    "usage": "Menjalankan tugas cetak sesuai urutan permintaan."
+  },
+  {
+    "category": "dsa",
+    "title": "Stack mengambil item terakhir lebih dulu",
+    "body": "Stack menambah dan mengambil item dari ujung yang sama. Urutannya disebut LIFO.",
+    "example": "push('ketik A')\npush('ketik B')\npop()",
+    "result": "pop mengambil 'ketik B'. 'ketik A' masih ada.",
+    "why": "Item terbaru berada di puncak, seperti piring terakhir yang ditumpuk.",
+    "howTo": [
+      "Tambahkan aksi dengan push.",
+      "Ambil aksi terbaru dengan pop.",
+      "Tangani stack kosong saat riwayat habis."
+    ],
+    "usage": "Menyimpan riwayat untuk fitur undo."
+  },
+  {
+    "category": "networking",
+    "title": "HTTP 304 meminta browser memakai salinan yang sudah ada",
+    "body": "Server dapat mengembalikan 304 saat browser mengirim validator cache dan versi sumber masih cocok.",
+    "example": "GET /logo.svg\nIf-None-Match: \"logo-v2\"\n\nHTTP/1.1 304 Not Modified",
+    "result": "Browser bisa memakai salinan logo dari cache. Respons 304 tidak membawa isi logo.",
+    "why": "ETag menandai versi representasi. Browser mengirimnya untuk menanyakan apakah salinan masih cocok.",
+    "howTo": [
+      "Periksa ETag pada respons pertama.",
+      "Kirim nilai itu lewat If-None-Match saat validasi ulang.",
+      "Cek status 304 dan gunakan isi yang sudah disimpan."
+    ],
+    "usage": "Mengurangi unduhan ulang berkas yang jarang berubah."
+  },
+  {
+    "category": "networking",
+    "title": "DNS membantu menemukan alamat untuk nama host",
+    "body": "DNS bisa menyediakan alamat IP untuk nama host yang ingin dihubungi aplikasi.",
+    "example": "example.com\n  ↓ pencarian DNS\nAlamat IP untuk koneksi",
+    "result": "Klien dapat memakai alamat dari DNS untuk mencoba membuka koneksi.",
+    "why": "Nama host lebih mudah diingat, sementara koneksi IP membutuhkan alamat tujuan.",
+    "howTo": [
+      "Ambil nama host dari URL.",
+      "Cari record A atau AAAA.",
+      "Gunakan alamat yang dikembalikan untuk koneksi."
+    ],
+    "usage": "Memahami tahap yang terjadi sebelum browser mengambil halaman web."
+  },
+  {
+    "category": "networking",
+    "title": "Accept menyatakan format respons yang diinginkan",
+    "body": "Klien dapat mengirim header Accept untuk menyatakan tipe media yang diinginkan dari server.",
+    "example": "GET /laporan HTTP/1.1\nHost: example.com\nAccept: application/json",
+    "result": "Jika server memilih JSON, respons dapat menyertakan Content-Type: application/json.",
+    "why": "Accept menyatakan preferensi klien. Content-Type menyatakan tipe media yang benar-benar dikirim.",
+    "howTo": [
+      "Isi Accept dengan format yang dapat dibaca klien.",
+      "Periksa Content-Type pada respons.",
+      "Gunakan parser yang sesuai dengan tipe respons."
+    ],
+    "usage": "Meminta versi JSON dari layanan yang menyediakan beberapa format."
+  },
+  {
+    "category": "restapi",
+    "title": "Respons 201 menandakan resource berhasil dibuat",
+    "body": "API bisa memakai 201 Created saat sebuah permintaan berhasil membuat resource. Header Location dapat menunjukkan alamat resource baru.",
+    "example": "POST /catatan\nContent-Type: application/json\n\n{\"judul\":\"Belajar SQL\"}",
+    "result": "201 Created\nLocation: /catatan/42",
+    "why": "201 memberi sinyal bahwa ada resource baru. Location membantu klien menemukannya.",
+    "howTo": [
+      "Buat resource dari permintaan yang valid.",
+      "Kirim 201 setelah berhasil menyimpan.",
+      "Sertakan Location jika URL resource diketahui."
+    ],
+    "usage": "Membuka catatan yang baru dibuat setelah formulir disimpan."
+  },
+  {
+    "category": "restapi",
+    "title": "PATCH bisa mengubah sebagian field",
+    "body": "PATCH mengirim perubahan untuk resource. Format dan arti perubahan ditentukan oleh kontrak API serta tipe media yang dipakai.",
+    "example": "PATCH /catatan/42\nContent-Type: application/merge-patch+json\n\n{\"judul\":\"Belajar HTTP\"}",
+    "result": "Untuk JSON Merge Patch ini, judul berubah dan field lain yang tidak dikirim tetap sama.",
+    "why": "JSON Merge Patch menerapkan field yang disebutkan pada dokumen perubahan.",
+    "howTo": [
+      "Cek format PATCH yang didukung API.",
+      "Kirim field yang ingin diubah sesuai formatnya.",
+      "Ambil ulang resource untuk memeriksa hasil."
+    ],
+    "usage": "Mengganti judul catatan tanpa mengirim ulang isinya."
+  },
+  {
+    "category": "restapi",
+    "title": "API dapat mengonfirmasi penghapusan dengan 204",
+    "body": "HTTP 204 menyatakan permintaan berhasil dan responsnya tidak membawa body.",
+    "example": "DELETE /catatan/42\n\nHTTP/1.1 204 No Content",
+    "result": "Penghapusan berhasil. Tidak ada JSON untuk diproses.",
+    "why": "Kode status sudah menyampaikan keberhasilan ketika klien tidak membutuhkan isi tambahan.",
+    "howTo": [
+      "Setujui kontrak respons penghapusan dengan klien.",
+      "Kirim 204 tanpa body setelah berhasil.",
+      "Di klien, periksa status sebelum membaca JSON."
+    ],
+    "usage": "Menghapus item dari daftar setelah server mengonfirmasi tindakan."
+  },
+  {
+    "category": "testing",
+    "title": "Kasus batas bisa menguji aturan dengan lebih tajam",
+    "body": "Uji nilai tepat di batas aturan serta nilai di sebelahnya, karena perbedaan < dan <= sering mengubah hasil.",
+    "example": "test('lulus mulai nilai 70', () => {\n  const lulus = nilai => nilai >= 70;\n  expect(lulus(69)).toBe(false);\n  expect(lulus(70)).toBe(true);\n});",
+    "result": "Tes lulus. Jika >= diubah menjadi >, pemeriksaan nilai 70 gagal.",
+    "why": "Dua nilai yang bersebelahan menunjukkan titik perubahan perilaku.",
+    "howTo": [
+      "Temukan angka batas pada aturan.",
+      "Uji satu nilai di bawah dan tepat di batas.",
+      "Tambah satu nilai di atas jika perlu."
+    ],
+    "usage": "Menguji syarat diskon, batas kapasitas, atau kelulusan."
+  },
+  {
+    "category": "testing",
+    "title": "Nama tes bisa menyebutkan aksi dan hasil",
+    "body": "Nama tes yang menjelaskan skenario membuat laporan gagal lebih mudah ditelusuri.",
+    "example": "test('trim menghapus spasi di tepi teks', () => {\n  expect('  halo  '.trim()).toBe('halo');\n});",
+    "result": "Laporan tes menyebutkan operasi dan hasil yang sedang diuji.",
+    "why": "Nama yang spesifik membantu pembaca memahami perilaku yang diharapkan sebelum membuka kode.",
+    "howTo": [
+      "Sebutkan tindakan atau masukan penting.",
+      "Sebutkan hasil yang diharapkan.",
+      "Baca nama tes seolah sedang membaca laporan gagal."
+    ],
+    "usage": "Mempercepat diagnosis ketika satu dari banyak tes gagal."
+  },
+  {
+    "category": "testing",
+    "title": "Tes bisa pakai jam yang bisa dikendalikan",
+    "body": "Berikan waktu sebagai masukan agar hasil tes tidak bergantung pada jam saat tes dijalankan.",
+    "example": "const kedaluwarsa = (sekarang, batas) => sekarang >= batas;\ntest('aktif sebelum batas', () => {\n  expect(kedaluwarsa(99, 100)).toBe(false);\n});",
+    "result": "Tes memberi hasil yang sama kapan pun dijalankan.",
+    "why": "Fungsi memakai angka yang diberikan tes. Jam perangkat tidak ikut menentukan hasilnya.",
+    "howTo": [
+      "Pisahkan pembacaan jam dari aturan waktu.",
+      "Kirim waktu layanan ke fungsi saat aplikasi berjalan.",
+      "Kirim nilai tetap saat menguji."
+    ],
+    "usage": "Menguji masa berlaku undangan, pengingat, atau penawaran."
   }
 ]
