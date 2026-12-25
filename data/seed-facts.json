@@ -1,45 +1,107 @@
 [
   {
     "category": "python",
-    "title": "0.1 + 0.2 itu bukan 0.3",
-    "body": "Kalau Python menjawab 0.30000000000000004, hitunganmu nggak salah. Sebagian pecahan desimal cuma bisa disimpan sebagai pendekatan.",
-    "example": "print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)",
-    "result": "0.30000000000000004\nFalse",
-    "why": "Bayangin 1/3 kalau ditulis sebagai desimal. Angkanya terus berulang. Di biner, hal serupa terjadi pada 0.1.",
+    "title": "print() menampilkan pesan",
+    "body": "Kalau mau lihat tulisan di layar, taruh tulisannya di dalam `print()`.",
+    "example": "print(\"Halo!\")",
+    "exampleFormat": "code",
+    "result": "Halo!",
+    "why": "Tanda kutip menandai teks. `print()` menampilkan isinya, tanpa ikut menampilkan tanda kutip.",
     "howTo": [
-      "Untuk uang, pakai modul decimal",
-      "Tulis angka sebagai teks: Decimal(\"0.1\")",
-      "Bandingkan float dengan math.isclose"
+      "Ganti Halo! dengan sapaanmu sendiri."
     ],
-    "usage": "Ini penting saat kamu menghitung uang atau membandingkan hasil hitungan."
+    "usage": "Pakai `print()` untuk lihat apa yang sedang dikerjakan program."
   },
   {
     "category": "python",
-    "title": "String di Python immutable",
-    "body": "String di Python itu immutable, artinya isinya nggak bisa diedit langsung. Kalau mau ganti satu huruf, bikin string baru.",
-    "example": "nama = \"Python\"\nnama[0] = \"J\"  # Ini akan error\nprint(nama)",
-    "result": "TypeError: 'str' object does not support item assignment",
-    "why": "Immutability membuat string aman untuk dibagi di antara thread dan di-cache dengan efisien.",
+    "title": "Variabel itu nama buat sebuah nilai",
+    "body": "Simpan nama di variabel, lalu panggil variabelnya saat mau dipakai.",
+    "example": "nama = \"Rani\"\nprint(nama)",
+    "exampleFormat": "code",
+    "result": "Rani",
+    "why": "Baris pertama menyimpan teks Rani dengan nama `nama`. Baris kedua menampilkan nilai yang tersimpan.",
     "howTo": [
-      "Buat string baru: nama = \"J\" + nama[1:]",
-      "Pakai list lalu join: chars = list(nama); chars[0] = \"J\"; nama = ''.join(chars)",
-      "Pakai replace untuk pola tertentu"
+      "Ganti Rani dengan namamu, lalu jalankan lagi."
     ],
-    "usage": "Menulis parser atau sanitizer yang aman tanpa takut data berubah tak terduga."
+    "usage": "Pakai variabel kalau sebuah nilai mau kamu pakai lagi di baris lain."
   },
   {
     "category": "python",
-    "title": "List comprehension bisa pakai if-else",
-    "body": "Mau kasih label genap atau ganjil ke tiap angka? Kamu bisa taruh if-else langsung di dalam list comprehension.",
-    "example": "angka = [1, 2, 3, 4, 5]\nhasil = [\"genap\" if x % 2 == 0 else \"ganjil\" for x in angka]\nprint(hasil)",
-    "result": "['ganjil', 'genap', 'ganjil', 'genap', 'ganjil']",
-    "why": "Python mendukung ekspresi kondisional di dalam comprehension untuk membuat kode lebih ringkas.",
+    "title": "Angka dan teks terlihat mirip sampai dijumlahkan",
+    "body": "Angka `2` bisa dihitung. Kalau ditulis sebagai `\"2\"`, Python membacanya sebagai teks.",
+    "example": "print(2 + 3)\nprint(\"2\" + \"3\")",
+    "exampleFormat": "code",
+    "result": "5\n23",
+    "why": "Untuk angka, `+` menjumlahkan. Untuk teks, `+` menyambung tulisannya.",
     "howTo": [
-      "Tulis kondisi sebelum for jika hanya ingin filter",
-      "Pakai if-else setelah nilai jika ingin transformasi kondisional",
-      "Bisa nested comprehension untuk multi-dimensi"
+      "Ganti 3 dengan 4 di kedua baris dan lihat bedanya."
     ],
-    "usage": "Memproses data dalam satu baris saat membuat laporan atau transformasi sederhana."
+    "usage": "Beguna saat mau tahu apakah nilai yang kamu punya siap dihitung atau masih berbentuk teks."
+  },
+  {
+    "category": "python",
+    "title": "Hitung total dua harga",
+    "body": "Kamu bisa simpan dua harga, lalu jumlahkan dengan tanda `+`.",
+    "example": "harga_roti = 5000\nharga_susu = 7000\nprint(harga_roti + harga_susu)",
+    "exampleFormat": "code",
+    "result": "12000",
+    "why": "Python mengambil angka dari kedua variabel dan menjumlahkannya sebelum `print()` menampilkan hasil.",
+    "howTo": [
+      "Ganti harga susunya jadi 8000."
+    ],
+    "usage": "Coba pakai ini buat hitung total belanja sederhana."
+  },
+  {
+    "category": "python",
+    "title": "if dan else memilih satu dari dua hasil",
+    "body": "Pakai `if` untuk mengecek syarat dan `else` untuk pilihan satunya.",
+    "example": "if 5 > 3:\n    print(\"Lebih besar\")\nelse:\n    print(\"Tidak lebih besar\")",
+    "exampleFormat": "code",
+    "result": "Lebih besar",
+    "why": "Karena 5 lebih besar dari 3, Python menjalankan baris di bawah `if`. Spasi di awal baris menandai bagian yang ikut `if` atau `else`.",
+    "howTo": [
+      "Ganti angka 5 dengan 2."
+    ],
+    "usage": "Pakai saat program perlu memilih tindakan berdasarkan satu kondisi."
+  },
+  {
+    "category": "python",
+    "title": "Item pertama dalam list ada di posisi 0",
+    "body": "List itu daftar nilai. Untuk mengambil item pertama, tulis `[0]` setelah nama daftarnya.",
+    "example": "buah = [\"apel\", \"pir\"]\nprint(buah[0])",
+    "exampleFormat": "code",
+    "result": "apel",
+    "why": "Di Python, nomor posisi dimulai dari 0. Jadi `buah[0]` mengambil apel.",
+    "howTo": [
+      "Ubah `[0]` jadi `[1]` dan lihat buah mana yang muncul."
+    ],
+    "usage": "Pakai saat kamu mau mengambil satu item dari sebuah daftar."
+  },
+  {
+    "category": "python",
+    "title": "for mengulang satu tugas untuk tiap item",
+    "body": "Kalau mau menampilkan semua isi daftar satu per satu, coba pakai `for`.",
+    "example": "for buah in [\"apel\", \"pir\"]:\n    print(buah)",
+    "exampleFormat": "code",
+    "result": "apel\npir",
+    "why": "`buah` berisi apel pada giliran pertama, lalu pir pada giliran berikutnya. `print()` jalan sekali tiap giliran.",
+    "howTo": [
+      "Tambahkan mangga di daftar buahnya."
+    ],
+    "usage": "Pakai saat kamu mau melakukan hal yang sama pada beberapa item."
+  },
+  {
+    "category": "python",
+    "title": "Fungsi baru berjalan saat dipanggil",
+    "body": "Fungsi itu sekumpulan perintah yang dikasih nama. Kamu bisa panggil nama itu saat mau menjalankannya.",
+    "example": "def sapa():\n    print(\"Halo!\")\n\nsapa()",
+    "exampleFormat": "code",
+    "result": "Halo!",
+    "why": "`def` menyiapkan fungsi `sapa`. Baris `sapa()` yang menjalankan isi fungsinya.",
+    "howTo": [
+      "Tambah satu baris `sapa()` di akhir dan lihat berapa kali Halo! muncul."
+    ],
+    "usage": "Pakai fungsi saat kamu mau menjalankan perintah yang sama lagi."
   },
   {
     "category": "toefl",

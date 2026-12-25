@@ -1,18 +1,14 @@
 import { CATEGORIES, Category } from "./schema";
 
 export const pythonSubtopics = [
-  "string dan slicing",
-  "list dan comprehension",
-  "dict dan set",
-  "fungsi dan argumen",
-  "error dan exception",
-  "modul standar (collections, itertools, datetime)",
-  "f-string dan format",
-  "integer dan float",
-  "generator dan iterator",
-  "file dan path",
-  "sejarah dan prinsip Zen of Python yang terlihat dalam praktik",
-  "trik satu baris yang berguna"
+  "menampilkan satu pesan dengan print()",
+  "menyimpan satu nilai dalam variabel",
+  "membedakan angka dan teks bertanda kutip",
+  "menghitung total dengan penjumlahan",
+  "memilih satu dari dua hasil dengan if dan else",
+  "mengambil item pertama dari list",
+  "mengulang tugas sederhana dengan for",
+  "membuat dan memanggil fungsi tanpa argumen"
 ];
 
 export const toeflSubtopics = [
@@ -468,7 +464,7 @@ export function buildMessages(category: Category, avoid: string[] = []) {
 - Judul cukup menyebut inti atau pertanyaan yang benar-benar dijawab kartu. Tulis intinya di kalimat pertama body, maksimal dua kalimat pendek. Di why, jelaskan kenapanya dengan satu gagasan per kalimat.
 - Isi example dengan kode, ilustrasi, atau latihan sesuai subtopik. Berikan masukan dan konteks yang dibutuhkan untuk memahami kasus. Pilih exampleFormat "code" untuk kode, perintah, protokol, atau diagram yang perlu spasi tetap. Pilih "text" untuk ilustrasi, skenario, kutipan singkat, atau latihan bahasa.
 - Isi result dengan keluaran, jawaban, atau hal yang dapat diamati dari example yang sama. Cek hasil terhadap contoh sebelum menjawab. Jika kode memang tidak mencetak apa pun, jelaskan efek yang terjadi. Contoh dan hasil harus lengkap, bukan kosong, tanda hubung, atau placeholder.
-- Isi howTo dengan 2-4 langkah pendek yang dimulai dengan aksi seperti "Coba", "Bandingkan", atau "Cek". Di usage, ceritakan kapan kamu bakal memakai ini dalam satu kalimat.
+- Isi howTo dengan 2-4 langkah pendek, atau ikuti jumlah langkah khusus kategori. Mulai dengan aksi seperti "Coba", "Bandingkan", atau "Cek". Di usage, ceritakan kapan kamu bakal memakai ini dalam satu kalimat.
 - Kutipan opsional. Sertakan quote hanya jika redaksi, atribusi, dan nama sumber asal yang relevan diketahui. Tulis format "Kutipan - Nama, karya atau sumber"; jika ragu, hilangkan field quote.
 - Balas hanya dengan objek JSON valid. Gunakan \\n untuk baris baru dalam string. Jangan membungkus JSON atau cuplikan kode dengan pagar Markdown.
 
@@ -481,13 +477,13 @@ Skema JSON:
   "exampleFormat": "code" atau "text",
   "result": string,
   "why": string,
-  "howTo": array berisi 2-4 string,
+  "howTo": array berisi 1-4 string,
   "usage": string,
   "quote": string (opsional)
 }`;
 
   const categorySpecificRules: Record<Category, string> = {
-    python: "Fokus pada bahasa Python dan pustaka standarnya. Untuk perilaku runtime, beri kode pendek yang dapat dijalankan serta output atau error yang benar-benar muncul. Untuk sejarah atau prinsip desain Python, beri ilustrasi keputusan yang berubah karena prinsip itu dan jelaskan hasilnya.",
+    python: "Anggap ini kali pertama pembaca belajar Python. Jelaskan satu konsep dasar dari subtopik yang dipilih. Pakai nama seperti nama, harga, atau buah dan jelaskan arti kata baru saat muncul. Di example, beri 1-4 baris kode Python 3 utuh yang bisa langsung dijalankan, tanpa impor, pustaka tambahan, masukan ketik, atau trik satu baris. Pakai exampleFormat code dan tulis output persis di result. Di body, jelaskan intinya dengan satu kalimat pendek. Di why, jelaskan satu alasan kenapa hasilnya begitu. Di howTo, beri satu perubahan kecil yang bisa dicoba, misalnya mengganti satu angka. Skip topik seperti generator, comprehension, class, file, dan detail internal Python.",
     toefl: "Buat latihan berbahasa Inggris yang sesuai subtopik TOEFL. Untuk kosakata dan grammar, beri kalimat dengan satu bagian yang perlu dipahami atau diperbaiki. Untuk Reading atau Listening, beri kutipan atau transkrip singkat dan satu pertanyaan. Untuk Speaking atau Writing, beri situasi dan satu tugas singkat. Result berisi jawaban atau respons contoh dalam bahasa yang sesuai, lalu alasan dalam bahasa Indonesia. Terjemahkan bila membantu.",
     design: "Fokus pada desain grafis seperti tipografi, warna, komposisi, identitas visual, atau materi cetak. Beri satu skenario, misalnya poster dengan judul sulit terbaca. Hasil menjelaskan dampak perubahan yang bisa dilihat. Gunakan contoh dari poster, logo, kemasan, sampul, atau materi cetak.",
     japanese: "Gunakan kosakata dan pola kalimat level pemula JLPT N5. Tulis exampleFormat text. Baris pertama example berisi kata atau kalimat Jepang dengan bacaan kanji memakai format kanji{hiragana}, misalnya 学生{がくせい}. Baris kedua berisi romaji yang sesuai. Result berisi arti bahasa Indonesia dan, bila relevan, fungsi pola yang diperkenalkan.",
