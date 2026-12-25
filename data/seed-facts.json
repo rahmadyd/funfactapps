@@ -2,21 +2,21 @@
   {
     "category": "python",
     "title": "0.1 + 0.2 itu bukan 0.3",
-    "body": "Komputer menyimpan desimal dalam biner, jadi sebagian pecahan tidak bisa tepat.",
+    "body": "Kalau Python menjawab 0.30000000000000004, hitunganmu nggak salah. Sebagian pecahan desimal cuma bisa disimpan sebagai pendekatan.",
     "example": "print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)",
     "result": "0.30000000000000004\nFalse",
-    "why": "Seperti 1/3 yang tak berujung di desimal, 0.1 juga berulang tak berujung di biner.",
+    "why": "Bayangin 1/3 kalau ditulis sebagai desimal. Angkanya terus berulang. Di biner, hal serupa terjadi pada 0.1.",
     "howTo": [
       "Untuk uang, pakai modul decimal",
       "Tulis angka sebagai teks: Decimal(\"0.1\")",
       "Bandingkan float dengan math.isclose"
     ],
-    "usage": "Menghitung total di kasir atau invoice supaya tidak meleset."
+    "usage": "Ini penting saat kamu menghitung uang atau membandingkan hasil hitungan."
   },
   {
     "category": "python",
     "title": "String di Python immutable",
-    "body": "Setelah string dibuat, kamu tidak bisa mengubah karakter di tengahnya.",
+    "body": "String di Python itu immutable, artinya isinya nggak bisa diedit langsung. Kalau mau ganti satu huruf, bikin string baru.",
     "example": "nama = \"Python\"\nnama[0] = \"J\"  # Ini akan error\nprint(nama)",
     "result": "TypeError: 'str' object does not support item assignment",
     "why": "Immutability membuat string aman untuk dibagi di antara thread dan di-cache dengan efisien.",
@@ -30,7 +30,7 @@
   {
     "category": "python",
     "title": "List comprehension bisa pakai if-else",
-    "body": "Kamu bisa membuat list dengan kondisi yang lebih kompleks dalam satu baris.",
+    "body": "Mau kasih label genap atau ganjil ke tiap angka? Kamu bisa taruh if-else langsung di dalam list comprehension.",
     "example": "angka = [1, 2, 3, 4, 5]\nhasil = [\"genap\" if x % 2 == 0 else \"ganjil\" for x in angka]\nprint(hasil)",
     "result": "['ganjil', 'genap', 'ganjil', 'genap', 'ganjil']",
     "why": "Python mendukung ekspresi kondisional di dalam comprehension untuk membuat kode lebih ringkas.",
@@ -44,9 +44,9 @@
   {
     "category": "toefl",
     "title": "Affect vs Effect sering tertukar",
-    "body": "Affect adalah kata kerja, effect adalah kata benda.",
+    "body": "Kalau kamu mau bilang sesuatu memengaruhi hal lain, biasanya pakai affect. Kalau yang dimaksud dampaknya, pakai effect.",
     "example": "The weather can affect your mood.\nThe effect of the medicine was immediate.",
-    "result": "Cuaca dapat mempengaruhi suasana hati Anda.\nEfek obat itu langsung terasa.",
+    "result": "Cuaca bisa memengaruhi suasana hati kamu.\nEfek obat itu langsung terasa.",
     "why": "Kedua kata berasal dari bahasa Latin yang berbeda dan berkembang dengan fungsi gramatikal yang berbeda.",
     "howTo": [
       "Ingat: A untuk Action (affect = verb)",
@@ -58,7 +58,7 @@
   {
     "category": "toefl",
     "title": "Fewer untuk yang bisa dihitung, less untuk yang tidak",
-    "body": "Fewer digunakan dengan kata benda countable, less dengan uncountable.",
+    "body": "Gampangnya, kalau bisa dihitung satu per satu, pakai fewer, seperti fewer books. Untuk jumlah seperti waktu, pakai less.",
     "example": "I have fewer books than you.\nWe need less water for this recipe.",
     "result": "Saya punya lebih sedikit buku daripada kamu.\nKita butuh lebih sedikit air untuk resep ini.",
     "why": "Aturan ini berasal dari tradisi grammar Inggris untuk membedakan kuantitas diskrit vs kontinu.",
@@ -71,8 +71,8 @@
   },
   {
     "category": "toefl",
-    "title": "Paraphrase penting untuk Reading section",
-    "body": "TOEFL sering menanyakan arti yang sama dengan kalimat berbeda.",
+    "title": "Kalimat beda bisa punya arti yang sama di soal Reading",
+    "body": "Di soal Reading, ide yang sama bisa muncul dengan kata-kata berbeda. Coba cari maknanya dulu, baru cocokkan katanya.",
     "example": "Original: The discovery revolutionized the field of medicine.\nParaphrase: The finding brought about major changes in medical science.",
     "result": "Penemuan merevolusi bidang kedokteran.\nTemuan itu membawa perubahan besar dalam ilmu kedokteran.",
     "why": "Tes ingin melihat apakah kamu paham inti ide, bukan hanya hapal kata per kata.",
@@ -81,12 +81,12 @@
       "Ubah struktur kalimat (active ke passive atau sebaliknya)",
       "Gabungkan atau pecah kalimat"
     ],
-    "usage": "Meningkatkan skor Reading dengan cepat menangkap makna tanpa terjebak wording."
+    "usage": "Pakai cara ini kalau pilihan jawabannya nggak memakai kata yang sama persis dengan teks."
   },
   {
     "category": "design",
     "title": "Rule of thirds untuk komposisi seimbang",
-    "body": "Bagi gambar menjadi 9 bagian sama dengan 2 garis horizontal dan 2 vertikal.",
+    "body": "Bayangin ada kisi 3 × 3 di atas fotomu. Coba taruh bagian yang mau ditonjolkan di salah satu titik perpotongan garis.",
     "example": "Foto landscape: letakkan horizon di garis bawah 1/3, pohon di perpotongan kiri atas.",
     "result": "Mata penonton langsung tertarik ke titik penting, gambar terasa dinamis bukan statis.",
     "why": "Mata manusia secara alami tertarik ke titik perpotongan, bukan ke tengah.",
@@ -101,7 +101,7 @@
   {
     "category": "design",
     "title": "Kontras buat hierarki visual",
-    "body": "Perbedaan mencolok antara elemen membantu mata melihat mana yang penting dulu.",
+    "body": "Kalau semua bagian poster sama mencoloknya, mata bingung mulai dari mana. Coba bikin judul lebih menonjol dari teks lain.",
     "example": "Headline besar hitam, subhead kecil abu-abu, body text hitam tipis.",
     "result": "Pembaca langsung tahu judul utama, lalu penjelasan, lalu detail.",
     "why": "Otak memproses perbedaan lebih cepat daripada kemiripan.",
@@ -116,14 +116,14 @@
   {
     "category": "design",
     "title": "Whitespace bukan ruang kosong yang sia-sia",
-    "body": "Ruang kosong di sekitar elemen membantu pernapasan visual dan fokus.",
+    "body": "Kasih sedikit ruang di sekitar judul atau gambar. Jarak itu bikin elemen penting lebih gampang kelihatan.",
     "example": "Kartu nama dengan margin lebar, teks rapi di tengah, logo kecil di pojok.",
     "result": "Kartu terasa premium, informasi mudah dibaca, tidak sesak.",
     "why": "Mata butuh istirahat antara informasi, seperti paragraf dalam tulisan.",
     "howTo": [
-      "Berikan margin minimal sama dengan tinggi huruf kecil (x-height)",
-      "Grup elemen terkait dengan whitespace yang lebih kecil di dalam",
-      "Pisahkan grup dengan whitespace yang lebih besar"
+      "Kasih jarak di sekitar judul supaya lebih gampang dibaca.",
+      "Dekatkan elemen yang masih satu kelompok.",
+      "Beri jarak lebih lebar antarbagian."
     ],
     "usage": "Membuat brosur, menu restoran, atau dokumen resmi yang profesional.",
     "quote": "'White space is to be regarded as an active element, not a passive background.' - Jan Tschichold (1935)"
@@ -131,7 +131,7 @@
   {
     "category": "japanese",
     "title": "は dibaca wa, bukan ha",
-    "body": "Partikel は (topik) selalu dibaca 'wa', meskipun hurufnya sama dengan ha hiragana.",
+    "body": "Kalau は dipakai buat menandai topik kalimat, bacanya wa. Lihat bedanya waktu huruf ini muncul sebagai bagian dari kata.",
     "example": "こんにちは\nKonnichiwa\n\n私{わたし}は学生{がくせい}です\nWatashi wa gakusei desu",
     "result": "Halo (selamat siang).\nSaya adalah siswa/mahasiswa.",
     "why": "Ini adalah pengecualian sejarah dalam bahasa Jepang yang sudah menjadi standar.",
@@ -145,7 +145,7 @@
   {
     "category": "japanese",
     "title": "います untuk hidup, あります untuk benda",
-    "body": "Kata kerja 'ada' berbeda untuk makhluk hidup dan benda mati.",
+    "body": "Dalam bahasa Jepang, kamu pakai います buat bilang orang atau hewan ada di suatu tempat. Untuk benda, pakai あります.",
     "example": "猫{ねこ}がいます\nNeko ga imasu\n\n本{ほん}があります\nHon ga arimasu",
     "result": "Ada kucing.\nAda buku.",
     "why": "Bahasa Jepang membedakan keberadaan berdasarkan kemampuan bergerak/hidup.",
@@ -159,7 +159,7 @@
   {
     "category": "japanese",
     "title": "こ、そ、あ、ど untuk penunjuk",
-    "body": "Sistem penunjuk 4 tingkat: dekat pembicara, dekat lawan bicara, jauh dari keduanya, tanya.",
+    "body": "Mau nunjuk benda dalam bahasa Jepang? Pilih bentuknya dari posisi benda itu atau pakai ど kalau kamu lagi bertanya.",
     "example": "これ (kore) = ini (dekat saya)\nそれ (sore) = itu (dekat kamu)\nあれ (are) = itu (jauh dari kita)\nどれ (dore) = yang mana?\n\n私{わたし}の本{ほん}はこれです\nWatashi no hon wa kore desu",
     "result": "Ini (dekat saya), itu (dekat kamu), itu (jauh), yang mana?\nBuku saya adalah ini.",
     "why": "Sistem ini membantu komunikasi spasial yang jelas tanpa menunjuk langsung.",
@@ -174,7 +174,7 @@
   {
     "category": "machinelearning",
     "title": "Kapan pakai Linear Regression vs Logistic Regression",
-    "body": "Linear Regression untuk prediksi nilai kontinu, Logistic Regression untuk klasifikasi biner.",
+    "body": "Mau nebak harga rumah? Nilainya bisa macam-macam. Kalau pilihannya cuma dua, seperti spam atau bukan, pendekatannya beda.",
     "example": "Linear: Prediksi harga rumah (kontinu)\nLogistic: Prediksi spam/not-spam (binary)",
     "result": "Linear output: 250.5 (harga dalam juta)\nLogistic output: 0.82 (probabilitas spam)",
     "why": "Linear pakai garis lurus yang terus tak terbatas, Logistic pakai sigmoid yang output antara 0-1.",
@@ -188,7 +188,7 @@
   {
     "category": "machinelearning",
     "title": "Overfitting: Model terlalu bagus di training, buruk di test",
-    "body": "Model menghafal noise dan pola spesifik di data training, bukan belajar pola umum.",
+    "body": "Pernah hafal jawaban latihan tapi bingung pas soalnya diganti? Model juga bisa begitu. Itu yang biasa disebut overfitting.",
     "example": "Akurasi training: 99%\nAkurasi validation: 65%\nGap besar = overfitting",
     "result": "Model performa luar biasa di data yang dilihat, tapi jelek di data baru.",
     "why": "Model terlalu kompleks untuk data yang ada, belajar detail yang tidak general.",
@@ -202,8 +202,8 @@
   },
   {
     "category": "machinelearning",
-    "title": "K-Nearest Neighbors: Sederhana tapi powerful untuk data kecil",
-    "body": "Klasifikasi berdasarkan mayoritas kelas dari k tetangga terdekat.",
+    "title": "KNN: Tebak kelas dari tetangga terdekat",
+    "body": "KNN lihat data yang paling dekat dengan contoh baru, lalu pakai suara terbanyak buat menentukan kelasnya.",
     "example": "K=3: cari 3 data terdekat, lihat kelas mereka, pilih kelas mayoritas",
     "result": "Tanpa training yang kompleks, hanya hitung jarak dan voting.",
     "why": "Berdasarkan asumsi: data yang serupa punya label yang sama.",
@@ -218,7 +218,7 @@
   {
     "category": "machinelearning",
     "title": "Decision Tree vs Random Forest",
-    "body": "Decision Tree tunggal rentan overfitting, Random Forest ensemble lebih stabil.",
+    "body": "Bayangin satu pohon keputusan sebagai satu orang yang menebak. Random Forest menggabungkan tebakan banyak pohon.",
     "example": "Decision Tree: 1 pohon keputusan\nRandom Forest: 100+ pohon, voting hasil",
     "result": "Random Forest lebih robust terhadap noise dan outliers.",
     "why": "Forest mengurangi variance dengan menggabungkan banyak model yang berbeda.",
@@ -232,8 +232,8 @@
   },
   {
     "category": "machinelearning",
-    "title": "Feature Engineering lebih penting daripada algoritma kompleks",
-    "body": "Fitur yang baik > algoritma canggih. Garbage in, garbage out.",
+    "title": "Fitur yang bagus bisa lebih membantu daripada model yang rumit",
+    "body": "Sebelum ganti model, cek dulu data masukannya. Fitur yang lebih nyambung ke masalah bisa bikin model lebih gampang belajar.",
     "example": "Daripada pakai neural network kompleks dengan raw data,\nbuat feature yang bermakna: ratio, aggregates, interactions",
     "result": "Model sederhana dengan feature bagus sering mengalahkan model kompleks.",
     "why": "Algoritma hanya bisa belajar pola yang ada di data. Pola yang tidak ada tidak bisa dipelajari.",
@@ -248,7 +248,7 @@
   {
     "category": "machinelearning",
     "title": "Clustering: Unsupervised learning untuk segmentasi",
-    "body": "Mengelompokkan data tanpa label, berdasarkan kesamaan.",
+    "body": "Kalau belum ada label, kamu masih bisa mengelompokkan data yang mirip. Cara ini disebut clustering.",
     "example": "K-means: kelompokkan customer berdasarkan pembelian\nDBSCAN: temukan cluster dengan density yang berbeda",
     "result": "Segmentasi customer, anomaly detection, data compression.",
     "why": "Tidak semua data punya label. Clustering membantu menemukan pola tersembunyi.",
@@ -263,7 +263,7 @@
   {
     "category": "react",
     "title": "State di React tidak langsung ter-update (Batching)",
-    "body": "Memanggil setState bukan mengubah variabel saat itu juga, melainkan menjadwalkan update.",
+    "body": "Habis memanggil setState, nilai state di fungsi yang sedang jalan masih sama. Nilai barunya baru kelihatan saat render berikutnya.",
     "example": "const [count, setCount] = useState(0);\nconst tambahDua = () => {\n  setCount(count + 1);\n  setCount(count + 1);\n  console.log(count);\n};",
     "result": "Di console masih 0, dan setelah render nilai count hanya naik jadi 1, bukan 2.",
     "why": "React mengelompokkan (batch) banyak update state ke dalam satu re-render demi efisiensi performa.",
@@ -277,7 +277,7 @@
   {
     "category": "react",
     "title": "Jangan pakai index array sebagai 'key' pada list dinamis",
-    "body": "Menggunakan index sebagai key bisa menyebabkan bug input dan render yang salah saat urutan berubah.",
+    "body": "Kalau daftar bisa diurutkan ulang, posisi item bisa berubah. Pakai ID yang stabil supaya React tahu item mana yang sama.",
     "example": "items.map((item, index) => (\n  <TodoItem key={index} item={item} />\n))\n// Berbahaya jika ada delete atau sort",
     "result": "Input teks tertinggal di baris yang salah dan animasi reorder menjadi kacau.",
     "why": "React memakai key untuk mengenali identitas unik elemen saat diffing Virtual DOM. Jika index bergeser, React salah mencocokkan state internal komponen.",
@@ -291,7 +291,7 @@
   {
     "category": "react",
     "title": "useMemo & useCallback sering dipakai berlebihan",
-    "body": "Kedua hook ini punya ongkos memori sendiri dan tidak otomatis membuat aplikasi lebih cepat.",
+    "body": "Kalau komponen sudah cepat, nambah useMemo atau useCallback belum tentu membantu. Cek dulu bagian yang memang terasa lambat.",
     "example": "// Seringkali tidak perlu:\nconst total = useMemo(() => a + b, [a, b]);\n// Cukup tulis langsung:\nconst total = a + b;",
     "result": "Kalkulasi ringan seperti penjumlahan justru lebih lambat karena overhead pembacaan dependency array.",
     "why": "React membuat fungsi closure dan membandingkan array dependencies di setiap render untuk useMemo/useCallback.",
@@ -304,22 +304,22 @@
   },
   {
     "category": "nodejs",
-    "title": "Node.js Single-Threaded, tapi bisa handle ribuan request",
-    "body": "JavaScript-nya berjalan di satu thread, namun operasi lambat (I/O) didelegasikan ke thread pool C++ (libuv).",
+    "title": "Kenapa timer 0 ms di Node.js tetap harus menunggu?",
+    "body": "Timer 0 ms nggak memotong kode yang sedang jalan. Coba lihat urutan tulisan yang muncul di contoh ini.",
     "example": "console.log('1. Mulai');\nsetTimeout(() => console.log('2. Timer selesai'), 0);\nconsole.log('3. Selesai');",
     "result": "1. Mulai\n3. Selesai\n2. Timer selesai",
-    "why": "Callback setTimeout masuk ke Macrotask Queue dan baru dieksekusi setelah Call Stack utama benar-benar kosong.",
+    "why": "Callback timer baru bisa jalan setelah kode sinkron selesai dan event loop sampai ke giliran timer.",
     "howTo": [
-      "Jangan memblokir Event Loop dengan komputasi berat (misal: crypto sync)",
-      "Manfaatkan Worker Threads untuk task CPU-bound",
-      "Gunakan operasi async non-blocking (fs/promises, fetch)"
+      "Jalankan contoh dan cek urutan ketiga log-nya.",
+      "Pindahkan log terakhir ke dalam callback timer.",
+      "Jalankan lagi dan lihat apa yang berubah."
     ],
-    "usage": "Membangun REST API dan web server berkecepatan tinggi dengan konkurensi besar."
+    "usage": "Ini membantu saat kamu lagi mencari tahu kenapa log dari callback muncul belakangan."
   },
   {
     "category": "nodejs",
     "title": "Gunakan Streams daripada fs.readFile untuk file raksasa",
-    "body": "Membaca file 2GB dengan readFile akan menelan 2GB RAM dan berpotensi crash (Out of Memory).",
+    "body": "Kalau filenya besar, coba baca sedikit demi sedikit dengan stream. Kamu nggak perlu memuat seluruh isi file ke memori sekaligus.",
     "example": "import { createReadStream, createWriteStream } from 'fs';\n// Mengalirkan data per potongan kecil (chunks):\ncreateReadStream('video-besar.mp4')\n  .pipe(createWriteStream('salinan.mp4'));",
     "result": "RAM yang dipakai hanya belasan Megabyte meskipun ukuran file mencapai beberapa Gigabyte.",
     "why": "Streams memproses data sepotong demi sepotong (buffer chunk 64KB) tanpa harus menampung seluruh file di memori.",
@@ -333,7 +333,7 @@
   {
     "category": "nodejs",
     "title": "process.nextTick mendahului setTimeout 0",
-    "body": "nextTick bukan bagian dari fase Event Loop standar, melainkan dieksekusi tepat sebelum fase berikutnya.",
+    "body": "Di contoh ini, Node.js menyelesaikan baris biasa dulu, lalu menjalankan nextTick, baru callback timer.",
     "example": "setTimeout(() => console.log('Timeout'), 0);\nprocess.nextTick(() => console.log('NextTick'));\nconsole.log('Baris Biasa');",
     "result": "Baris Biasa\nNextTick\nTimeout",
     "why": "nextTick queue diproses segera setelah operasi yang sedang berjalan selesai, sebelum Event Loop melanjutkan putarannya.",
@@ -347,7 +347,7 @@
   {
     "category": "sql",
     "title": "WHERE vs HAVING: Kapan harus pakai mana?",
-    "body": "WHERE menyaring baris sebelum di-group, sedangkan HAVING menyaring hasil setelah agregasi.",
+    "body": "Mau menyaring baris sebelum dihitung? Pakai WHERE. Kalau yang mau disaring itu hasil per kelompok, pakai HAVING.",
     "example": "SELECT departemen, AVG(gaji) AS rerata\nFROM karyawan\nWHERE status = 'aktif'\nGROUP BY departemen\nHAVING AVG(gaji) > 10000000;",
     "result": "Menampilkan hanya departemen aktif dengan rerata gaji di atas 10 juta.",
     "why": "SQL mengeksekusi klausa FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY secara berurutan.",
@@ -361,7 +361,7 @@
   {
     "category": "sql",
     "title": "NULL bukan nol dan bukan string kosong",
-    "body": "NULL berarti 'data tidak diketahui' (UNKNOWN). Membandingkan NULL dengan tanda = akan selalu salah.",
+    "body": "Kalau belum tahu nilainya, SQL bisa menyimpannya sebagai NULL. Untuk mencari baris seperti itu, pakai IS NULL.",
     "example": "SELECT * FROM pesanan WHERE catatan = NULL;\n-- Hasilnya selalu kosong!\nSELECT * FROM pesanan WHERE catatan IS NULL;\n-- Benar",
     "result": "Kueri pertama 0 baris, kueri kedua menampilkan semua baris yang catatannya kosong.",
     "why": "SQL menganut Three-Valued Logic (TRUE, FALSE, UNKNOWN). Ekspresi NULL = NULL menghasilkan UNKNOWN, bukan TRUE.",
@@ -375,7 +375,7 @@
   {
     "category": "sql",
     "title": "Index B-Tree mempercepat baca tapi memperlambat tulis",
-    "body": "Index bekerja seperti daftar isi buku. Mencari jadi kilat, tapi setiap INSERT/UPDATE butuh update pohon index.",
+    "body": "Index itu mirip daftar isi. Pencarian bisa lebih cepat, tapi database juga perlu merawat index saat data yang terkait berubah.",
     "example": "CREATE INDEX idx_user_email ON users(email);\nSELECT * FROM users WHERE email = 'andi@test.com';",
     "result": "Pencarian melompat dari Full Table Scan (1000ms) menjadi Index Seek (2ms).",
     "why": "Struktur data B-Tree memungkinkan pencarian kompleksitas O(log N) bukan O(N).",
@@ -389,7 +389,7 @@
   {
     "category": "nosql",
     "title": "Embedding vs Referencing di MongoDB",
-    "body": "Pilih menyatukan data dalam satu dokumen (Embed) jika selalu dibaca bersama, atau referensi ID (Ref) jika data terus membesar.",
+    "body": "Kalau datanya hampir selalu dibaca bareng, coba simpan dalam satu dokumen. Kalau bagian lain perlu dikelola sendiri, pertimbangkan referensi ID.",
     "example": "// Embed (Relasi 1:Sedikit):\n{ nama: 'Budi', alamat: [{ kota: 'Bandung' }] }\n// Reference (Relasi 1:Banyak tak terbatas):\n{ orderId: 'O-101', userId: ObjectId('...') }",
     "result": "Embed: 1x baca super cepat tanpa JOIN. Reference: mencegah dokumen melebihi batas 16MB.",
     "why": "MongoDB memiliki batas ukuran dokumen BSON 16MB dan query dokumen tunggal bersifat atomik.",
@@ -402,8 +402,8 @@
   },
   {
     "category": "nosql",
-    "title": "Redis bukan sekadar key-value string biasa",
-    "body": "Redis mendukung struktur data asli seperti List, Hash, Set, dan Sorted Set di dalam RAM super kencang.",
+    "title": "Di Redis kamu juga bisa simpan daftar dan set",
+    "body": "Redis nggak cuma punya string. Kalau datanya berupa daftar, kumpulan unik, atau papan peringkat, ada tipe data yang cocok.",
     "example": "// Sorted Set untuk Leaderboard Game:\nZADD leaderboard 1500 'user_andi'\nZADD leaderboard 2300 'user_budi'\nZREVRANGE leaderboard 0 2 WITHSCORES",
     "result": "1) 'user_budi' - 2300\n2) 'user_andi' - 1500\nUrutan terhitung otomatis dalam < 1 milidetik!",
     "why": "Redis berjalan in-memory dengan struktur data skip list dan hash table yang sangat teroptimasi.",
@@ -417,21 +417,21 @@
   {
     "category": "nosql",
     "title": "TTL Index di MongoDB untuk hapus otomatis",
-    "body": "Kamu tidak perlu cron job khusus hanya untuk menghapus OTP atau token sesi yang sudah basi.",
+    "body": "Punya data yang cuma berlaku sementara? TTL index bisa membantu MongoDB membersihkannya setelah masa berlakunya habis.",
     "example": "db.token_otp.createIndex(\n  { \"createdAt\": 1 },\n  { expireAfterSeconds: 300 }\n);",
     "result": "Dokumen OTP otomatis terhapus dari database tepat setelah 5 menit (300 detik).",
-    "why": "MongoDB memiliki background thread bawaan yang membaca index TTL dan menghapus dokumen yang expired.",
+    "why": "MongoDB mengecek data yang sudah kedaluwarsa di belakang layar. Penghapusannya bisa terjadi setelah waktu kedaluwarsa.",
     "howTo": [
-      "Pastikan field bertipe data Date (ISODate), bukan string atau timestamp angka",
-      "Cocok untuk temporary session, OTP code, atau log aplikasi sementara",
-      "Perhatikan bahwa penghapusan berjalan setiap 60 detik di background"
+      "Simpan waktu yang mau dipakai sebagai nilai Date.",
+      "Buat TTL index pada field tanggal itu.",
+      "Cek masa berlaku di aplikasi juga kalau datanya nggak boleh dipakai setelah tenggat."
     ],
     "usage": "Sistem verifikasi kode SMS/Email, session login pengguna, dan cache keranjang tamu."
   },
   {
     "category": "excel",
-    "title": "Tinggalkan VLOOKUP, beralihlah ke XLOOKUP",
-    "body": "XLOOKUP bisa mencari ke kiri, tidak terpengaruh sisipan kolom baru, dan punya penanganan error bawaan.",
+    "title": "XLOOKUP bisa mencari ke kiri",
+    "body": "Kalau kolom hasil ada di sebelah kiri kolom pencarian, XLOOKUP bisa ambil nilainya langsung.",
     "example": "=XLOOKUP(A2, Karyawan!C:C, Karyawan!A:A, \"Tidak Ditemukan\")\n// Cari ID di col C, ambil Nama di col A",
     "result": "Menampilkan nama karyawan meskipun posisi kolomnya ada di sebelah kiri kolom ID.",
     "why": "VLOOKUP mewajibkan kolom kunci berada di paling kiri dan memakai nomor indeks angka yang mudah berantakan saat kolom di-insert.",
@@ -445,8 +445,8 @@
   },
   {
     "category": "excel",
-    "title": "Flash Fill (Ctrl + E): Penyelamat Waktu Admin",
-    "body": "Excel bisa membaca pola pikiranmu dan memisahkan atau menggabungkan data secara instan tanpa satu pun rumus.",
+    "title": "Pisahkan nama di Excel dengan Flash Fill",
+    "body": "Ketik satu contoh hasil yang kamu mau, lalu coba Ctrl + E. Excel akan menebak polanya dan mengisi baris lain.",
     "example": "Kolom A: 'Dr. Andi Pratama, S.Kom'\nKetik di Kolom B baris 1: 'Andi Pratama'\nTekan Ctrl + E di baris 2",
     "result": "Seluruh ratusan baris ke bawah langsung terisi nama bersih tanpa gelar dalam hitungan detik!",
     "why": "Fitur Flash Fill menggunakan AI pengenal pola berbasis contoh untuk mengekstrak atau merapikan data teks.",
@@ -460,7 +460,7 @@
   {
     "category": "excel",
     "title": "SUMIFS: Rekap total dengan banyak kriteria sekaligus",
-    "body": "Menghitung total nominal hanya untuk cabang tertentu, bulan tertentu, dan status 'Lunas' dalam satu rumus.",
+    "body": "Mau jumlahkan pembayaran yang sudah lunas dari satu cabang saja? Kamu bisa masukkan beberapa syarat ke SUMIFS.",
     "example": "=SUMIFS(D:D, A:A, \"Surabaya\", B:B, \"Lunas\", C:C, \">=01/01/2025\")\n// D: nominal, A: kota, B: status, C: tanggal",
     "result": "Rp 128.500.000 (Total omset lunas cabang Surabaya tahun 2025).",
     "why": "SUMIFS memfilter data baris demi baris menggunakan logika AND antar kriteria sebelum menjumlahkannya.",
@@ -474,7 +474,7 @@
   {
     "category": "ielts",
     "title": "Hati-hati: FALSE vs NOT GIVEN di IELTS Reading",
-    "body": "FALSE berarti teks menyatakan kebalikan atau membantah fakta, sedangkan NOT GIVEN berarti informasinya sama sekali tidak disebutkan.",
+    "body": "Kalau teks membantah pernyataannya, jawab FALSE. Kalau teks nggak memberi informasi yang cukup, jawab NOT GIVEN.",
     "example": "Teks: 'The company was founded in 1995.'\nPernyataan 1: 'The company was founded in 2002.' -> FALSE\nPernyataan 2: 'The founder was a chemist.' -> NOT GIVEN",
     "result": "Pernyataan 1 jelas bertentangan dengan teks. Pernyataan 2 mungkin benar di dunia nyata, tapi tidak tertulis di teks.",
     "why": "IELTS menguji kemampuan verifikasi data objektif, bukan pengetahuan umum pembaca.",
@@ -487,96 +487,92 @@
   },
   {
     "category": "ielts",
-    "title": "Writing Task 1: Ragam kosakata tren grafik (Band 7+)",
-    "body": "Hindari mengulang-ulang 'increase' dan 'decrease' di setiap kalimat grafik.",
-    "example": "Band 6: 'The sales increased quickly, then decreased slowly.'\nBand 8: 'Sales witnessed a dramatic surge, followed by a steady decline.'",
-    "result": "Mendongkrak skor Lexical Resource dan Grammatical Range secara signifikan.",
-    "why": "Penguji IELTS mencari variasi kosakata akademik serta kombinasi kata kerja (verb) dan kata benda (noun phrase).",
+    "title": "Cara menjelaskan grafik yang naik lalu turun",
+    "body": "Lihat dulu bentuk grafiknya. Kenaikan tajam dan penurunan pelan perlu kata yang menggambarkan perubahan yang berbeda.",
+    "example": "Kurang spesifik: 'Sales went up and then went down.'\nLebih jelas: 'Sales rose sharply, then declined gradually.'",
+    "result": "Kalimat kedua ngasih tahu arah dan kecepatan tiap perubahan.",
+    "why": "Pembaca bisa membayangkan bentuk grafik dari kata sharply dan gradually.",
     "howTo": [
-      "Naik tajam: surge, soar, rocket",
-      "Turun drastis: plummet, plunge, slump",
-      "Stabil/mendatar: plateaued at, leveled off, remained relatively constant",
-      "Gunakan pola variasi: 'X experienced a sharp drop' vs 'X dropped sharply'"
+      "Lihat arah trennya dulu: naik, turun, atau mendatar.",
+      "Cek apakah perubahannya tajam atau pelan.",
+      "Pilih satu frasa yang cocok, misalnya rose sharply."
     ],
-    "usage": "Mendapatkan skor Band 7+ pada penulisan laporan grafik/diagram IELTS Academic."
+    "usage": "Coba pakai ini saat latihan merangkum grafik di IELTS Writing Task 1."
   },
   {
     "category": "ielts",
-    "title": "Writing Task 2: Hindari 'Overgeneralization' dengan Hedging",
-    "body": "Kalimat yang terlalu mutlak (semua orang, pasti) dianggap tidak ilmiah oleh penilai IELTS.",
-    "example": "Band 6: 'Technology makes children lazy and causes obesity.'\nBand 8: 'Excessive use of technology tends to encourage a sedentary lifestyle, which may contribute to childhood obesity.'",
-    "result": "Argumen terdengar lebih matang, analitis, dan sesuai dengan standar tulisan akademik dunia.",
-    "why": "Hedging (tentative language) menunjukkan kemampuan berpikir kritis bahwa suatu isu memiliki banyak faktor kompleks.",
+    "title": "Bikin argumen IELTS lebih pas dengan hedging",
+    "body": "Kalau bukti yang kamu punya terbatas, pilih kata seperti may. Itu salah satu cara pakai hedging, atau membatasi klaim.",
+    "example": "Terlalu mutlak: 'Working from home makes everyone more productive.'\nLebih terukur: 'Working from home may help some people focus on tasks that need quiet.'",
+    "result": "Kalimat kedua menjelaskan siapa yang mungkin terbantu dan dalam kondisi apa.",
+    "why": "Pilihan kata seperti may dan some membuat klaimmu sesuai dengan batas argumen yang kamu buat.",
     "howTo": [
-      "Gunakan modal verbs: may, might, can, could",
-      "Gunakan kata probabilitas: likely, tend to, appear to",
-      "Hindari kata absolut seperti 'everybody', 'always', 'impossible'"
+      "Cari kata yang terlalu mutlak, seperti everyone atau always.",
+      "Cek siapa atau kondisi apa yang memang kamu maksud.",
+      "Pakai may atau might kalau hasilnya belum pasti."
     ],
-    "usage": "Menulis esai argumentatif, problem-solution, atau opinion di IELTS Writing Task 2."
+    "usage": "Pakai ini waktu menulis pendapat di IELTS Writing Task 2."
   },
   {
     "category": "affirmation",
-    "title": "Impostor Syndrome: Tanda kamu sedang bertumbuh",
-    "body": "Merasa belum cukup hebat bukan berarti kamu tidak kompeten; itu bukti kamu sedang berada di luar zona nyaman.",
-    "example": "Afirmasi: 'Aku tidak harus tahu segalanya hari ini. Rasa bingung ini adalah bukti nyata bahwa otakku sedang memproses keterampilan baru.'",
-    "result": "Menurunkan kecemasan belajar dan mengubah rasa minder menjadi rasa ingin tahu.",
-    "why": "Psikologi membuktikan bahwa orang yang peduli dengan kualitas karyanya justru paling sering meragukan diri sendiri.",
+    "title": "Lagi merasa belum cukup bisa?",
+    "body": "Materi baru kadang bikin kamu ngerasa ketinggalan. Coba pilih satu bagian yang mau kamu pahami hari ini.",
+    "example": "Habis lama lihat kode dan masih bingung? Coba bilang ke diri sendiri, “Aku belum paham bagian ini. Aku bisa mulai dari satu fungsi dulu.”",
+    "result": "Sekarang kamu punya satu langkah jelas: pilih fungsi yang paling bikin penasaran dan lihat apa masukannya.",
+    "why": "“Pahami satu fungsi” lebih gampang dimulai daripada “pahami semuanya.”",
     "howTo": [
-      "Fokus pada proses belajar harian daripada membandingkan hasil akhir orang lain",
-      "Catat 3 hal kecil yang berhasil kamu pahami hari ini",
-      "Ingat: Senior berpengalaman pun masih sering googling hal mendasar"
+      "Tulis satu bagian yang belum kamu pahami.",
+      "Pilih pertanyaan kecil tentang bagian itu.",
+      "Kalau masih buntu, tanyakan pertanyaan itu ke teman."
     ],
-    "usage": "Menjaga semangat saat menghadapi kode rumit, materi baru, atau tantangan karir.",
-    "quote": "Keraguan membunuh lebih banyak mimpi daripada kegagalan yang sesungguhnya. - Suzy Kassem"
+    "usage": "Coba pakai waktu kamu baru mulai belajar materi yang kelihatannya rumit."
   },
   {
     "category": "affirmation",
-    "title": "Stoic Control: Bedakan apa yang ada dalam kendalimu",
-    "body": "Kamu tidak bisa mengontrol hasil akhir, penilaian orang lain, atau masa lalu. Kamu hanya bisa mengontrol usahamu saat ini.",
-    "example": "Afirmasi: 'Fokus energiku hari ini hanya tertuju pada apa yang bisa kukerjakan detik ini. Respon orang lain bukan tanggung jawab moralku.'",
-    "result": "Kecemasan berkurang drastis, fokus meningkat, dan mental menjadi lebih tenang.",
-    "why": "Dichotomy of Control dalam filosofi Stoik membebaskan pikiran dari beban ekspektasi yang tidak realistis.",
+    "title": "Fokus ke bagian yang bisa kamu kerjakan",
+    "body": "Kalau hasil akhirnya belum jelas, coba tanya ke diri sendiri: apa satu hal yang bisa aku siapkan sekarang?",
+    "example": "Sebelum wawancara, coba bilang, “Aku nggak tahu nanti hasilnya apa. Yang bisa kulakukan hari ini: latihan jawab satu pertanyaan.”",
+    "result": "Pilih satu pertanyaan yang mau kamu latih, lalu coba jawab dengan suara biasa.",
+    "why": "Pertanyaan ini mengubah kekhawatiran yang luas jadi satu hal yang bisa kamu kerjakan.",
     "howTo": [
-      "Saat cemas, tanyakan: 'Apakah hal ini berada 100% di bawah kendaliku?'",
-      "Jika tidak, lepaskan dan alihkan perhatian ke langkah tindakan berikutnya",
-      "Tarik napas dalam 4 detik, tahan 4 detik, hembuskan 4 detik"
+      "Tulis apa yang lagi bikin kamu kepikiran.",
+      "Pilih satu bagian yang bisa kamu kerjakan hari ini.",
+      "Mulai dari langkah termudah."
     ],
-    "usage": "Menghadapi wawancara kerja, ujian penting, atau revisi tugas yang mendadak.",
-    "quote": "Bukan hal-hal di luar yang membuat kita menderita, melainkan cara kita memandangnya. - Epictetus"
+    "usage": "Berguna sebelum ujian, wawancara, atau saat dapat revisi mendadak."
   },
   {
     "category": "affirmation",
-    "title": "Small Wins: Dopamin alami untuk otak yang lelah",
-    "body": "Menunggu proyek besar selesai untuk merasa bahagia membuat otak mudah lelah dan kehilangan motivasi.",
-    "example": "Afirmasi: 'Setiap baris kode dan setiap halaman yang kubaca hari ini adalah sebuah kemenangan nyata. Aku bangga pada konsistensiku.'",
-    "result": "Memicu pelepasan hormon dopamin yang membuatmu bersemangat melanjutkan belajar besok.",
-    "why": "Prinsip 'Progress Principle' dari riset Harvard membuktikan bahwa kemajuan kecil setiap hari adalah pendorong motivasi nomor satu.",
+    "title": "Kemajuan kecil juga layak dicatat",
+    "body": "Belum selesai satu proyek? Kamu masih bisa lihat satu hal yang berhasil kamu kerjakan hari ini.",
+    "example": "Coba bilang, “Proyeknya belum selesai, tapi hari ini aku akhirnya tahu kenapa tes itu gagal.”",
+    "result": "Besok, kamu bisa mulai lagi dari hal terakhir yang sudah kamu pahami.",
+    "why": "Catatan yang spesifik bikin kamu punya titik mulai saat balik ke tugas itu.",
     "howTo": [
-      "Pecah tugas besar menjadi sub-tugas berdurasi 15 menit",
-      "Beri centang atau apresiasi diri setiap menyelesaikan satu sub-tugas",
-      "Jangan tidur sebelum mengakui setidaknya satu kemajuan kecilmu hari ini"
+      "Cari satu hal kecil yang sudah beres.",
+      "Tulis satu kalimat tentang apa yang kamu pelajari.",
+      "Tentukan langkah pertama untuk besok."
     ],
-    "usage": "Menjaga ritme belajar konsisten tanpa burnout saat menghadapi target jangka panjang.",
-    "quote": "Sukses adalah kumpulan dari usaha-usaha kecil yang diulang hari demi hari. - Robert Collier"
+    "usage": "Coba setelah belajar atau kerja di proyek yang butuh beberapa hari."
   },
   {
     "category": "linux",
-    "title": "sudo !! mengeksekusi ulang perintah terakhir dengan hak root",
-    "body": "Lupa mengetik sudo sebelum perintah sistem? Kamu tidak perlu mengetik ulang seluruh baris perintah.",
+    "title": "Apa arti !! waktu kamu pakai Bash?",
+    "body": "Di Bash, !! mengulang teks perintah terakhir. Cek dulu perintahnya sebelum menjalankannya lagi dengan sudo.",
     "example": "apt update\n# Output: Permission denied\nsudo !!",
     "result": "sudo apt update\n[sudo] password for user:\nHit:1 http://archive.ubuntu.com/ubuntu focal InRelease\nReading package lists... Done",
     "why": "Di Bash shell, tanda seru ganda (!!) adalah history expansion yang merujuk pada baris perintah yang baru saja kamu jalankan.",
     "howTo": [
-      "Jalankan perintah yang butuh akses root tanpa sengaja",
-      "Ketik sudo !! lalu tekan Enter",
-      "Ketik password root/sudo bila diminta"
+      "Cek perintah terakhir dengan history 1.",
+      "Pastikan perintah itu memang perlu akses tambahan.",
+      "Kalau sudah yakin, pilih perintah yang mau kamu jalankan lagi."
     ],
-    "usage": "Menghemat waktu saat instalasi paket, konfigurasi nginx, atau restart service di server."
+    "usage": "Pakai kalau kamu memang mau mengulang perintah di Bash dan sudah tahu perintah mana yang terakhir dijalankan."
   },
   {
     "category": "linux",
     "title": "Arti angka oktal 755 dan 644 pada izin file Linux",
-    "body": "Angka di chmod adalah penjumlahan nilai biner: 4 untuk Read, 2 untuk Write, dan 1 untuk Execute.",
+    "body": "Cara baca angka chmod gampang kalau dipecah. Baca itu 4, tulis itu 2, dan izin menjalankan itu 1.",
     "example": "# Owner: rwx (4+2+1=7)\n# Group: r-x (4+0+1=5)\n# Others: r-x (4+0+1=5)\nchmod 755 deploy.sh",
     "result": "-rwxr-xr-x 1 user webgroup 1024 Oct 24 12:00 deploy.sh",
     "why": "Linux membagi hak akses ke 3 level (User, Group, Other) dengan kombinasi bit matematika 4, 2, 1 agar efisien.",
@@ -590,7 +586,7 @@
   {
     "category": "linux",
     "title": "Piping 2>&1 dan /dev/null untuk membuang error output",
-    "body": "Linux membedakan output standar (stdout/1) dan pesan error (stderr/2) dalam kanal yang berbeda.",
+    "body": "Terminal punya dua jalur keluaran. Keluaran biasa lewat stdout, sementara pesan error biasanya lewat stderr.",
     "example": "# Membuang semua output dan error tanpa tampil di layar\n./backup-script.sh > /dev/null 2>&1",
     "result": "(Proses berjalan di background tanpa mencetak apapun ke terminal)",
     "why": "> /dev/null membuang stdout ke 'lubang hitam' virtual, dan 2>&1 mengarahkan stderr ke tempat yang sama dengan stdout.",
@@ -603,8 +599,8 @@
   },
   {
     "category": "git",
-    "title": "git reflog: tombol undo penyelamat commit yang terhapus",
-    "body": "Bahkan setelah git reset --hard, commit lamamu sebenarnya belum hilang dan masih bisa diselamatkan.",
+    "title": "Kehilangan commit? Coba lihat git reflog",
+    "body": "Kalau branch baru saja pindah, git reflog bisa menunjukkan posisi sebelumnya. Dari situ kamu bisa mencari commit lama.",
     "example": "git reset --hard HEAD~1\ngit reflog\ngit reset --hard HEAD@{1}",
     "result": "HEAD@{0}: reset: moving to HEAD@{1}\nHEAD@{1}: commit: feat: tambah sistem autentikasi\nHEAD is now at a1b2c3d feat: tambah sistem autentikasi",
     "why": "Git mencatat setiap pergerakan pointer HEAD lokal di reflog selama minimal 30-90 hari sebelum garbage collection.",
@@ -618,7 +614,7 @@
   {
     "category": "git",
     "title": "git stash -u menyimpan file untracked yang baru dibuat",
-    "body": "git stash standar hanya menyimpan file yang sudah di-track, melewati file baru yang belum pernah di-commit.",
+    "body": "Punya file baru yang belum dilacak Git? Tambahkan -u supaya file itu ikut masuk stash.",
     "example": "# Menyimpan perubahan termasuk file-file baru\ngit stash -u\n# Mengembalikan kembali nanti\ngit stash pop",
     "result": "Saved working directory and index state WIP on main: a1b2c3d\nUnversioned files:\n  components/NewModal.tsx",
     "why": "Opsi -u (--include-untracked) memberi tahu Git untuk memasukkan file yang belum masuk staging area ke tempat penyimpanan sementara.",
@@ -632,7 +628,7 @@
   {
     "category": "git",
     "title": "git cherry-pick untuk mencomot commit tertentu antar branch",
-    "body": "Kamu bisa mengambil satu perbaikan bug spesifik dari branch lain tanpa harus menelan seluruh branch.",
+    "body": "Kalau cuma butuh satu perbaikan dari branch lain, coba cherry-pick commit-nya. Kamu bisa mengambil perubahan itu saja.",
     "example": "# Ambil commit fix-login (hash 9f4e2a1) ke branch main\ngit checkout main\ngit cherry-pick 9f4e2a1",
     "result": "[main 7b3d1c4] fix: atasi token expired di login\n 1 file changed, 8 insertions(+), 2 deletions(-)",
     "why": "Cherry-pick menerapkan diff patch dari commit asal dan membuat commit baru dengan identitas hash baru di branch aktif.",
@@ -645,25 +641,25 @@
   },
   {
     "category": "cicd",
-    "title": "Perbedaan esensial Continuous Integration dan Continuous Deployment",
-    "body": "CI memastikan kode bebas error sebelum digabung, sedangkan CD memastikan aplikasi siap rilis ke user otomatis.",
+    "title": "CI ngecek perubahan, CD mengurus proses rilis",
+    "body": "Bayangin kamu baru push kode. CI bisa langsung menjalankan tes, lalu CD membantu membawa hasil build ke tahap rilis.",
     "example": "# Alur CI/CD sederhana:\n# 1. Developer Push -> 2. Run Test & Linter (CI)\n# 3. Build Container -> 4. Deploy ke Production (CD)",
     "result": "✔ All 42 tests passed\n✔ Build completed in 32s\n✔ Deployed to production: https://app.example.com",
-    "why": "Otomatisasi pengujian di CI mencegah 'integration hell', sementara CD memangkas waktu tunggu rilis dari mingguan ke harian.",
+    "why": "Tes yang berjalan otomatis memberi tahu tim lebih cepat kalau ada yang gagal. Langkah rilis juga bisa diulang dengan cara yang sama.",
     "howTo": [
-      "Jadikan automated test sebagai syarat mutlak lulus sebelum Pull Request boleh di-merge",
-      "Gunakan environment staging sebelum melepaskan build ke production",
-      "Pasang webhook alert (Slack/Discord) jika pipeline build mengalami kegagalan"
+      "Coba jalankan linter dan tes setiap ada pull request.",
+      "Kalau ceknya lulus, siapkan build yang mau dirilis.",
+      "Coba deploy ke staging sebelum mengirimnya ke pengguna."
     ],
-    "usage": "Menjaga kualitas aplikasi tim engineering skala besar dengan frekuensi rilis tinggi."
+    "usage": "Berguna kalau tim sering gabungin perubahan dan rilis aplikasi."
   },
   {
     "category": "cicd",
-    "title": "Dependency Caching di CI memangkas durasi build hingga 70%",
-    "body": "Mengunduh ratusan megabyte node_modules di setiap commit baru memboroskan bandwidth dan waktu tim.",
+    "title": "Kenapa cache npm bisa bikin CI lebih cepat?",
+    "body": "Kalau paketnya sudah pernah diunduh, CI bisa mengambilnya dari cache. Kamu tetap menjalankan instalasi sesuai lockfile.",
     "example": "- name: Setup Node & Cache\n  uses: actions/setup-node@v4\n  with:\n    node-version: 20\n    cache: 'npm'",
-    "result": "Found cache for key: node-cache-linux-x64-hash\nRestored 240MB in 2.1s (Tanpa download ulang dari npmjs)",
-    "why": "CI memeriksa hash file package-lock.json; jika hash tidak berubah, CI mengambil zip dependencies langsung dari cache cepat lokal.",
+    "result": "Pada cache hit, CI memulihkan cache npm. Instalasi tetap berjalan, tapi paket yang masih ada di cache bisa dipakai lagi.",
+    "why": "Cache menyimpan paket unduhan. Lockfile membantu CI memilih cache yang cocok untuk versi dependensinya.",
     "howTo": [
       "Aktifkan cache bawaan actions/setup-node atau actions/cache",
       "Kunci versi dependensi dengan file lock (package-lock.json / yarn.lock)",
@@ -674,7 +670,7 @@
   {
     "category": "cicd",
     "title": "Matrix Builds: uji aplikasi serentak di berbagai versi OS & runtime",
-    "body": "Daripada membuat script pengujian terpisah, matrix build menduplikasi job secara paralel otomatis.",
+    "body": "Mau jalanin tes yang sama di beberapa versi Node? Matrix bikin beberapa job dari pengaturan yang sama.",
     "example": "strategy:\n  matrix:\n    os: [ubuntu-latest, macos-latest]\n    node-version: [18.x, 20.x, 22.x]",
     "result": "6 jobs berjalan bersamaan:\n✔ ubuntu-latest (Node 18)  ✔ macos-latest (Node 18)\n✔ ubuntu-latest (Node 20)  ✔ macos-latest (Node 20)\n✔ ubuntu-latest (Node 22)  ✔ macos-latest (Node 22)",
     "why": "Fitur matrix memungkinkan pengujian kompatibilitas silang platform dalam satu deklarasi konfigurasi ringkas.",
@@ -687,22 +683,22 @@
   },
   {
     "category": "docker",
-    "title": "Multi-stage build memangkas ukuran image dari 1GB ke <60MB",
-    "body": "Image production tidak membutuhkan compiler, git, typescript, atau devDependencies yang berat.",
+    "title": "Multi-stage build bisa bikin image Docker lebih kecil",
+    "body": "Pakai satu tahap buat build, lalu tahap lain buat menjalankan aplikasi. Salin cuma file yang dibutuhkan ke image akhir.",
     "example": "FROM node:20-alpine AS builder\nWORKDIR /app\nCOPY . .\nRUN npm run build\n\nFROM node:20-alpine AS runner\nCOPY --from=builder /app/dist ./dist\nCMD [\"node\", \"dist/server.js\"]",
-    "result": "REPOSITORY      TAG       SIZE\napp-single      latest    980MB\napp-multistage  latest    54MB",
+    "result": "Image akhir berisi hasil build dan kebutuhan runtime. Ukuran akhirnya tergantung apa yang kamu salin.",
     "why": "Multi-stage build memisahkan tahap kompilasi dan tahap runtime, hanya menyalin file artefak final ke image akhir.",
     "howTo": [
-      "Beri nama tahap kompilasi dengan kata kunci AS builder",
-      "Gunakan base image yang minimalis seperti node:alpine untuk tahap runner",
-      "Salin artefak yang dibutuhkan saja dengan COPY --from=builder"
+      "Beri nama tahap build dengan AS builder.",
+      "Siapkan tahap terpisah buat menjalankan aplikasi.",
+      "Pakai COPY --from=builder buat menyalin hasil build."
     ],
     "usage": "Mempercepat proses download image di server Kubernetes dan menghemat tagihan cloud storage registry."
   },
   {
     "category": "docker",
     "title": "Urutan COPY package.json memaksimalkan Docker Layer Caching",
-    "body": "Menaruh COPY . . sebelum npm install membuat instalasi paket diulang setiap ada 1 baris kode yang berubah.",
+    "body": "Salin file daftar paket lebih dulu. Docker bisa pakai ulang hasil instalasi saat yang berubah cuma kode aplikasinya.",
     "example": "# Urutan yang benar (Efisien):\nCOPY package*.json ./\nRUN npm install\nCOPY . .\nRUN npm run build",
     "result": "Step 2/5 : COPY package*.json ./ ---> Using cache\nStep 3/5 : RUN npm install       ---> Using cache (0.001s)\nStep 4/5 : COPY . .              ---> 0.4s",
     "why": "Docker membangun image lapis demi lapis (layers). Jika file di suatu layer tidak berubah, Docker memakai cache.",
@@ -715,24 +711,24 @@
   },
   {
     "category": "docker",
-    "title": "docker system prune membebaskan puluhan gigabyte disk yang hilang",
-    "body": "Container yang mati, dangling image, dan build cache lama diam-diam menumpuk dan memenuhi harddisk.",
-    "example": "# Bersihkan container mati, network tak terpakai, dan dangling images\ndocker system prune -a --volumes",
-    "result": "Total reclaimed space: 24.85GB",
-    "why": "Docker tidak otomatis menghapus image versi lama saat kamu mem-build versi baru dengan nama tag yang sama.",
+    "title": "Bersihkan sisa build Docker di laptop",
+    "body": "Kalau disk terasa penuh, cek dulu ruang yang dipakai Docker. Cache build lama mungkin bisa dibersihkan.",
+    "example": "docker system df\ndocker builder prune",
+    "result": "Docker menampilkan pemakaian disk, lalu meminta konfirmasi sebelum menghapus cache build yang bisa dibersihkan.",
+    "why": "Cache build membantu build berikutnya lebih cepat. Kamu bisa membersihkannya saat butuh ruang, dengan kemungkinan build berikutnya lebih lama.",
     "howTo": [
-      "Cek pemakaian disk Docker dengan docker system df",
-      "Jalankan docker system prune untuk pembersihan aman rutin",
-      "Hati-hati dengan flag --volumes jika ada database lokal yang datanya ingin dipertahankan"
+      "Cek ruang yang dipakai Docker dengan docker system df.",
+      "Kalau yang mau dibersihkan itu cache build, pilih docker builder prune.",
+      "Baca pesan konfirmasinya sebelum lanjut."
     ],
-    "usage": "Mengatasi masalah server cloud atau laptop developer yang tiba-tiba kehabisan disk space (No space left on device)."
+    "usage": "Berguna saat kamu lagi beresin ruang penyimpanan di laptop pengembangan."
   },
   {
     "category": "tailwind",
-    "title": "Arbitrary Values [value] untuk nilai kustom instan tanpa file CSS",
-    "body": "Kamu tidak perlu keluar dari HTML atau mengedit konfigurasi Tailwind hanya untuk ukuran pixel yang spesifik.",
+    "title": "Pakai ukuran khusus langsung di class Tailwind",
+    "body": "Perlu lebar yang nggak ada di daftar ukuran Tailwind? Tulis nilainya di dalam kurung siku.",
     "example": "<div className=\"top-[117px] grid-cols-[200px_1fr] bg-[#1a202c]/80 backdrop-blur-[2px]\">\n  Desain Presisi\n</div>",
-    "result": "Menghasilkan CSS dinamis secara otomatis: top: 117px; grid-template-columns: 200px 1fr;",
+    "result": "Bagian pertama dapat top: 117px. Bagian kedua memakai kolom pertama 200px dan kolom kedua mengambil ruang yang tersisa.",
     "why": "Compiler JIT (Just-In-Time) Tailwind men-generate class CSS on-the-fly saat mendeteksi tanda kurung siku [].",
     "howTo": [
       "Gunakan kurung siku [ ] untuk nilai spesifik seperti h-[calc(100vh-64px)]",
@@ -744,7 +740,7 @@
   {
     "category": "tailwind",
     "title": "group-hover dan peer: styling elemen lain tanpa sebaris JavaScript",
-    "body": "Ubah warna ikon atau tampilkan tooltip saat kartu induk di-hover hanya dengan class utilitas Tailwind.",
+    "body": "Kalau ikon perlu berubah warna waktu kartunya di-hover, tandai kartunya sebagai group dan pakai group-hover di ikon.",
     "example": "<div className=\"group p-6 bg-white hover:bg-zinc-900 rounded-xl\">\n  <h3 className=\"text-zinc-900 group-hover:text-white\">Judul Kartu</h3>\n  <span className=\"opacity-0 group-hover:opacity-100 transition-opacity\">→</span>\n</div>",
     "result": "Saat kartu disentuh mouse, teks otomatis memutih dan panah muncul halus tanpa event listener JS.",
     "why": "Tailwind memanfaatkan selector CSS tingkat lanjut seperti .group:hover .group-hover:text-white.",
@@ -758,7 +754,7 @@
   {
     "category": "tailwind",
     "title": "Kenapa penggunaan @apply berlebihan dianggap anti-pattern di Tailwind",
-    "body": "Mengabstraksi semua class utility ke file CSS dengan @apply menghilangkan keuntungan utama Tailwind.",
+    "body": "Makin banyak class yang dipindah ke @apply, makin sering kamu harus buka file CSS buat tahu tampilan komponennya.",
     "example": "/* ❌ Hindari: Kembali ke masalah penamaan class lama */\n.btn-primary {\n  @apply px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700;\n}\n\n/* ✔ Disarankan: Buat komponen React/Vue yang reusable */",
     "result": "Ukuran bundle CSS membengkak dan kamu kehilangan kecepatan 'colocation' styling di markup.",
     "why": "@apply menduplikasi aturan CSS di stylesheet dan memaksa developer memikirkan nama class baru untuk setiap variasi.",
@@ -771,130 +767,120 @@
   },
   {
     "category": "publicspeaking",
-    "title": "Cara Menolak Permintaan Atasan Tanpa Terkesan Membangkang (Diplomatic Cushion)",
-    "body": "Jangan pernah menolak dengan kata 'Tidak bisa' atau 'Saya sibuk', tapi alihkan dengan teknik prioritisasi transparan.",
-    "example": "❌ Hindari (Terdengar membangkang):\n'Pak, saya ga bisa ngerjain tugas ini sekarang, kerjaan saya masih numpuk banget.'\n\n✔ Script Diplomatis Berwibawa:\n'Siap Pak, saya sangat ingin bantu pastikan proyek ini selesai optimal. Saat ini prioritas utama saya adalah menyelesaikan laporan klien X sebelum jam 3. Menurut Bapak, apakah tugas baru ini lebih mendesak untuk didahulukan, atau saya selesaikan laporan klien X terlebih dahulu?'",
-    "result": "Atasan tidak tersinggung, justru melihatmu sebagai profesional yang bertanggung jawab dan membiarkan atasan sendiri yang menentukan prioritasnya.",
-    "why": "Teknik 'Diplomatic Cushion' memvalidasi keinginan atasan terlebih dahulu, lalu mengembalikan keputusan kepadanya tanpa penolakan emosional.",
+    "title": "Dapat tugas baru saat lagi penuh? Coba tanya prioritasnya",
+    "body": "Sebutkan apa yang lagi kamu kerjakan, kapan tenggatnya, lalu tanya mana yang perlu didahulukan.",
+    "example": "❌ Hindari:\n“Maaf, saya lagi banyak kerjaan.”\n\n✔ Coba bilang:\n“Pak, laporan ini harus dikirim jam tiga. Untuk tugas yang baru, Bapak mau saya dahulukan atau mulai setelah laporan terkirim?”",
+    "result": "Pilihan kedua memberi dua pilihan jelas. Atasanmu bisa menentukan mana yang perlu dikerjakan dulu.",
+    "why": "Kalau kamu menyebut tugas dan tenggatnya, orang lain lebih gampang melihat benturan jadwalnya.",
     "howTo": [
-      "Katakan 'Siap' dan tunjukkan komitmen awal untuk meredakan ketegangan",
-      "Sebutkan tugas aktif utamamu secara spesifik beserta tenggat waktunya",
-      "Lempar bola keputusan kembali dengan pertanyaan perbandingan: 'Mana yang ingin Bapak prioritaskan lebih dulu?'"
+      "Sebutkan tugas yang sedang kamu kerjakan.",
+      "Beri tahu tenggat yang sudah disepakati.",
+      "Tanya tugas mana yang sebaiknya didahulukan."
     ],
-    "usage": "Saat atasan atau klien penting mendadak memberi tugas baru di luar kapasitas harianmu.",
-    "quote": "Diplomasi adalah seni membuat orang lain sepakat dengan rencanamu tanpa mereka menyadari bahwa kamu yang mengarahkannya. - Chris Voss"
+    "usage": "Pakai saat ada tugas dadakan dan kamu perlu menyepakati urutannya."
   },
   {
     "category": "publicspeaking",
-    "title": "Cara Menjawab Spontan saat Ditodong Bicara Mendadak (Metode Jam 3 Arah)",
-    "body": "Saat tiba-tiba ditanya pendapat di rapat penting, gunakan alur: Dulu (Konteks) → Sekarang (Fakta) → Nanti (Solusi).",
-    "example": "❌ Hindari (Gagap dan ngelantur):\n'Eee... menurut saya sih gimana ya, belum kepikiran, tapi mungkin kayaknya coba dulu aja deh...'\n\n✔ Script Jam 3 Arah:\n'Jika kita lihat 3 bulan lalu (Dulu), masalah utama kita ada di keterlambatan pengiriman. Saat ini (Sekarang), sistem tracking baru sudah memangkas komplain hingga 30%. Ke depannya (Nanti), fokus kita adalah melatih tim kurir agar target kepuasan 95% tercapai bulan depan.'",
-    "result": "Kamu terlihat seperti pembicara berpengalaman yang selalu siap dengan data dan visi masa depan.",
-    "why": "Kronologi waktu (Dulu - Sekarang - Nanti) adalah kerangka berpikir paling intuitif bagi otak manusia untuk memproses argumen tanpa perlu menghafal materi.",
+    "title": "Mendadak diminta pendapat? Coba urutan dulu, sekarang, nanti",
+    "body": "Mulai dari satu kalimat konteks, jelaskan keadaan sekarang, lalu usulkan langkah berikutnya.",
+    "example": "❌ Hindari:\n“Kayaknya kita coba benahi dulu, ya.”\n\n✔ Coba bilang:\n“Minggu lalu kita sering telat kirim. Sekarang paket sudah bisa dilacak. Langkah berikutnya, saya usul kita cek pengiriman yang paling sering telat.”",
+    "result": "Orang yang mendengar langsung tahu masalahnya, apa yang sudah berubah, dan apa usulanmu.",
+    "why": "Tiga bagian ini bisa jadi pegangan saat kamu butuh menyusun jawaban dengan cepat.",
     "howTo": [
-      "Tarik napas hening 2 detik untuk mengunci fokus sebelum membuka mulut",
-      "Buka dengan 1 kalimat konteks masa lalu atau kondisi sebelumnya (Dulu)",
-      "Beri 1 kalimat kondisi riil saat ini (Sekarang)",
-      "Tutup dengan 1 kalimat rekomendasi langkah berikutnya (Nanti)"
+      "Sebutkan satu hal yang terjadi sebelumnya.",
+      "Ceritakan kondisi sekarang dengan singkat.",
+      "Tutup dengan satu usulan yang bisa dibahas."
     ],
-    "usage": "Saat bos menodong: 'Menurut kamu gimana soal proyek ini?' di hadapan banyak orang.",
-    "quote": "Bukan apa yang kamu katakan, tapi bagaimana kamu menyusun alurnya yang menentukan apakah suaramu dihargai. - Dale Carnegie"
+    "usage": "Coba waktu tiba-tiba ditanya pendapat di rapat."
   },
   {
     "category": "publicspeaking",
-    "title": "Cara Menghentikan Kebiasaan 'Eee... / Ummm...' saat Berbicara (The 2-Second Lock)",
-    "body": "Filler words muncul karena mulutmu bergerak lebih cepat daripada kecepatan otakmu berpikir.",
-    "example": "Latihan Praktik Kalimat:\n❌ 'Proyek ini... eee... targetnya... ummm... selesai minggu depan.'\n\n✔ Latihan Ganti Filler dengan Kunci Bibir:\n'Proyek ini [Rapatkan bibir, hembuskan napas lembut 1 detik, lalu tatap mata audiens] targetnya selesai minggu depan.'",
-    "result": "Setiap jeda hening membuat bicaramu terdengar 5x lebih bijak, matang, dan sangat percaya diri.",
-    "why": "Keheningan (pause) memberi otak sinyal untuk mengambil napas dan menyusun kalimat berikutnya, sementara audiens menganggap jeda tersebut sebagai tanda wibawa.",
+    "title": "Coba pakai jeda saat mau bilang “eee”",
+    "body": "Wajar kalau kamu sesekali bilang “eee”. Kalau mau coba bicara lebih jelas, ganti salah satunya dengan jeda singkat.",
+    "example": "❌ Hindari:\n“Target kita, eee, selesai minggu depan.”\n\n✔ Coba bilang:\n“Target kita [jeda sebentar] selesai minggu depan.”",
+    "result": "Kamu masih punya waktu buat lanjut, tapi jedanya terdengar lebih rapi daripada mengisi tiap celah dengan “eee”.",
+    "why": "Jeda memberi ruang buat mikirin kata berikutnya dan memisahkan bagian kalimat.",
     "howTo": [
-      "Setiap kali dorongan mengucapkan 'eee' muncul, langsung rapatkan kedua bibirmu rapat-rapat",
-      "Tarik napas lembut lewat hidung selama 1-2 detik sambil mempertahankan kontak mata",
-      "Latihan rekam suaramu selama 1 menit berbicara bebas, lalu hitung dan pangkas jumlah filler words setiap hari"
+      "Rekam satu kalimat seperti biasanya.",
+      "Ulangi dan ganti satu “eee” dengan jeda.",
+      "Dengar lagi. Perhatikan apakah kalimatnya lebih gampang diikuti."
     ],
-    "usage": "Presentasi di podium, wawancara kerja penting, atau saat memimpin rapat tim.",
-    "quote": "Kata yang tepat bisa sangat efektif, namun tidak ada kata yang seefektif jeda hening yang ditempatkan secara tepat. - Mark Twain"
+    "usage": "Coba saat latihan presentasi atau menyiapkan jawaban wawancara."
   },
   {
     "category": "publicspeaking",
-    "title": "Cara Mengatasi Otak Blank / Lupa Materi di Depan Audiens dalam 3 Detik",
-    "body": "Saat materi tiba-tiba hilang dari ingatan, jangan pernah meminta maaf atau memperlihatkan kepanikan.",
-    "example": "❌ Hindari (Menghancurkan kredibilitas):\n'Waduh maaf banget ya teman-teman, saya mendadak lupa tadi mau ngomong apa...'\n\n✔ Trik Re-engagement Audiens:\n'Poin ini sangat penting. Sebelum saya lanjutkan detailnya, saya ingin tanya: siapa di sini yang pernah mengalami kendala serupa di timnya? [Beri jeda 3 detik sementara otakmu mengingat kembali materi berikutnya].'",
-    "result": "Audiens merasa dilibatkan secara interaktif, dan kamu mendapatkan waktu 3-5 detik berharga untuk membaca catatan atau mengingat poin selanjutnya.",
-    "why": "Mengalihkan pertanyaan ke audiens (re-engagement) meredakan lonjakan adrenalin di otakmu sehingga memori prefrontal cortex bisa pulih seketika.",
+    "title": "Lupa mau ngomong apa saat presentasi?",
+    "body": "Berhenti sebentar dan lihat catatan. Kalau perlu, ulangi poin terakhir sebelum masuk ke bagian berikutnya.",
+    "example": "❌ Hindari:\nLangsung pindah ke topik lain karena nggak ingat lanjutannya.\n\n✔ Coba bilang:\n“Tadi kita sudah lihat contoh pertamanya. Sebentar, saya cek catatan sebelum lanjut ke contoh berikutnya.”",
+    "result": "Kamu punya waktu untuk menemukan poin berikutnya, dan audiens tahu ke mana pembahasannya akan lanjut.",
+    "why": "Mengingatkan audiens tentang poin terakhir membantu menjaga alurnya saat kamu mengambil jeda.",
     "howTo": [
-      "Jangan pernah bilang 'Maaf saya lupa' atau menunjukkan gesture panik di wajah",
-      "Berjalan perlahan 2 langkah ke samping atau ambil cangkir air minum untuk mengulur waktu secara alami",
-      "Lemparkan pertanyaan retoris atau minta tanggapan singkat ke salah satu audiens",
-      "Lanjutkan kembali begitu poin kunci materi muncul di pikiranmu"
+      "Buat catatan yang berisi kata kunci tiap poin.",
+      "Latih berhenti sebentar saat salah satu poin lupa.",
+      "Coba lanjut dari kata kunci berikutnya."
     ],
-    "usage": "Tiba-tiba nge-blank di tengah presentasi slide atau seminar umum.",
-    "quote": "Ketenangan adalah penguasa panggung. Jika kamu tidak panik, audiens tidak akan pernah tahu kamu baru saja lupa. - Winston Churchill"
+    "usage": "Buat pegangan kalau kamu tiba-tiba blank saat presentasi."
   },
   {
     "category": "confidence",
-    "title": "Cara Membunuh Demam Panggung dalam 30 Detik (Metode Physiological Sigh)",
-    "body": "Rasa gugup, tangan gemetar, dan jantung berdegup kencang adalah reaksi kimia tubuh yang bisa dimatikan dengan pola napas tertentu.",
-    "example": "Latihan Praktik (30 Detik Sebelum Masuk Ruangan):\n1. Tarik napas dalam melalui hidung (isi 80% paru-paru).\n2. Tanpa membuang napas, segera tarik napas pendek sekali lagi lewat hidung (isi 20% sisanya).\n3. Hembuskan seluruh napas perlahan-lahan melalui mulut selama 6 detik.\n4. Ulangi siklus ini 3 kali.",
-    "result": "Detak jantung otomatis melambat, otot leher dan rahang rileks, dan pikiran panik reda seketika.",
-    "why": "Penelitian Laboratorium Neurosains Stanford membuktikan tarikan napas ganda membuka kantung alveoli yang kolaps dan memicu saraf vagus untuk menghentikan respon fight-or-flight.",
+    "title": "Ambil jeda sebelum giliranmu bicara",
+    "body": "Kalau gugup sebelum mulai, kasih diri sendiri waktu sebentar. Kamu bisa pakai jeda itu buat mengingat kalimat pertama.",
+    "example": "1. Berhenti sebentar dan bernapas seperti biasa.\n2. Ingat satu kalimat pembuka yang sudah kamu siapkan.\n3. Mulai dari kalimat itu saat giliranmu tiba.",
+    "result": "Perhatikan apakah kalimat pembuka lebih gampang diingat setelah kamu ambil jeda.",
+    "why": "Kamu cuma perlu mengingat cara mulai. Poin lain bisa kamu lihat lagi di catatan.",
     "howTo": [
-      "Berdiri tegak di toilet atau lorong 2 menit sebelum giliranmu berbicara",
-      "Lakukan 3 siklus Physiological Sigh tanpa bersuara keras",
-      "Goyangkan bahu dan lemaskan rahang sebelum membuka pintu ruangan"
+      "Tulis satu kalimat pembuka.",
+      "Coba ucapkan dengan tempo yang nyaman.",
+      "Ulangi setelah jeda pendek dan lihat mana yang terasa lebih gampang."
     ],
-    "usage": "Tepat sebelum dipanggil ke panggung, wawancara kerja, atau masuk ruang negosiasi penting.",
-    "quote": "Keberanian bukanlah ketiadaan rasa takut, melainkan kemampuan menguasai tubuhmu saat rasa takut itu hadir. - Ambrose Redmoon"
+    "usage": "Coba sebelum giliran presentasi atau sebelum kamu mulai bicara di rapat."
   },
   {
     "category": "confidence",
-    "title": "Cara Melatih Kontak Mata yang Memancarkan Karisma (Metode Segitiga Wajah)",
-    "body": "Menatap langsung ke bola mata terlalu lama bisa terasa canggung, tapi menunduk membuatmu terlihat rendah diri.",
-    "example": "Latihan Segitiga Wajah (The Triangle Technique):\n• Tatap mata kiri lawan bicara selama 3 detik.\n• Alihkan pandangan dengan santai ke mata kanannya selama 3 detik.\n• Alihkan pandangan ke area antara kedua alis / jembatan hidung selama 2 detik.\n• Putar kembali alur segitiga ini secara natural saat mendengarkan.",
-    "result": "Lawan bicara merasa sangat diperhatikan dan dihargai, sementara kamu tidak merasa terintimidasi oleh tatapannya.",
-    "why": "Memfokuskan pandangan pada area segitiga wajah menciptakan kesan keterlibatan intens tanpa memicu ketegangan psikologis akibat tatapan mata yang terkunci mati.",
+    "title": "Latihan kontak mata yang terasa nyaman",
+    "body": "Kamu boleh sesekali melihat ke arah lain saat ngobrol. Coba cari ritme yang terasa nyaman buatmu.",
+    "example": "Saat teman lagi cerita, coba lihat ke arahnya sebentar. Alihkan pandangan kalau kamu perlu, lalu lihat lagi saat mau menanggapi.",
+    "result": "Cek apakah kamu masih bisa mengikuti cerita temanmu tanpa sibuk menghitung berapa lama harus menatap.",
+    "why": "Pandangan bisa bergeser saat ngobrol. Yang mau kamu latih di sini adalah tetap menyimak sambil merasa nyaman.",
     "howTo": [
-      "Gunakan aturan 70/30: Pertahankan kontak mata 70% saat mendengar, dan 50-60% saat kamu sedang berbicara",
-      "Saat ingin memalingkan pandangan sejenak, palingkan ke samping, jangan menunduk ke bawah (menunduk adalah sinyal menyerah)",
-      "Latih teknik ini saat berbicara dengan kasir, barista, atau teman sehari-hari"
+      "Mulai dengan obrolan singkat sama teman.",
+      "Perhatikan kapan melihat ke arah teman terasa nyaman.",
+      "Fokus lagi ke ceritanya kalau kamu mulai terlalu memikirkan tatapan."
     ],
-    "usage": "Bicara empat mata dengan pimpinan, wawancara kerja, atau negosiasi bisnis.",
-    "quote": "Mata yang mantap mencerminkan pikiran yang tidak gentar. - Marcus Aurelius"
+    "usage": "Coba waktu ngobrol santai dulu, sebelum dipakai di situasi yang lebih ramai."
   },
   {
     "category": "confidence",
-    "title": "Cara Melatih Suara Berat & Berwibawa dari Dada (Chest Resonance Drill)",
-    "body": "Suara yang keluar dari tenggorokan atas (head/throat voice) terdengar cemas dan kekanak-kanakan, sedangkan suara dari dada terdengar matang dan didengar.",
-    "example": "Latihan Vokal 1 Menit Setiap Pagi:\n1. Tempelkan telapak tangan kananmu tepat di tengah tulang dadamu.\n2. Katakan 'Mmmmm' dengan nada rendah dan rileks hingga telapak tanganmu merasakan getaran getar fisik di dada.\n3. Dari getaran dada tersebut, ucapkan kalimat: 'Selamat pagi semuanya, terima kasih atas waktunya.'\n4. Turunkan intonasi di akhir kalimat (jangan dinaikkan seperti bertanya).",
-    "result": "Karakter suaramu terdengar hangat, berwibawa, stabil, dan otomatis membuat seisi ruangan menyimak.",
-    "why": "Frekuensi vokal yang rendah dan stabil beresonansi di rongga dada secara biologis ditangkap oleh telinga manusia sebagai sinyal kepemimpinan dan stabilitas emosi.",
+    "title": "Rekam suaramu buat cek tempo bicara",
+    "body": "Kalau kamu merasa bicara terlalu cepat, rekam satu kalimat dan dengarkan lagi. Pilih satu bagian yang ingin diperjelas.",
+    "example": "Rekam, “Pagi semuanya. Hari ini kita akan bahas rencana minggu depan.” Ulangi dengan jeda pendek setelah sapaan.",
+    "result": "Bandingkan dua rekamannya. Perhatikan di versi mana kalimat kedua lebih gampang ditangkap.",
+    "why": "Rekaman membantu kamu mendengar tempo dan bagian yang kurang jelas tanpa harus menebaknya saat sedang bicara.",
     "howTo": [
-      "Lakukan latihan dengung dada 'Mmmmm' selama 60 detik sebelum berangkat beraktivitas",
-      "Hindari 'uptalk' (kebiasaan menaikkan nada bicara di akhir kalimat pernyataan)",
-      "Minum air putih hangat sebelum berbicara untuk melemaskan pita suara"
+      "Pilih satu kalimat pembuka yang sering kamu pakai.",
+      "Rekam dua versi dengan jeda yang berbeda.",
+      "Pilih versi yang jelas dan tetap terasa natural."
     ],
-    "usage": "Membuka sambutan, memimpin pertemuan daring/luring, atau memperkenalkan diri ke orang baru.",
-    "quote": "Ketenangan suara adalah cerminan dari kekuatan jiwa yang tidak mudah digoyahkan. - Seneca"
+    "usage": "Berguna sebelum membuka rapat atau memperkenalkan diri."
   },
   {
     "category": "confidence",
-    "title": "Aturan 5 Detik Melompat Bicara: Menghancurkan Overthinking Sebelum Mulai",
-    "body": "Jika kamu menunggu sampai merasa '100% siap atau tidak takut', kamu tidak akan pernah mengangkat tangan atau membuka suara.",
-    "example": "Mantra Aksi 5 Detik (Mel Robbins):\nSaat ada kesempatan bicara atau sesi tanya jawab dibuka:\nHitung mundur di kepalamu: 5... 4... 3... 2... 1...\nLangsung angkat tangan atau bersuara: 'Izin menambahkan satu poin singkat dari saya.'",
-    "result": "Kamu melompat bicara sebelum otak reptilmu sempat memproduksi alasan takut, ragu, atau overthinking.",
-    "why": "Otak manusia membutuhkan sekitar 5 detik untuk menciptakan rasa ragu (hesitation loop). Menghitung mundur mengaktifkan prefrontal cortex dan memutus respon penundaan.",
+    "title": "Siapkan satu kalimat buat mulai bicara",
+    "body": "Kalau nunggu sampai yakin banget malah bikin kamu diam, coba siapkan satu kalimat pendek sebelum diskusi.",
+    "example": "Tuliskan, “Aku mau nambahin satu hal soal jadwal.” Saat ada jeda di diskusi, coba ucapkan kalimat itu lalu lanjut ke poinmu.",
+    "result": "Cek apakah punya kalimat pembuka bikin kamu lebih gampang mengambil giliran.",
+    "why": "Kalau awalnya sudah siap, kamu punya satu keputusan lebih sedikit saat mau mulai.",
     "howTo": [
-      "Ambil komitmen untuk menjadi salah satu dari 3 orang pertama yang berbicara di setiap rapat",
-      "Begitu ide muncul, hitung mundur 5-4-3-2-1 dan langsung angkat tangan",
-      "Fokus hanya pada kalimat pertamamu; begitu kalimat pertama meluncur, kalimat selanjutnya akan mengalir dengan sendirinya"
+      "Tulis satu ide yang mau dibawa ke diskusi.",
+      "Pilih kalimat pendek buat memulainya.",
+      "Cari jeda yang pas dan coba sampaikan satu ide itu."
     ],
-    "usage": "Sesi tanya jawab seminar, rapat koordinasi divisi, atau diskusi meja bundar.",
-    "quote": "Satu detik keberanian nyata jauh lebih berharga daripada seribu rencana yang tertahan di kepala. - Mel Robbins"
+    "usage": "Coba di diskusi kelompok atau sesi tanya jawab yang santai."
   },
   {
     "category": "javascript",
     "title": "Nilai bawaan dengan ?? tetap menerima 0",
-    "body": "Operator nullish coalescing memakai nilai bawaan hanya saat nilai awal null atau undefined.",
+    "body": "Kalau stoknya 0, kamu mungkin tetap mau menampilkan 0. Operator ?? pakai nilai cadangan hanya kalau nilainya null atau undefined.",
     "example": "console.log(0 ?? 10);\nconsole.log(null ?? 10);",
     "result": "0\n10",
     "why": "Angka 0 adalah nilai yang sah. Operator ?? membedakan angka itu dari nilai yang belum ada.",
@@ -908,7 +894,7 @@
   {
     "category": "javascript",
     "title": "Array yang dideklarasikan dengan const masih bisa berubah",
-    "body": "const mencegah variabel diberi referensi baru. Isi array yang dirujuk masih bisa diubah.",
+    "body": "Bayangin const sebagai label yang tetap menempel di satu array. Kamu masih bisa menambah atau menghapus isinya.",
     "example": "const buah = ['apel'];\nbuah.push('pir');\nconsole.log(buah.join(', '));",
     "result": "apel, pir",
     "why": "push mengubah array yang sama. Variabel buah tetap menunjuk ke array tersebut.",
@@ -922,7 +908,7 @@
   {
     "category": "javascript",
     "title": "map menghasilkan array baru",
-    "body": "Array.map memanggil fungsi untuk setiap elemen dan mengumpulkan hasilnya di array baru.",
+    "body": "Mau mengubah tiap angka di daftar? Pakai map buat bikin array baru dari hasil perubahan itu.",
     "example": "const harga = [10, 20];\nconsole.log(harga.map(n => n * 2).join(', '));\nconsole.log(harga.join(', '));",
     "result": "20, 40\n10, 20",
     "why": "Fungsi n => n * 2 mengembalikan angka baru tanpa menulis ke array asal.",
@@ -936,10 +922,10 @@
   {
     "category": "htmlcss",
     "title": "margin-inline mengatur jarak di kedua sisi sebaris",
-    "body": "margin-inline mengatur margin di awal dan akhir arah teks. Pada tulisan horizontal, sisi itu adalah kiri dan kanan.",
+    "body": "Mau kasih jarak di kiri dan kanan sekaligus? Pada tulisan horizontal, margin-inline bisa mengatur keduanya dalam satu baris CSS.",
     "example": ".kartu { margin-inline: 1rem; }",
     "result": "Kartu memiliki margin 1rem di kiri dan kanan pada tulisan horizontal.",
-    "why": "Properti logis mengikuti arah penulisan dokumen.",
+    "why": "margin-inline mengikuti arah tulisan. Di halaman dengan teks horizontal, sisi awal dan akhirnya ada di kiri dan kanan.",
     "howTo": [
       "Pilih elemen yang butuh jarak.",
       "Tambahkan margin-inline.",
@@ -950,7 +936,7 @@
   {
     "category": "htmlcss",
     "title": "Tombol HTML bisa dipakai lewat keyboard",
-    "body": "Elemen button bisa menerima fokus dan diaktifkan lewat keyboard dengan perilaku bawaan browser.",
+    "body": "Kalau pakai button, orang bisa sampai ke tombol dengan Tab dan menekannya pakai Spasi atau Enter.",
     "example": "<button type=\"button\">Tampilkan jawaban</button>",
     "result": "Tekan Tab untuk memindahkan fokus ke tombol. Spasi atau Enter mengaktifkannya.",
     "why": "Browser menyediakan fokus dan perilaku aktivasi untuk elemen button.",
@@ -964,7 +950,7 @@
   {
     "category": "htmlcss",
     "title": "gap memberi jarak di antara item flex",
-    "body": "Properti gap pada kontainer flex membuat jarak di antara item. Jarak di tepi kontainer bisa ditambahkan dengan padding.",
+    "body": "Kalau kamu mau bikin jarak di antara tombol, pasang gap di wadah flex-nya. Untuk jarak di bagian tepi, pakai padding.",
     "example": ".baris {\n  display: flex;\n  gap: 12px;\n}",
     "result": "Ada jarak 12px di antara item yang bersebelahan.",
     "why": "gap berlaku pada hubungan antaritem dalam kontainer.",
@@ -978,7 +964,7 @@
   {
     "category": "dsa",
     "title": "Pencarian biner butuh data terurut",
-    "body": "Pencarian biner membandingkan target dengan elemen tengah dan membuang separuh kandidat setiap langkah.",
+    "body": "Kalau daftar sudah urut, cek angka di tengah dulu. Dari situ kamu tahu separuh mana yang bisa langsung dilewati.",
     "example": "Data: [2, 4, 6, 8, 10, 12, 14]\nTarget: 12\nTengah: 8, lanjut ke kanan\nTengah berikutnya: 12",
     "result": "Target ditemukan pada perbandingan kedua.",
     "why": "Urutan data memberi tahu sisi mana yang masih mungkin memuat target. Jumlah perbandingan tumbuh secara logaritmik.",
@@ -987,12 +973,12 @@
       "Bandingkan target dengan elemen tengah.",
       "Sesuaikan batas pencarian sampai target ketemu atau rentang habis."
     ],
-    "usage": "Mencari posisi nilai pada daftar terurut yang dapat diakses lewat indeks."
+    "usage": "Coba waktu mau cari angka di daftar yang sudah diurutkan."
   },
   {
     "category": "dsa",
     "title": "Antrean memproses item yang masuk lebih dulu",
-    "body": "Antrean FIFO mengeluarkan item sesuai urutan kedatangan.",
+    "body": "Bayangin antrean beli tiket. Yang datang duluan dilayani duluan. Antrean FIFO di program juga begitu.",
     "example": "Masukkan A\nMasukkan B\nKeluarkan item terdepan",
     "result": "A keluar lebih dulu. B sekarang berada di depan.",
     "why": "Item masuk dari belakang dan diambil dari depan, seperti antrean loket.",
@@ -1006,7 +992,7 @@
   {
     "category": "dsa",
     "title": "Stack mengambil item terakhir lebih dulu",
-    "body": "Stack menambah dan mengambil item dari ujung yang sama. Urutannya disebut LIFO.",
+    "body": "Bayangin tumpukan piring. Piring yang terakhir ditaruh bakal diambil dulu. Itulah cara kerja stack.",
     "example": "push('ketik A')\npush('ketik B')\npop()",
     "result": "pop mengambil 'ketik B'. 'ketik A' masih ada.",
     "why": "Item terbaru berada di puncak, seperti piring terakhir yang ditumpuk.",
@@ -1020,10 +1006,10 @@
   {
     "category": "networking",
     "title": "HTTP 304 meminta browser memakai salinan yang sudah ada",
-    "body": "Server dapat mengembalikan 304 saat browser mengirim validator cache dan versi sumber masih cocok.",
+    "body": "Kalau logo di server masih sama dengan yang ada di cache, server bisa bilang 304 dan browser tinggal pakai salinan lama.",
     "example": "GET /logo.svg\nIf-None-Match: \"logo-v2\"\n\nHTTP/1.1 304 Not Modified",
     "result": "Browser bisa memakai salinan logo dari cache. Respons 304 tidak membawa isi logo.",
-    "why": "ETag menandai versi representasi. Browser mengirimnya untuk menanyakan apakah salinan masih cocok.",
+    "why": "ETag bisa jadi penanda versi. Browser mengirimkannya buat mengecek apakah salinan yang disimpan masih cocok.",
     "howTo": [
       "Periksa ETag pada respons pertama.",
       "Kirim nilai itu lewat If-None-Match saat validasi ulang.",
@@ -1034,7 +1020,7 @@
   {
     "category": "networking",
     "title": "DNS membantu menemukan alamat untuk nama host",
-    "body": "DNS bisa menyediakan alamat IP untuk nama host yang ingin dihubungi aplikasi.",
+    "body": "Kamu cukup mengetik nama seperti example.com. DNS membantu browser mencari alamat IP untuk membuka koneksi.",
     "example": "example.com\n  ↓ pencarian DNS\nAlamat IP untuk koneksi",
     "result": "Klien dapat memakai alamat dari DNS untuk mencoba membuka koneksi.",
     "why": "Nama host lebih mudah diingat, sementara koneksi IP membutuhkan alamat tujuan.",
@@ -1048,7 +1034,7 @@
   {
     "category": "networking",
     "title": "Accept menyatakan format respons yang diinginkan",
-    "body": "Klien dapat mengirim header Accept untuk menyatakan tipe media yang diinginkan dari server.",
+    "body": "Kalau aplikasi kamu mau respons JSON, header Accept bisa menyampaikan pilihan itu ke server.",
     "example": "GET /laporan HTTP/1.1\nHost: example.com\nAccept: application/json",
     "result": "Jika server memilih JSON, respons dapat menyertakan Content-Type: application/json.",
     "why": "Accept menyatakan preferensi klien. Content-Type menyatakan tipe media yang benar-benar dikirim.",
@@ -1062,7 +1048,7 @@
   {
     "category": "restapi",
     "title": "Respons 201 menandakan resource berhasil dibuat",
-    "body": "API bisa memakai 201 Created saat sebuah permintaan berhasil membuat resource. Header Location dapat menunjukkan alamat resource baru.",
+    "body": "Kalau API baru saja bikin catatan, respons 201 bisa kasih tahu bahwa catatannya sudah dibuat. Header Location bisa menunjuk ke alamatnya.",
     "example": "POST /catatan\nContent-Type: application/json\n\n{\"judul\":\"Belajar SQL\"}",
     "result": "201 Created\nLocation: /catatan/42",
     "why": "201 memberi sinyal bahwa ada resource baru. Location membantu klien menemukannya.",
@@ -1076,10 +1062,10 @@
   {
     "category": "restapi",
     "title": "PATCH bisa mengubah sebagian field",
-    "body": "PATCH mengirim perubahan untuk resource. Format dan arti perubahan ditentukan oleh kontrak API serta tipe media yang dipakai.",
+    "body": "Mau ganti judul catatan saja? Dengan PATCH, kamu bisa kirim perubahan yang dibutuhkan sesuai format API.",
     "example": "PATCH /catatan/42\nContent-Type: application/merge-patch+json\n\n{\"judul\":\"Belajar HTTP\"}",
     "result": "Untuk JSON Merge Patch ini, judul berubah dan field lain yang tidak dikirim tetap sama.",
-    "why": "JSON Merge Patch menerapkan field yang disebutkan pada dokumen perubahan.",
+    "why": "Di JSON Merge Patch, isi permintaannya menyebut field yang mau kamu ubah. Field lain di contoh ini tetap sama.",
     "howTo": [
       "Cek format PATCH yang didukung API.",
       "Kirim field yang ingin diubah sesuai formatnya.",
@@ -1090,7 +1076,7 @@
   {
     "category": "restapi",
     "title": "API dapat mengonfirmasi penghapusan dengan 204",
-    "body": "HTTP 204 menyatakan permintaan berhasil dan responsnya tidak membawa body.",
+    "body": "Kalau hapus catatan berhasil dan nggak ada data yang perlu dikirim balik, API bisa jawab dengan status 204.",
     "example": "DELETE /catatan/42\n\nHTTP/1.1 204 No Content",
     "result": "Penghapusan berhasil. Tidak ada JSON untuk diproses.",
     "why": "Kode status sudah menyampaikan keberhasilan ketika klien tidak membutuhkan isi tambahan.",
@@ -1104,7 +1090,7 @@
   {
     "category": "testing",
     "title": "Kasus batas bisa menguji aturan dengan lebih tajam",
-    "body": "Uji nilai tepat di batas aturan serta nilai di sebelahnya, karena perbedaan < dan <= sering mengubah hasil.",
+    "body": "Kalau batas lulusnya 70, coba tes dengan 69 dan 70. Angka yang mepet begini gampang membongkar kesalahan seperti tertukar > dan >=.",
     "example": "test('lulus mulai nilai 70', () => {\n  const lulus = nilai => nilai >= 70;\n  expect(lulus(69)).toBe(false);\n  expect(lulus(70)).toBe(true);\n});",
     "result": "Tes lulus. Jika >= diubah menjadi >, pemeriksaan nilai 70 gagal.",
     "why": "Dua nilai yang bersebelahan menunjukkan titik perubahan perilaku.",
@@ -1118,7 +1104,7 @@
   {
     "category": "testing",
     "title": "Nama tes bisa menyebutkan aksi dan hasil",
-    "body": "Nama tes yang menjelaskan skenario membuat laporan gagal lebih mudah ditelusuri.",
+    "body": "Pas tes gagal, kamu bakal baca namanya dulu. Bikin namanya bilang apa yang dicoba dan hasil yang diharapkan.",
     "example": "test('trim menghapus spasi di tepi teks', () => {\n  expect('  halo  '.trim()).toBe('halo');\n});",
     "result": "Laporan tes menyebutkan operasi dan hasil yang sedang diuji.",
     "why": "Nama yang spesifik membantu pembaca memahami perilaku yang diharapkan sebelum membuka kode.",
@@ -1132,10 +1118,10 @@
   {
     "category": "testing",
     "title": "Tes bisa pakai jam yang bisa dikendalikan",
-    "body": "Berikan waktu sebagai masukan agar hasil tes tidak bergantung pada jam saat tes dijalankan.",
+    "body": "Kalau tes selalu baca jam sekarang, hasilnya bisa berubah. Coba kasih waktunya lewat masukan supaya tesnya bisa diulang.",
     "example": "const kedaluwarsa = (sekarang, batas) => sekarang >= batas;\ntest('aktif sebelum batas', () => {\n  expect(kedaluwarsa(99, 100)).toBe(false);\n});",
     "result": "Tes memberi hasil yang sama kapan pun dijalankan.",
-    "why": "Fungsi memakai angka yang diberikan tes. Jam perangkat tidak ikut menentukan hasilnya.",
+    "why": "Fungsinya cuma memakai angka yang kamu kasih, jadi jam laptop nggak ikut memengaruhi hasil tes.",
     "howTo": [
       "Pisahkan pembacaan jam dari aturan waktu.",
       "Kirim waktu layanan ke fungsi saat aplikasi berjalan.",

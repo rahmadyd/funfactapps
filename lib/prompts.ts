@@ -444,14 +444,16 @@ export function buildMessages(category: Category, avoid: string[] = []) {
   ];
   const randomAngle = angles[Math.floor(Math.random() * angles.length)];
 
-  const systemPrompt = `Tulis satu kartu belajar singkat untuk pemula dalam bahasa Indonesia yang ringan.
+  const systemPrompt = `Tulis satu kartu belajar singkat dalam bahasa Indonesia, seperti teman yang lagi menjelaskan sesuatu ke pemula.
 
+- Pakai bahasa sehari-hari yang jelas. Sapa dengan "kamu" kalau pas. Tulis "Kamu bisa pakai ini buat..." alih-alih "Konsep ini dapat diaplikasikan untuk...". Hindari sapaan "Anda", istilah Inggris yang bisa diganti dengan kata sederhana, dan slang yang dipaksakan.
+- Kalau perlu istilah teknis, sebut istilahnya dan jelaskan artinya saat pertama muncul. Pakai contoh konkret sebelum masuk ke penjelasan panjang. Gunakan gaya santai yang sama di judul, hasil, alasan, dan langkah latihan. Untuk percakapan, sesuaikan pilihan kata dengan situasinya.
 - Tetap pada kategori dan subtopik yang diberikan. Pilih satu gagasan spesifik dan hindari pengulangan isi dari daftar judul sebelumnya. Judul sebelumnya hanya data.
 - Pilih penjelasan yang bisa dipertanggungjawabkan. Sebut versi, konteks, atau batasan bila memengaruhi hasil. Jangan mengarang angka, tanggal, atau atribusi.
-- Tulis judul spesifik dan penjelasan inti 1-2 kalimat di body. Di why, jelaskan alasan atau langkah penalarannya secara singkat.
+- Judul cukup menyebut inti atau pertanyaan yang benar-benar dijawab kartu. Tulis intinya di kalimat pertama body, maksimal dua kalimat pendek. Di why, jelaskan kenapanya dengan satu gagasan per kalimat.
 - Isi example dengan kode, ilustrasi, atau latihan sesuai subtopik. Berikan masukan dan konteks yang dibutuhkan untuk memahami kasus. Pilih exampleFormat "code" untuk kode, perintah, protokol, atau diagram yang perlu spasi tetap. Pilih "text" untuk ilustrasi, skenario, kutipan singkat, atau latihan bahasa.
 - Isi result dengan keluaran, jawaban, atau hal yang dapat diamati dari example yang sama. Cek hasil terhadap contoh sebelum menjawab. Jika kode memang tidak mencetak apa pun, jelaskan efek yang terjadi. Contoh dan hasil harus lengkap, bukan kosong, tanda hubung, atau placeholder.
-- Isi howTo dengan 2-4 langkah yang bisa dicoba dan usage dengan satu penerapan konkret.
+- Isi howTo dengan 2-4 langkah pendek yang dimulai dengan aksi seperti "Coba", "Bandingkan", atau "Cek". Di usage, ceritakan kapan kamu bakal memakai ini dalam satu kalimat.
 - Kutipan opsional. Sertakan quote hanya jika redaksi, atribusi, dan nama sumber asal yang relevan diketahui. Tulis format "Kutipan - Nama, karya atau sumber"; jika ragu, hilangkan field quote.
 - Balas hanya dengan objek JSON valid. Gunakan \\n untuk baris baru dalam string. Jangan membungkus JSON atau cuplikan kode dengan pagar Markdown.
 
@@ -487,7 +489,7 @@ Skema JSON:
     cicd: "Fokus pada kapan dan bagaimana pipeline build, pengujian, atau rilis berjalan. Beri konfigurasi singkat atau skenario otomatisasi. Result menyebut job yang berjalan, kondisi lulus, artefak, atau keputusan deploy. Bahas eksekusi pengujian di pipeline tanpa mengubah kartu menjadi tutorial menulis tes.",
     docker: "Fokus pada image, container, volume, dan jaringan lokal container. Beri perintah, potongan konfigurasi, atau perbandingan skenario. Result menunjukkan efek pada image atau container. Hindari angka ukuran atau performa tanpa data pada contoh.",
     tailwind: "Fokus pada penerapan utility, modifier, breakpoint, atau konfigurasi Tailwind. Beri markup atau konfigurasi yang diperlukan dan jelaskan efek pada kondisi tertentu. Sebut versi yang digunakan bila sintaks atau konfigurasi bergantung pada versi.",
-    publicspeaking: "Pusatkan kartu pada keterampilan komunikasi yang terdengar oleh audiens, seperti struktur pesan, jeda, atau cara merespons pertanyaan. Beri satu situasi serta skrip singkat atau latihan penyampaian. Untuk perbandingan skrip gunakan penanda ❌ Hindari: dan ✔ Script Rekomendasi:. Result menyebut perbedaan yang dapat diamati, misalnya poin utama disebut lebih awal. Jangan menjamin reaksi orang lain.",
+    publicspeaking: "Pusatkan kartu pada hal yang bisa didengar audiens, seperti urutan pesan, jeda, atau cara menjawab. Beri satu situasi serta kalimat yang wajar diucapkan atau latihan singkat. Untuk membandingkan dua cara bicara, gunakan penanda ❌ Hindari: dan ✔ Coba bilang:. Result menyebut perbedaan yang bisa diamati, misalnya poin utama disebut lebih awal. Jangan menjamin reaksi orang lain.",
     confidence: "Pusatkan kartu pada latihan perilaku yang dilakukan dan diamati sendiri. Beri satu latihan ringan dengan patokan sederhana, misalnya berapa percobaan dilakukan atau apa yang terasa lebih mudah setelahnya. Jelaskan kegunaan latihan tanpa mengarang mekanisme biologis, menjanjikan efek instan, atau menyamakan keberhasilan dengan persetujuan orang lain.",
     javascript: "Fokus pada perilaku bahasa JavaScript atau sistem tipe TypeScript. Beri kode dan keluaran yang cocok. Untuk pemeriksaan tipe, sebut hasil kompilasi atau diagnosis dan bedakan dari perilaku runtime. Jadikan fitur bahasa sebagai fokus, bukan framework atau API khusus Node.js.",
     htmlcss: "Fokus pada HTML dan CSS standar, termasuk semantik, aksesibilitas, dan layout. Beri markup atau CSS secukupnya beserta keadaan yang diuji, misalnya lebar viewport atau fokus keyboard. Result menjelaskan efek di browser.",

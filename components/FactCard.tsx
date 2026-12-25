@@ -306,7 +306,7 @@ function renderFormattedExample(
       const avoid = example.substring(xIndex, vIndex).trim();
       const recommended = example.substring(vIndex).trim();
       const cleanAvoid = avoid.replace(/^❌\s*(Hindari[^:]*:\s*)?/i, "");
-      const cleanRecommended = recommended.replace(/^✔\s*(Script[^:]*:\s*)?/i, "");
+      const cleanRecommended = recommended.replace(/^✔\s*((?:Script[^:]*|Coba bilang):\s*)?/i, "");
 
       return (
         <div className="space-y-3">
@@ -323,7 +323,7 @@ function renderFormattedExample(
           <div className="p-3.5 sm:p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/90 dark:border-emerald-800/50 text-emerald-950 dark:text-emerald-200 shadow-sm">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-              <span>Script Rekomendasi</span>
+              <span>Coba bilang</span>
             </div>
             <div className="text-xs sm:text-sm text-emerald-950 dark:text-emerald-200 leading-relaxed whitespace-pre-wrap font-semibold pl-0.5">
               {formatInlineMarkdown(cleanRecommended)}
@@ -347,7 +347,7 @@ function renderFormattedExample(
         {intro && <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">{intro}</div>}
         <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zinc-200/80 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-[11px] font-bold uppercase tracking-wider mb-2">
-            <span>Kalimat Asli (Original)</span>
+            <span>Kalimat asli</span>
           </div>
           <div className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed whitespace-pre-wrap font-medium">
             {formatInlineMarkdown(original)}
@@ -355,7 +355,7 @@ function renderFormattedExample(
         </div>
         <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/90 dark:border-amber-800/50 text-amber-950 dark:text-amber-200 shadow-sm">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-2">
-            <span>Parafrase Rekomendasi</span>
+            <span>Versi parafrase</span>
           </div>
           <div className="text-xs sm:text-sm text-amber-950 dark:text-amber-200 leading-relaxed whitespace-pre-wrap font-semibold">
             {formatInlineMarkdown(paraphrase)}
@@ -556,7 +556,7 @@ export default function FactCard({
   const getExampleHeader = () => {
     if (usesCodeLayout && !isCodeExample) return "Contoh";
     switch (fact.category) {
-      case "excel": return "Kasus & Rumus Excel";
+      case "excel": return "Contoh rumus Excel";
       case "sql": return "Query SQL";
       case "nosql": return "Query / Dokumen NoSQL";
       case "react": return "Kode Komponen / Hook";
@@ -568,10 +568,10 @@ export default function FactCard({
       case "cicd": return "Konfigurasi CI/CD (YAML)";
       case "docker": return "Dockerfile / Perintah Docker";
       case "tailwind": return "Markup Class Tailwind";
-      case "affirmation": return "Afirmasi Harian";
-      case "publicspeaking": return "Script Percakapan & Cara Praktik Langsung";
-      case "confidence": return "Latihan Aksi & Teknik Fisik/Mental";
-      case "ielts": case "toefl": return "Contoh atau Latihan";
+      case "affirmation": return "Pengingat buat diri sendiri";
+      case "publicspeaking": return "Contoh cara ngomong";
+      case "confidence": return "Latihan yang bisa kamu coba";
+      case "ielts": case "toefl": return "Contoh atau latihan";
       case "javascript": return "Kode JavaScript / TypeScript";
       case "htmlcss": return "Markup HTML & CSS";
       case "dsa": return "Pseudocode / Algoritma";
@@ -583,46 +583,13 @@ export default function FactCard({
   };
 
   const getResultHeader = () => {
-    if (usesCodeLayout && !isCodeExample) return "Hasil & Penjelasan";
     switch (fact.category) {
-      case "excel": return "Hasil Sel / Output";
-      case "sql": case "nosql": return "Hasil Query / Output";
-      case "python": case "machinelearning": case "react": case "nodejs": return "Hasil Eksekusi";
-      case "linux": return "Output Terminal / Efek";
-      case "git": return "Status / Output Git";
-      case "cicd": return "Hasil Eksekusi Pipeline";
-      case "docker": return "Hasil Container / Image";
-      case "tailwind": return "Efek Tampilan & Styling";
-      case "affirmation": return "Refleksi & Langkah Berikutnya";
-      case "publicspeaking": return "Perbedaan yang Bisa Diamati";
-      case "confidence": return "Hasil Pengamatan";
-      case "ielts": case "toefl": return "Jawaban & Penjelasan";
-      case "javascript": case "htmlcss": case "dsa": case "testing": return "Hasil Eksekusi";
-      case "networking": case "restapi": return "Response / Efek";
-      default: return "Arti / Hasil";
-    }
-  };
-
-  const getWhyHeader = () => {
-    switch (fact.category) {
-      case "publicspeaking": return "Mengapa Ini Membantu Komunikasi?";
-      case "confidence": return "Mengapa Latihan Ini Membantu?";
-      default: return "Mengapa Bisa Begini?";
-    }
-  };
-
-  const getHowToHeader = () => {
-    switch (fact.category) {
-      case "publicspeaking": return "Latihan Harian Agar Spontan Bisa (Action Drills)";
-      case "confidence": return "Langkah Latihan Harian Agar Terbiasa";
-      default: return "Langkah Praktis";
-    }
-  };
-
-  const getUsageHeader = () => {
-    switch (fact.category) {
-      case "publicspeaking": case "confidence": return "Kapan Harus Dipakai";
-      default: return "Penerapan";
+      case "ielts": case "toefl": return "Jawaban dan alasannya";
+      case "japanese": return "Artinya";
+      case "affirmation": return "Langkah kecil berikutnya";
+      case "publicspeaking": return "Apa bedanya?";
+      case "confidence": return "Coba perhatikan";
+      default: return "Hasilnya";
     }
   };
 
@@ -786,11 +753,13 @@ export default function FactCard({
           >
             <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm">
               <span className="text-base group-hover:scale-110 transition-transform">👁️</span>
-              <span>Tebak & Lihat Hasilnya</span>
+              <span>Lihat hasilnya</span>
             </div>
-            <span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-normal">
-              (Klik untuk memicu rasa ingin tahu otakmu!)
-            </span>
+            {fact.category !== "affirmation" && fact.category !== "confidence" && (
+              <span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-normal">
+                Coba tebak dulu.
+              </span>
+            )}
           </button>
         )}
       </div>
@@ -799,7 +768,7 @@ export default function FactCard({
       <div className="mb-5 p-4 sm:p-5 bg-gradient-to-br from-amber-50/50 via-zinc-50 to-amber-50/20 dark:from-amber-950/20 dark:via-zinc-900 dark:to-amber-950/10 border border-amber-200/70 dark:border-amber-800/40 rounded-2xl shadow-xs">
         <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
           <span className="flex items-center justify-center w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-xs shadow-xs">💡</span>
-          <span>Penjelasan Singkat</span>
+          <span>Intinya</span>
         </div>
         <p className="text-zinc-800 dark:text-zinc-200 text-sm sm:text-base font-normal leading-relaxed whitespace-pre-line pl-0.5">
           {formatInlineMarkdown(displayBody)}
@@ -809,7 +778,7 @@ export default function FactCard({
             onClick={() => setBodyExpanded(true)}
             className="mt-1 text-xs text-amber-700 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-300 font-medium underline underline-offset-2"
           >
-            Baca selengkapnya
+            Baca lanjutannya
           </button>
         )}
       </div>
@@ -820,14 +789,7 @@ export default function FactCard({
           onClick={() => setShowDetails(!showDetails)}
           className="w-full py-2.5 px-4 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center justify-between transition-colors shadow-sm"
         >
-          <span className="inline-flex items-center gap-2">
-            <span>{showDetails ? "📖 Sembunyikan Pembahasan" : "📖 Bedah Logika & Langkah Praktis"}</span>
-            {!showDetails && (
-              <span className="text-[10px] font-normal text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded">
-                + Detail
-              </span>
-            )}
-          </span>
+          <span>{showDetails ? "Tutup penjelasan" : "Baca alasan dan cara mencobanya"}</span>
           <svg
             className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${showDetails ? "rotate-180" : ""}`}
             fill="none"
@@ -843,7 +805,7 @@ export default function FactCard({
             <div className="p-4 bg-zinc-50/70 dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700">
               <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-2">
                 <span className="text-zinc-500">❓</span>
-                <span>{getWhyHeader()}</span>
+                <span>Kenapa bisa begitu?</span>
               </div>
               <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed whitespace-pre-line">
                 {formatInlineMarkdown(fact.why)}
@@ -853,7 +815,7 @@ export default function FactCard({
             <div className="p-4 bg-zinc-50/70 dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700">
               <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-2.5">
                 <span className="text-zinc-500">⚡</span>
-                <span>{getHowToHeader()}</span>
+                <span>Coba sendiri</span>
               </div>
               <ul className="space-y-2">
                 {fact.howTo.map((step, idx) => (
@@ -882,7 +844,7 @@ export default function FactCard({
 
             <div className="p-3 bg-white dark:bg-zinc-800/50 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs flex items-start gap-2 text-zinc-600 dark:text-zinc-400">
               <span className="font-semibold text-zinc-900 dark:text-zinc-200 uppercase text-[10px] tracking-wide px-1.5 py-0.5 bg-zinc-100 dark:bg-zinc-700 rounded flex-shrink-0">
-                {getUsageHeader()}
+                Kapan dipakai?
               </span>
               <span className="leading-relaxed whitespace-pre-line">{formatInlineMarkdown(fact.usage)}</span>
             </div>
