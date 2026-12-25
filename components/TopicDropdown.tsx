@@ -39,10 +39,11 @@ const allTopics: TopicItem[] = [
   { id: "linux", label: "Linux", icon: "🐧" },
   { id: "docker", label: "Docker", icon: "🐳" },
   { id: "cicd", label: "CI/CD", icon: "🚀" },
+  { id: "everydayenglish", label: "Inggris Sehari-hari", icon: "🗣️" },
   { id: "toefl", label: "TOEFL & Grammar", icon: "📘" },
   { id: "ielts", label: "IELTS Prep", icon: "🎯" },
   { id: "japanese", label: "Bahasa Jepang", icon: "🌸" },
-  { id: "design", label: "Desain", icon: "🎨" },
+  { id: "design", label: "Ilustrasi Digital", icon: "🎨" },
   { id: "interview", label: "Latihan Interview", icon: "💬" },
   { id: "publicspeaking", label: "Public Speaking", icon: "🎙️" },
   { id: "confidence", label: "Percaya Diri", icon: "🦁" },
@@ -91,12 +92,13 @@ const topicGroups: TopicGroup[] = [
     ],
   },
   {
-    name: "Bahasa & Desain",
+    name: "Bahasa & Ilustrasi",
     items: [
+      { id: "everydayenglish", label: "Inggris Sehari-hari", icon: "🗣️" },
       { id: "toefl", label: "TOEFL & Grammar", icon: "📘" },
       { id: "ielts", label: "IELTS Prep", icon: "🎯" },
       { id: "japanese", label: "Bahasa Jepang", icon: "🌸" },
-      { id: "design", label: "Desain", icon: "🎨" },
+      { id: "design", label: "Ilustrasi Digital", icon: "🎨" },
     ],
   },
   {

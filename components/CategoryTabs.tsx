@@ -33,11 +33,11 @@ const categories: CategoryConfig[] = [
   },
   {
     id: "design",
-    label: "Desain",
+    label: "Ilustrasi Digital",
     icon: "🎨",
     activeClass: "bg-purple-600 text-white border-purple-600 shadow-md ring-2 ring-purple-500/25 scale-[1.03]",
     inactiveClass: "bg-purple-50/80 text-purple-700 border-purple-200/90 hover:bg-purple-100/80 hover:border-purple-300 shadow-sm",
-    ariaLabel: "Fakta prinsip desain dan tipografi",
+    ariaLabel: "Latihan ilustrasi digital dan gambar vektor",
   },
   {
     id: "japanese",

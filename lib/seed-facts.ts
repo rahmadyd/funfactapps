@@ -1,8 +1,8 @@
 import seed from "@/data/seed-facts.json";
-import { FactSchema, PythonFactSchema, type Category, type Fact } from "@/lib/schema";
+import { PracticeFactSchema, type Category, type Fact } from "@/lib/schema";
 
 const seedFacts = seed.flatMap((entry) => {
-  const parsed = (entry.category === "python" ? PythonFactSchema : FactSchema).safeParse(entry);
+  const parsed = PracticeFactSchema.safeParse(entry);
   return parsed.success ? [parsed.data] : [];
 });
 

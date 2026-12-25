@@ -4,6 +4,7 @@ export const CATEGORIES = [
   "python",
   "rust",
   "llm",
+  "everydayenglish",
   "toefl",
   "design",
   "japanese",
@@ -50,7 +51,7 @@ export const FactSchema = z.object({
   body: nonEmptyText,
   example: workedContent,
   exampleFormat: z.enum(["code", "text"]).optional(),
-  codeWalkthrough: z.array(nonEmptyText).min(1).max(4).optional(),
+  codeWalkthrough: z.array(nonEmptyText).min(1).optional(),
   result: workedContent,
   why: nonEmptyText,
   howTo: z.array(nonEmptyText).min(1).max(8),
@@ -58,20 +59,42 @@ export const FactSchema = z.object({
   quote: z.string().optional(), // Optional quote for design, affirmation, publicspeaking & confidence
 });
 
-export const PythonFactSchema = FactSchema.extend({
-  category: z.literal("python"),
-  exampleFormat: z.literal("code"),
-  codeWalkthrough: z.array(nonEmptyText).min(1).max(4),
-}).refine((fact) => {
-  const codeLines = fact.example.split("\n").filter((line) => line.trim());
-  return fact.codeWalkthrough.length === codeLines.length;
-}, {
-  path: ["codeWalkthrough"],
-  message: "Beri satu penjelasan untuk tiap baris kode yang tidak kosong.",
-});
-
 export type Fact = z.infer<typeof FactSchema>;
 export type Category = Fact["category"];
+
+const codeCategories: readonly Category[] = [
+  "python", "rust", "machinelearning", "react", "nodejs", "sql", "nosql",
+  "excel", "linux", "git", "cicd", "docker", "tailwind",
+  "javascript", "htmlcss", "dsa", "networking", "restapi", "testing",
+];
+
+export function categoryUsesCode(category: Category): boolean {
+  return codeCategories.includes(category);
+}
+
+export function hasCodeExample(fact: Pick<Fact, "category" | "exampleFormat">): boolean {
+  return categoryUsesCode(fact.category) && fact.exampleFormat !== "text";
+}
+
+export function getCodeLines(example: string) {
+  return example.split(/\r?\n/)
+    .map((code, index) => ({ code, number: index + 1 }))
+    .filter(({ code }) => code.trim());
+}
+
+export const PracticeFactSchema = FactSchema
+  .refine((fact) => fact.category !== "python" || fact.exampleFormat === "code", {
+    path: ["exampleFormat"],
+    message: "Contoh Python harus berupa kode.",
+  })
+  .refine((fact) => {
+    if (!hasCodeExample(fact)) return true;
+    const lineCount = getCodeLines(fact.example).length;
+    return fact.codeWalkthrough?.length === lineCount && (fact.category !== "python" || lineCount <= 4);
+  }, {
+    path: ["codeWalkthrough"],
+    message: "Beri satu penjelasan untuk tiap baris kode yang tidak kosong.",
+  });
 
 export const FACT_REQUEST_TIMEOUT_MS = 6000;
 

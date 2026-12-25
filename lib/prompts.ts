@@ -1,4 +1,4 @@
-import { CATEGORIES, Category } from "./schema";
+import { CATEGORIES, categoryUsesCode, type Category } from "./schema";
 
 export const pythonSubtopics = [
   "menampilkan satu pesan dengan print()",
@@ -30,6 +30,17 @@ export const llmSubtopics = [
   "menguji jawaban AI dengan contoh dan sumber yang jelas",
 ];
 
+export const everydayEnglishSubtopics = [
+  "minta orang mengulang ucapannya",
+  "minta orang bicara sedikit lebih pelan",
+  "bilang belum paham dengan sopan",
+  "kenalan saat baru ketemu",
+  "minta bantuan untuk hal kecil",
+  "minta waktu sebentar sebelum menjawab",
+  "minta izin untuk ikut duduk",
+  "memesan minuman di kafe",
+];
+
 export const toeflSubtopics = [
   "kosakata akademik",
   "kata sambung dan transisi",
@@ -43,23 +54,17 @@ export const toeflSubtopics = [
   "idiom dan frasa akademik"
 ];
 
-export const designSubtopics = [
-  "hierarki",
-  "kontras",
-  "proximity",
-  "alignment",
-  "repetition",
-  "balance",
-  "emphasis",
-  "whitespace",
-  "rhythm",
-  "skala dan proporsi",
-  "grid",
-  "tipografi dasar (kerning, tracking, leading)",
-  "warna (harmoni, kontras, RGB vs CMYK)",
-  "logo (negative space, figure-ground)",
-  "Gestalt",
-  "komposisi (rule of thirds, golden ratio)"
+export const illustrationSubtopics = [
+  "membuat sketsa dari bentuk dasar",
+  "merapikan line art di layer terpisah",
+  "membedakan gambar raster dan vektor saat mengubah ukuran",
+  "membuat kurva vektor dengan titik dan pegangan Bézier",
+  "membedakan warna isi (fill) dan garis tepi (stroke) pada vektor",
+  "menggabungkan bentuk vektor untuk membuat siluet",
+  "membatasi warna atau tekstur dengan clipping mask",
+  "menentukan arah cahaya dan sisi yang jadi bayangan",
+  "memilih warna dasar, warna bayangan, dan aksen",
+  "membedakan garis luar dan detail dengan ketebalan garis",
 ];
 
 export const japaneseSubtopics = [
@@ -414,10 +419,12 @@ export function getRandomSubtopic(category: Category): string {
       return rustSubtopics[Math.floor(Math.random() * rustSubtopics.length)];
     case "llm":
       return llmSubtopics[Math.floor(Math.random() * llmSubtopics.length)];
+    case "everydayenglish":
+      return everydayEnglishSubtopics[Math.floor(Math.random() * everydayEnglishSubtopics.length)];
     case "toefl":
       return toeflSubtopics[Math.floor(Math.random() * toeflSubtopics.length)];
     case "design":
-      return designSubtopics[Math.floor(Math.random() * designSubtopics.length)];
+      return illustrationSubtopics[Math.floor(Math.random() * illustrationSubtopics.length)];
     case "japanese":
       return japaneseSubtopics[Math.floor(Math.random() * japaneseSubtopics.length)];
     case "machinelearning":
@@ -486,6 +493,7 @@ export function buildMessages(category: Category, avoid: string[] = []) {
 - Pilih penjelasan yang bisa dipertanggungjawabkan. Sebut versi, konteks, atau batasan bila memengaruhi hasil. Jangan mengarang angka, tanggal, atau atribusi.
 - Judul cukup menyebut inti atau pertanyaan yang benar-benar dijawab kartu. Tulis intinya di kalimat pertama body, maksimal dua kalimat pendek. Di why, jelaskan kenapanya dengan satu gagasan per kalimat.
 - Isi example dengan kode, ilustrasi, atau latihan sesuai subtopik. Berikan masukan dan konteks yang dibutuhkan untuk memahami kasus. Pilih exampleFormat "code" untuk kode, perintah, protokol, atau diagram yang perlu spasi tetap. Pilih "text" untuk ilustrasi, skenario, kutipan singkat, atau latihan bahasa.
+- Kalau memakai exampleFormat "code", isi codeWalkthrough dengan satu kalimat pendek per baris yang tidak kosong, sesuai urutannya. Jelaskan apa yang dilakukan baris itu dan arti simbol atau kata baru. Simpan keluaran persis untuk bagian result. Lewati codeWalkthrough untuk contoh teks.
 - Isi result dengan keluaran, jawaban, atau hal yang dapat diamati dari example yang sama. Cek hasil terhadap contoh sebelum menjawab. Jika kode memang tidak mencetak apa pun, jelaskan efek yang terjadi. Contoh dan hasil harus lengkap, bukan kosong, tanda hubung, atau placeholder.
 - Isi howTo dengan 2-4 langkah pendek, atau ikuti jumlah langkah khusus kategori. Mulai dengan aksi seperti "Coba", "Bandingkan", atau "Cek". Di usage, ceritakan kapan kamu bakal memakai ini dalam satu kalimat.
 - Kutipan opsional. Sertakan quote hanya jika redaksi, atribusi, dan nama sumber asal yang relevan diketahui. Tulis format "Kutipan - Nama, karya atau sumber"; jika ragu, hilangkan field quote.
@@ -498,7 +506,7 @@ Skema JSON:
   "body": string,
   "example": string,
   "exampleFormat": "code" atau "text",
-${category === "python" ? '  "codeWalkthrough": array penjelasan per baris kode,\n' : ""}  "result": string,
+${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris jika exampleFormat code,\n' : ""}  "result": string,
   "why": string,
   "howTo": array berisi 1-4 string,
   "usage": string,
@@ -509,8 +517,9 @@ ${category === "python" ? '  "codeWalkthrough": array penjelasan per baris kode,
     python: "Anggap ini kali pertama pembaca belajar Python. Jelaskan satu konsep dasar dari subtopik yang dipilih. Pakai nama seperti nama, harga, atau buah. Di example, beri 1-4 baris kode Python 3 utuh yang bisa langsung dijalankan, tanpa impor, pustaka tambahan, masukan ketik, atau trik satu baris. Pakai exampleFormat code dan tulis output persis di result. Isi codeWalkthrough dengan satu penjelasan pendek untuk setiap baris kode yang tidak kosong, sesuai urutannya. Jelaskan simbol atau kata yang baru muncul, bagian mana yang dijalankan, dan apa arti spasi di awal jika relevan. Hindari membocorkan output persis di penjelasan. Di body, jelaskan intinya dengan satu kalimat pendek. Di why, jelaskan kenapa hasilnya begitu. Di howTo, beri satu perubahan kecil yang bisa dicoba. Hindari generator, comprehension, class, file, dan detail internal Python.",
     rust: "Anggap pembaca baru mulai belajar Rust. Bahas satu konsep dari subtopik. Pakai exampleFormat code dan beri program Rust utuh dengan fn main, tanpa crate tambahan atau masukan ketik. Tulis keluaran persis di result. Di why, jelaskan satu bagian kode dengan bahasa sederhana, seperti tanda seru di println! atau kapan perlu mut. Beri satu perubahan kecil untuk dicoba. Hindari kepemilikan lanjutan, lifetime, trait, async, dan unsafe.",
     llm: "Bahas satu konsep AI berbasis LLM dengan bahasa pemula. Pakai exampleFormat text dan skenario pendek dari catatan, dokumen, atau alat baca. Untuk RAG, tunjukkan potongan sumber yang ditemukan dan jawaban yang merujuk ke sumber. Untuk Document AI, tunjukkan satu informasi yang diambil dan cara mengeceknya. Untuk agent atau alur agentic, tunjukkan langkah memilih alat, membaca, mengecek, dan berhenti sesuai tujuan. Pakai data fiktif dan alat baca saja. Jelaskan istilah seperti RAG saat pertama muncul. Result harus langsung menjawab atau menunjukkan hasil dari contoh yang sama.",
+    everydayenglish: "Buat satu kartu percakapan Inggris Sehari-hari untuk pemula. Di body, gambarkan satu situasi nyata dalam satu kalimat Indonesia. Pakai exampleFormat text. Di example, tulis tepat satu kalimat Inggris yang pendek, wajar diucapkan, dan bisa langsung dipakai dalam situasi tadi. Di result, tulis hanya arti kalimat itu dalam bahasa Indonesia yang natural. Di why, jelaskan dengan singkat kapan ungkapannya terasa pas. Di howTo, beri satu latihan kecil, misalnya ucapkan kalimatnya sekali. Hindari dialog, daftar variasi, soal ujian, atau uraian grammar panjang.",
     toefl: "Buat latihan berbahasa Inggris yang sesuai subtopik TOEFL. Untuk kosakata dan grammar, beri kalimat dengan satu bagian yang perlu dipahami atau diperbaiki. Untuk Reading atau Listening, beri kutipan atau transkrip singkat dan satu pertanyaan. Untuk Speaking atau Writing, beri situasi dan satu tugas singkat. Result berisi jawaban atau respons contoh dalam bahasa yang sesuai, lalu alasan dalam bahasa Indonesia. Terjemahkan bila membantu.",
-    design: "Fokus pada desain grafis seperti tipografi, warna, komposisi, identitas visual, atau materi cetak. Beri satu skenario, misalnya poster dengan judul sulit terbaca. Hasil menjelaskan dampak perubahan yang bisa dilihat. Gunakan contoh dari poster, logo, kemasan, sampul, atau materi cetak.",
+    design: "Ini kategori Ilustrasi Digital untuk pemula, mencakup gambar raster dan vektor. Pakai exampleFormat text. Pilih satu teknik dan satu objek sederhana yang bisa langsung digambar, seperti daun, gelas, wajah, atau karakter kecil. Misalnya atur pegangan kurva vektor, atur layer sketsa dan garis bersih, atau tentukan sisi gelap dari arah cahaya. Jelaskan istilah baru dengan kata sehari-hari. Di result, ceritakan perubahan yang bisa dilihat pada gambar. Di howTo, beri satu atau dua langkah kecil untuk dicoba di aplikasi gambar apa pun yang mendukung teknik itu. Fokus pada menggambar, hindari poster, logo, kemasan, tipografi, dan layout cetak.",
     japanese: "Gunakan kosakata dan pola kalimat level pemula JLPT N5. Tulis exampleFormat text. Baris pertama example berisi kata atau kalimat Jepang dengan bacaan kanji memakai format kanji{hiragana}, misalnya 学生{がくせい}. Baris kedua berisi romaji yang sesuai. Result berisi arti bahasa Indonesia dan, bila relevan, fungsi pola yang diperkenalkan.",
     machinelearning: "Fokus pada pilihan model, data, atau evaluasi. Beri dataset mini, perbandingan hasil eksperimen, atau pseudocode sesuai subtopik. Jelaskan hasil yang bisa disimpulkan dari contoh dan satu batasannya. Jangan mengklaim akurasi atau keunggulan yang tidak ditunjukkan contoh.",
     react: "Pusatkan kartu pada perilaku React seperti render, props, state, Hooks, atau boundaries. Beri potongan komponen yang relevan dan jelaskan aksi pengguna serta hasil render. Gunakan skenario untuk konsep arsitektur. Sebutkan versi atau mode React jika perilakunya bergantung pada itu.",

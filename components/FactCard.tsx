@@ -1,6 +1,6 @@
 "use client";
 
-import { Fact } from "@/lib/schema";
+import { categoryUsesCode, getCodeLines, hasCodeExample, type Fact } from "@/lib/schema";
 import { saveFavorite, removeFavorite, getFavorites } from "@/lib/storage";
 import { useState, useEffect } from "react";
 
@@ -15,6 +15,11 @@ interface FactCardProps {
 }
 
 const categoryMeta: Record<string, { name: string; tagClass: string; dotClass: string }> = {
+  everydayenglish: {
+    name: "Inggris Sehari-hari",
+    tagClass: "bg-emerald-50 text-emerald-800 border-emerald-200/60",
+    dotClass: "bg-emerald-500",
+  },
   rust: {
     name: "Rust Dasar",
     tagClass: "bg-orange-50 text-orange-800 border-orange-200/60",
@@ -36,7 +41,7 @@ const categoryMeta: Record<string, { name: string; tagClass: string; dotClass: s
     dotClass: "bg-amber-500",
   },
   design: {
-    name: "Desain",
+    name: "Ilustrasi Digital",
     tagClass: "bg-purple-50 text-purple-700 border-purple-200/60",
     dotClass: "bg-purple-500",
   },
@@ -561,21 +566,13 @@ export default function FactCard({
     } catch { /* ignore */ }
   };
 
-  const usesCodeLayout = [
-    "python", "rust", "machinelearning", "react", "nodejs", "sql", "nosql",
-    "excel", "linux", "git", "cicd", "docker", "tailwind",
-    "javascript", "htmlcss", "dsa", "networking", "restapi", "testing",
-  ].includes(fact.category);
-  const isCodeExample = usesCodeLayout && fact.exampleFormat !== "text";
+  const isCodeExample = hasCodeExample(fact);
   const isInterview = fact.category === "interview";
-  const isPythonCode = fact.category === "python" && isCodeExample;
-  const pythonLines = isPythonCode
-    ? fact.example.split("\n").map((code, index) => ({ code: code.trimEnd(), number: index + 1 }))
-      .filter(({ code }) => code.trim())
-    : [];
+  const isEverydayEnglish = fact.category === "everydayenglish";
+  const codeLines = isCodeExample ? getCodeLines(fact.example) : [];
 
   const getExampleHeader = () => {
-    if (usesCodeLayout && !isCodeExample) return "Contoh";
+    if (categoryUsesCode(fact.category) && !isCodeExample) return "Contoh";
     switch (fact.category) {
       case "excel": return "Contoh rumus Excel";
       case "sql": return "Query SQL";
@@ -596,6 +593,7 @@ export default function FactCard({
       case "confidence": return "Latihan yang bisa kamu coba";
       case "interview": return "Pertanyaan interview";
       case "ielts": case "toefl": return "Contoh atau latihan";
+      case "everydayenglish": return "Kalimat yang bisa kamu pakai";
       case "javascript": return "Kode JavaScript / TypeScript";
       case "htmlcss": return "Markup HTML & CSS";
       case "dsa": return "Pseudocode / Algoritma";
@@ -610,6 +608,7 @@ export default function FactCard({
     switch (fact.category) {
       case "ielts": case "toefl": return "Jawaban dan alasannya";
       case "japanese": return "Artinya";
+      case "everydayenglish": return "Artinya";
       case "affirmation": return "Langkah kecil berikutnya";
       case "publicspeaking": return "Apa bedanya?";
       case "confidence": return "Coba perhatikan";
@@ -748,15 +747,20 @@ export default function FactCard({
           )}
         </div>
         <div className="p-4 sm:p-5">
-          {renderFormattedExample(fact.example, fact.category, isCodeExample)}
+          {isEverydayEnglish && (
+            <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{formatInlineMarkdown(fact.body)}</p>
+          )}
+          <div lang={isEverydayEnglish ? "en" : undefined}>
+            {renderFormattedExample(fact.example, fact.category, isCodeExample)}
+          </div>
         </div>
-        {isPythonCode && (
+        {isCodeExample && (
           <section className="border-t border-zinc-200/80 dark:border-zinc-700 px-4 py-4 sm:px-5">
             <h3 className="mb-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Cara baca kode</h3>
             {fact.codeWalkthrough ? (
               <ol className="space-y-3">
                 {fact.codeWalkthrough.map((explanation, index) => {
-                  const line = pythonLines[index];
+                  const line = codeLines[index];
                   if (!line) return null;
                   return (
                     <li key={line.number} className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -806,9 +810,9 @@ export default function FactCard({
           >
             <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm">
               <span className="text-base group-hover:scale-110 transition-transform">👁️</span>
-              <span>{isInterview ? "Lihat contoh jawaban" : "Lihat hasilnya"}</span>
+              <span>{isInterview ? "Lihat contoh jawaban" : isEverydayEnglish ? "Lihat artinya" : "Lihat hasilnya"}</span>
             </div>
-            {fact.category !== "affirmation" && fact.category !== "confidence" && !isInterview && (
+            {fact.category !== "affirmation" && fact.category !== "confidence" && !isInterview && !isEverydayEnglish && (
               <span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-normal">
                 Coba tebak dulu.
               </span>
@@ -818,23 +822,25 @@ export default function FactCard({
       </div>
 
       {/* 4. Penjelasan Singkat — limited to 2 lines by default */}
-      <div className="mb-5 p-4 sm:p-5 bg-gradient-to-br from-amber-50/50 via-zinc-50 to-amber-50/20 dark:from-amber-950/20 dark:via-zinc-900 dark:to-amber-950/10 border border-amber-200/70 dark:border-amber-800/40 rounded-2xl shadow-xs">
-        <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
-          <span className="flex items-center justify-center w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-xs shadow-xs">💡</span>
-          <span>Intinya</span>
+      {!isEverydayEnglish && (
+        <div className="mb-5 p-4 sm:p-5 bg-gradient-to-br from-amber-50/50 via-zinc-50 to-amber-50/20 dark:from-amber-950/20 dark:via-zinc-900 dark:to-amber-950/10 border border-amber-200/70 dark:border-amber-800/40 rounded-2xl shadow-xs">
+          <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
+            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-xs shadow-xs">💡</span>
+            <span>Intinya</span>
+          </div>
+          <p className="text-zinc-800 dark:text-zinc-200 text-sm sm:text-base font-normal leading-relaxed whitespace-pre-line pl-0.5">
+            {formatInlineMarkdown(displayBody)}
+          </p>
+          {isBodyLong && !bodyExpanded && (
+            <button
+              onClick={() => setBodyExpanded(true)}
+              className="mt-1 text-xs text-amber-700 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-300 font-medium underline underline-offset-2"
+            >
+              Baca lanjutannya
+            </button>
+          )}
         </div>
-        <p className="text-zinc-800 dark:text-zinc-200 text-sm sm:text-base font-normal leading-relaxed whitespace-pre-line pl-0.5">
-          {formatInlineMarkdown(displayBody)}
-        </p>
-        {isBodyLong && !bodyExpanded && (
-          <button
-            onClick={() => setBodyExpanded(true)}
-            className="mt-1 text-xs text-amber-700 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-300 font-medium underline underline-offset-2"
-          >
-            Baca lanjutannya
-          </button>
-        )}
-      </div>
+      )}
 
       {/* 5. Bedah Logika & Langkah Praktis — collapsed by default */}
       <div className="pt-2">

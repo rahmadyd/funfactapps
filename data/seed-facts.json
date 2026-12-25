@@ -182,48 +182,120 @@
   },
   {
     "category": "design",
-    "title": "Rule of thirds untuk komposisi seimbang",
-    "body": "Bayangin ada kisi 3 × 3 di atas fotomu. Coba taruh bagian yang mau ditonjolkan di salah satu titik perpotongan garis.",
-    "example": "Foto landscape: letakkan horizon di garis bawah 1/3, pohon di perpotongan kiri atas.",
-    "result": "Mata penonton langsung tertarik ke titik penting, gambar terasa dinamis bukan statis.",
-    "why": "Mata manusia secara alami tertarik ke titik perpotongan, bukan ke tengah.",
+    "title": "Bikin sketsa dari bentuk yang gampang",
+    "body": "Coba mulai dari bentuk besar. Detailnya bisa ditambah sesudah bentuknya kebaca.",
+    "example": "Mau gambar kucing? Mulai dengan lingkaran untuk kepala dan dua segitiga untuk telinga.",
+    "exampleFormat": "text",
+    "result": "Walau baru tiga bentuk, kamu sudah bisa lihat letak kepala dan telinganya.",
+    "why": "Bentuk besar membantu kamu mengatur ukuran dan posisi sebelum menambah detail kecil.",
     "howTo": [
-      "Aktifkan grid kamera atau software desain",
-      "Tempatkan elemen kunci di perpotongan garis",
-      "Gunakan garis untuk menuntun mata melintasi desain"
+      "Coba gambar tiga bentuk tadi tanpa mata atau kumis dulu."
     ],
-    "usage": "Membuat poster, foto produk, atau layout majalah yang lebih menarik secara visual.",
-    "quote": "'Komposisi adalah fondasi dari semua seni visual. Tanpa komposisi yang baik, elemen-elemen hanyalah kumpulan yang tidak berarti.' - Paul Rand (1985)"
+    "usage": "Pakai waktu baru mulai sketsa hewan, wajah, atau karakter."
   },
   {
     "category": "design",
-    "title": "Kontras buat hierarki visual",
-    "body": "Kalau semua bagian poster sama mencoloknya, mata bingung mulai dari mana. Coba bikin judul lebih menonjol dari teks lain.",
-    "example": "Headline besar hitam, subhead kecil abu-abu, body text hitam tipis.",
-    "result": "Pembaca langsung tahu judul utama, lalu penjelasan, lalu detail.",
-    "why": "Otak memproses perbedaan lebih cepat daripada kemiripan.",
+    "title": "Pisahin sketsa dan garis bersih pakai layer",
+    "body": "Layer itu seperti lembar gambar yang ditumpuk. Kamu bisa sembunyikan satu lembar tanpa menghapus yang lain.",
+    "example": "Bikin sketsa daun di layer pertama. Tambah layer di atasnya buat garis bersih, lalu sembunyikan layer sketsa.",
+    "exampleFormat": "text",
+    "result": "Garis bersihnya tetap kelihatan, dan sketsanya masih bisa kamu buka lagi.",
+    "why": "Masing-masing layer menyimpan goresannya sendiri, jadi kamu bisa mengubah satu bagian tanpa menyentuh yang lain.",
     "howTo": [
-      "Buat ukuran font berbeda minimal 2x",
-      "Pakai warna kontras (gelap-terang atau complementary)",
-      "Tambahkan ruang kosong di sekitar elemen penting"
+      "Turunkan opacity sketsa supaya garisnya lebih samar saat kamu menimpa."
     ],
-    "usage": "Desain presentasi, infografis, atau website yang mudah dipindai.",
-    "quote": "'Kontras adalah salah satu alat paling kuat dalam desain. Tanpa kontras, tidak ada yang menarik perhatian.' - Massimo Vignelli (1977)"
+    "usage": "Pakai saat mau merapikan garis dari sketsa kasar."
   },
   {
     "category": "design",
-    "title": "Whitespace bukan ruang kosong yang sia-sia",
-    "body": "Kasih sedikit ruang di sekitar judul atau gambar. Jarak itu bikin elemen penting lebih gampang kelihatan.",
-    "example": "Kartu nama dengan margin lebar, teks rapi di tengah, logo kecil di pojok.",
-    "result": "Kartu terasa premium, informasi mudah dibaca, tidak sesak.",
-    "why": "Mata butuh istirahat antara informasi, seperti paragraf dalam tulisan.",
+    "title": "Kenapa gambar vektor bisa diperbesar dengan tepi tetap halus?",
+    "body": "Vektor menyimpan bentuk sebagai jalur dan kurva. Aplikasi menggambar ulang jalurnya saat ukuran berubah.",
+    "example": "Bikin lingkaran vektor. Simpan satu salinannya sebagai PNG kecil, lalu besarkan keduanya di kanvas yang sama.",
+    "exampleFormat": "text",
+    "result": "Lingkaran vektor tetap punya tepi yang halus. PNG kecil bisa terlihat kabur atau bergerigi saat dibesarkan.",
+    "why": "Jalur vektor bisa dihitung ulang. PNG kecil sudah tersimpan sebagai kotak-kotak warna yang disebut piksel.",
     "howTo": [
-      "Kasih jarak di sekitar judul supaya lebih gampang dibaca.",
-      "Dekatkan elemen yang masih satu kelompok.",
-      "Beri jarak lebih lebar antarbagian."
+      "Coba besarkan bentuk sederhana yang kamu buat tiga kali lipat."
     ],
-    "usage": "Membuat brosur, menu restoran, atau dokumen resmi yang profesional.",
-    "quote": "'White space is to be regarded as an active element, not a passive background.' - Jan Tschichold (1935)"
+    "usage": "Pakai waktu satu ilustrasi perlu dibuat dalam beberapa ukuran."
+  },
+  {
+    "category": "design",
+    "title": "Bikin kurva vektor dari titik dan pegangan",
+    "body": "Pegangan kurva bantu mengatur arah garis saat melewati titik.",
+    "example": "Pakai alat Pen di mode kurva. Buat titik awal, klik lalu tarik di titik berikutnya, dan lihat garis yang terbentuk.",
+    "exampleFormat": "text",
+    "result": "Segmen garis membengkok mengikuti arah pegangan.",
+    "why": "Titik menentukan tempat jalur lewat. Pegangan menentukan arah dan seberapa kuat kurva tertarik di dekat titik.",
+    "howTo": [
+      "Coba geser satu pegangan sampai bisa bikin lengkung kelopak daun."
+    ],
+    "usage": "Pakai saat menggambar bentuk organik seperti daun, rambut, atau ekor."
+  },
+  {
+    "category": "design",
+    "title": "Fill itu warna isi, stroke itu garis tepi",
+    "body": "Di gambar vektor, isi bentuk dan garis pinggirnya bisa diatur sendiri-sendiri.",
+    "example": "Bikin lingkaran. Kasih warna kuning di fill dan warna cokelat di stroke, lalu tebalkan stroke-nya.",
+    "exampleFormat": "text",
+    "result": "Isi lingkarannya tetap kuning dan tepian cokelatnya jadi lebih tebal.",
+    "why": "Aplikasi menyimpan warna isi dan gaya garis tepi sebagai pengaturan yang terpisah.",
+    "howTo": [
+      "Coba ganti warna isi saja dan lihat bagian mana yang ikut berubah."
+    ],
+    "usage": "Pakai buat membedakan bidang warna dan garis luar karakter."
+  },
+  {
+    "category": "design",
+    "title": "Gabungkan bentuk vektor buat bikin siluet",
+    "body": "Kalau objeknya rumit, pecah dulu jadi beberapa bentuk simpel.",
+    "example": "Tumpuk satu lingkaran besar dan dua lingkaran kecil sampai terlihat seperti awan, lalu pilih gabungkan bentuk (Union).",
+    "exampleFormat": "text",
+    "result": "Kamu dapat satu bentuk awan dengan satu garis luar yang mengikuti gabungan lingkarannya.",
+    "why": "Union menyatukan area yang saling tumpang tindih jadi satu bentuk.",
+    "howTo": [
+      "Bikin awan lain dengan menggeser posisi salah satu lingkaran sebelum digabung."
+    ],
+    "usage": "Pakai buat mulai gambar awan, kepala karakter, atau benda dari bentuk dasar."
+  },
+  {
+    "category": "design",
+    "title": "Clipping mask bantu jaga warna tetap di dalam bentuk",
+    "body": "Clipping mask membatasi bagian layer atas yang bisa terlihat.",
+    "example": "Bikin bentuk daun di layer bawah. Di layer atas, aktifkan clipping mask ke layer daun, lalu sapukan warna gelap melewati tepinya.",
+    "exampleFormat": "text",
+    "result": "Warna gelap hanya kelihatan di area daun.",
+    "why": "Bagian layer atas yang keluar dari bentuk di layer bawah disembunyikan.",
+    "howTo": [
+      "Coba sapukan satu garis terang panjang melintasi daun dan lihat bagian yang kelihatan."
+    ],
+    "usage": "Pakai saat nambah bayangan, motif, atau tekstur di dalam bentuk."
+  },
+  {
+    "category": "design",
+    "title": "Mulai bayangan dari satu arah cahaya",
+    "body": "Pilih dulu dari mana cahaya datang supaya gampang menentukan sisi gelapnya.",
+    "example": "Bayangin cahaya datang dari kiri atas ke sebuah bola. Pakai warna dasar buat bola, lalu tambahkan warna lebih gelap di kanan bawah.",
+    "exampleFormat": "text",
+    "result": "Sisi kiri atas terlihat lebih terang, sementara kanan bawah terlihat membulat menjauh dari cahaya.",
+    "why": "Bagian yang menghadap cahaya menerima lebih banyak terang daripada bagian yang membelakanginya.",
+    "howTo": [
+      "Pindahkan sumber cahaya ke kanan dan coba geser posisi sisi gelapnya."
+    ],
+    "usage": "Pakai waktu mau bikin bola, pipi karakter, atau benda sederhana terasa punya volume."
+  },
+  {
+    "category": "design",
+    "title": "Pakai tiga warna dulu untuk satu objek",
+    "body": "Coba pilih warna dasar, warna yang lebih gelap, dan satu aksen terang.",
+    "example": "Warnai apel dengan merah sebagai dasar, merah gelap di sisi bayangan, dan sedikit merah muda di bagian yang kena cahaya.",
+    "exampleFormat": "text",
+    "result": "Apelnya punya bagian terang dan gelap yang gampang kamu bedakan.",
+    "why": "Dua tingkat terang dan satu aksen memberi petunjuk bentuk walau paletnya kecil.",
+    "howTo": [
+      "Coba pakai tiga warna yang sama untuk gambar buah lain."
+    ],
+    "usage": "Pakai waktu ingin latihan warna tanpa kebanyakan pilihan."
   },
   {
     "category": "japanese",
@@ -280,7 +352,11 @@
       "Pakai Logistic Regression untuk ya/tidak, sakit/sehat, lulus/gagal",
       "Cek apakah target variable kontinu atau kategorikal"
     ],
-    "usage": "Memilih algoritma yang tepat untuk problem regression vs classification."
+    "usage": "Memilih algoritma yang tepat untuk problem regression vs classification.",
+    "codeWalkthrough": [
+      "Regresi linear memperkirakan angka, misalnya harga rumah.",
+      "Regresi logistik bisa membantu memilih salah satu dari dua kelas, seperti spam atau bukan spam."
+    ]
   },
   {
     "category": "machinelearning",
@@ -295,7 +371,12 @@
       "Pakai lebih banyak data training",
       "Pakai cross-validation untuk evaluasi"
     ],
-    "usage": "Mendiagnosa dan memperbaiki model yang tidak generalisasi dengan baik."
+    "usage": "Mendiagnosa dan memperbaiki model yang tidak generalisasi dengan baik.",
+    "codeWalkthrough": [
+      "Angka ini mengukur ketepatan pada data yang dipakai untuk melatih model.",
+      "Angka kedua mengukur ketepatan pada data terpisah yang belum dipakai melatih.",
+      "Selisih yang besar bisa jadi tanda model terlalu menyesuaikan diri dengan data latihan."
+    ]
   },
   {
     "category": "machinelearning",
@@ -310,7 +391,10 @@
       "Pakai untuk dataset kecil (<10k samples)",
       "Cocok untuk data dengan boundary non-linear"
     ],
-    "usage": "Prototyping cepat, dataset kecil, atau sebagai baseline model."
+    "usage": "Prototyping cepat, dataset kecil, atau sebagai baseline model.",
+    "codeWalkthrough": [
+      "Angka 3 menentukan jumlah tetangga yang diperiksa. Kelas yang paling banyak di antara ketiganya dipilih."
+    ]
   },
   {
     "category": "machinelearning",
@@ -325,7 +409,11 @@
       "Atur n_estimators (biasanya 100-500)",
       "Random Forest butuh lebih banyak komputasi"
     ],
-    "usage": "Memilih antara model yang mudah diinterpretasi vs model yang lebih akurat."
+    "usage": "Memilih antara model yang mudah diinterpretasi vs model yang lebih akurat.",
+    "codeWalkthrough": [
+      "Satu pohon mengikuti serangkaian pilihan untuk menghasilkan prediksi.",
+      "Beberapa pohon membuat prediksi masing-masing. Untuk klasifikasi, suara mereka digabung."
+    ]
   },
   {
     "category": "machinelearning",
@@ -340,7 +428,11 @@
       "Handle missing values dan outliers",
       "Encoding categorical variables dengan tepat"
     ],
-    "usage": "Meningkatkan performa model dengan investasi waktu di pra-pemrosesan data."
+    "usage": "Meningkatkan performa model dengan investasi waktu di pra-pemrosesan data.",
+    "codeWalkthrough": [
+      "Baris ini menggambarkan pilihan untuk langsung memberi model data mentah.",
+      "Baris berikutnya menyarankan merangkum data, misalnya dengan rasio atau nilai rata-rata, supaya pola tertentu lebih terlihat."
+    ]
   },
   {
     "category": "machinelearning",
@@ -355,7 +447,11 @@
       "Tentukan jumlah cluster dengan elbow method",
       "Visualisasi dengan PCA/t-SNE untuk interpretasi"
     ],
-    "usage": "Market segmentation, social network analysis, image compression."
+    "usage": "Market segmentation, social network analysis, image compression.",
+    "codeWalkthrough": [
+      "K-means membagi data ke kelompok berdasarkan kedekatan ke pusat kelompok.",
+      "DBSCAN mencari area yang padat dan bisa menandai titik yang terlalu jauh sebagai pencilan."
+    ]
   },
   {
     "category": "react",
@@ -369,7 +465,15 @@
       "Hindari membaca state langsung setelah baris setter di event handler",
       "Gunakan useEffect jika ingin bereaksi terhadap perubahan state"
     ],
-    "usage": "Menghindari bug counter ganda, input formulir, atau kalkulasi keranjang belanja."
+    "usage": "Menghindari bug counter ganda, input formulir, atau kalkulasi keranjang belanja.",
+    "codeWalkthrough": [
+      "`useState(0)` menyiapkan nilai awal nol dan fungsi untuk meminta perubahan.",
+      "Baris ini membuat fungsi yang bisa dipanggil saat pengguna ingin menambah hitungan.",
+      "Panggilan pertama memakai nilai `count` dari render yang sedang berjalan.",
+      "Panggilan kedua masih memakai `count` yang sama. Kedua panggilan meminta nilai baru yang sama.",
+      "Log membaca nilai yang ada di render ini.",
+      "Kurung kurawal menutup isi fungsi."
+    ]
   },
   {
     "category": "react",
@@ -383,7 +487,13 @@
       "Index hanya boleh jika list bersifat statis dan tidak pernah di-filter/di-sort",
       "Jangan gunakan Math.random() sebagai key karena memicu unmount tiap render"
     ],
-    "usage": "Membuat daftar Todo, keranjang belanja, atau tabel data yang bisa dihapus dan diurutkan."
+    "usage": "Membuat daftar Todo, keranjang belanja, atau tabel data yang bisa dihapus dan diurutkan.",
+    "codeWalkthrough": [
+      "`map` mengambil item dan posisi item dari daftar.",
+      "React menerima posisi sebagai `key`, yaitu penanda identitas item saat daftar dirender ulang.",
+      "Tanda kurung menutup bagian yang mengubah setiap item jadi komponen.",
+      "Komentar mengingatkan bahwa posisi bisa berubah kalau item dihapus atau diurutkan."
+    ]
   },
   {
     "category": "react",
@@ -397,7 +507,13 @@
       "Gunakan useCallback jika fungsi dioper ke child component yang dibungkus React.memo",
       "Fokus pada profiling performa (React DevTools) sebelum optimasi"
     ],
-    "usage": "Mengoptimalkan tabel data besar atau grafik interaktif tanpa membuang memori di komponen kecil."
+    "usage": "Mengoptimalkan tabel data besar atau grafik interaktif tanpa membuang memori di komponen kecil.",
+    "codeWalkthrough": [
+      "Baris yang diawali `//` cuma catatan, jadi JavaScript melewatinya.",
+      "`useMemo` menyimpan hasil penjumlahan dan menghitung ulang kalau `a` atau `b` berubah.",
+      "Komentar berikutnya mengenalkan alternatif yang lebih pendek.",
+      "Baris ini langsung menjumlahkan `a` dan `b` saat komponen dirender."
+    ]
   },
   {
     "category": "nodejs",
@@ -411,7 +527,12 @@
       "Pindahkan log terakhir ke dalam callback timer.",
       "Jalankan lagi dan lihat apa yang berubah."
     ],
-    "usage": "Ini membantu saat kamu lagi mencari tahu kenapa log dari callback muncul belakangan."
+    "usage": "Ini membantu saat kamu lagi mencari tahu kenapa log dari callback muncul belakangan.",
+    "codeWalkthrough": [
+      "Log ini langsung dijalankan saat barisnya dibaca.",
+      "`setTimeout` menjadwalkan fungsi kecil untuk nanti. Angka nol tidak menyela kode yang sedang berjalan.",
+      "Log terakhir masih termasuk kode yang jalan langsung."
+    ]
   },
   {
     "category": "nodejs",
@@ -425,7 +546,13 @@
       "Gunakan stream pipeline untuk error handling yang aman",
       "Terapkan transform stream untuk kompresi gzip on-the-fly"
     ],
-    "usage": "Upload/download file video, parsing file CSV ratusan ribu baris, atau streaming media."
+    "usage": "Upload/download file video, parsing file CSV ratusan ribu baris, atau streaming media.",
+    "codeWalkthrough": [
+      "Impor dua fungsi dari modul `fs` untuk membaca dan menulis file.",
+      "Komentar memberi tahu bahwa data dikirim dalam potongan kecil.",
+      "`createReadStream` membuka aliran baca dari file sumber.",
+      "`.pipe(...)` mengirim potongan itu ke aliran yang menulis file salinan."
+    ]
   },
   {
     "category": "nodejs",
@@ -439,7 +566,12 @@
       "Hindari pemanggilan rekursif nextTick agar tidak menyebabkan I/O starvation",
       "Gunakan setImmediate jika ingin callback berjalan di fase check loop berikutnya"
     ],
-    "usage": "Menulis library Node.js tingkat lanjut atau penanganan siklus event emitter yang presisi."
+    "usage": "Menulis library Node.js tingkat lanjut atau penanganan siklus event emitter yang presisi.",
+    "codeWalkthrough": [
+      "Jadwalkan satu pesan lewat timer.",
+      "`process.nextTick` menaruh pesan lain untuk dijalankan setelah bagian kode yang sedang berjalan.",
+      "Pesan biasa ini langsung ditulis sebelum callback dijalankan."
+    ]
   },
   {
     "category": "sql",
@@ -453,7 +585,14 @@
       "Gunakan HAVING khusus untuk fungsi agregat (SUM, AVG, COUNT)",
       "Jangan gunakan HAVING untuk filter kolom yang bisa disaring di WHERE"
     ],
-    "usage": "Laporan rekap penjualan cabang atau audit data gaji karyawan."
+    "usage": "Laporan rekap penjualan cabang atau audit data gaji karyawan.",
+    "codeWalkthrough": [
+      "`SELECT` meminta nama departemen dan rata-rata gaji, lalu menamai kolom hasil `rerata`.",
+      "`FROM` menunjukkan tabel yang mau dibaca.",
+      "`WHERE` menyisakan baris karyawan aktif sebelum pengelompokan.",
+      "`GROUP BY` mengumpulkan baris yang satu departemen.",
+      "`HAVING` menyaring kelompok berdasarkan rata-rata gajinya."
+    ]
   },
   {
     "category": "sql",
@@ -467,7 +606,13 @@
       "Gunakan fungsi COALESCE(kolom, nilai_default) untuk mengganti NULL",
       "Beri constraint NOT NULL pada kolom penting saat membuat tabel"
     ],
-    "usage": "Pencarian transaksi yang belum dibayar atau pengguna yang belum verifikasi email."
+    "usage": "Pencarian transaksi yang belum dibayar atau pengguna yang belum verifikasi email.",
+    "codeWalkthrough": [
+      "Query pertama memakai `=` untuk membandingkan nilai dengan `NULL`. Di SQL, perbandingan itu tidak menghasilkan benar.",
+      "Komentar mencatat efeknya ketika dipakai sebagai syarat `WHERE`.",
+      "Query kedua memakai `IS NULL`, pemeriksaan khusus untuk nilai yang belum ada.",
+      "Komentar menandai query kedua sebagai cara yang sesuai."
+    ]
   },
   {
     "category": "sql",
@@ -481,7 +626,11 @@
       "Hindari meng-index kolom dengan kardinalitas rendah (misal: jenis_kelamin)",
       "Jalankan EXPLAIN ANALYZE untuk memastikan index benar-benar terpakai"
     ],
-    "usage": "Optimasi sistem login, query pencarian produk e-commerce, atau pelacakan nomor resi."
+    "usage": "Optimasi sistem login, query pencarian produk e-commerce, atau pelacakan nomor resi.",
+    "codeWalkthrough": [
+      "`CREATE INDEX` membuat indeks untuk membantu pencarian berdasarkan kolom `email`.",
+      "Query ini meminta baris yang emailnya cocok dengan nilai di dalam kutip."
+    ]
   },
   {
     "category": "nosql",
@@ -495,7 +644,13 @@
       "Reference untuk log aktivitas atau relasi many-to-many",
       "Gunakan $lookup jika perlu menggabungkan dokumen antar koleksi"
     ],
-    "usage": "Merancang skema katalog e-commerce, profil pengguna, dan riwayat pesanan."
+    "usage": "Merancang skema katalog e-commerce, profil pengguna, dan riwayat pesanan.",
+    "codeWalkthrough": [
+      "Komentar pertama memperkenalkan cara menyimpan data yang berhubungan di dokumen yang sama.",
+      "Alamat disimpan langsung di dalam data Budi.",
+      "Komentar kedua memperkenalkan cara menghubungkan dokumen terpisah.",
+      "Pesanan menyimpan `userId` sebagai penghubung ke dokumen pengguna."
+    ]
   },
   {
     "category": "nosql",
@@ -509,7 +664,13 @@
       "Gunakan Sorted Set (ZSET) untuk sistem ranking dan antrean berbobot",
       "Pasang TTL (EXPIRE) agar memori otomatis bersih dari data kedaluwarsa"
     ],
-    "usage": "Papan skor game, rate limiting API, session store, dan cache respon database."
+    "usage": "Papan skor game, rate limiting API, session store, dan cache respon database.",
+    "codeWalkthrough": [
+      "Komentar menunjukkan contoh penggunaan sorted set untuk papan peringkat.",
+      "`ZADD` menambahkan anggota bernama `user_andi` dengan skor yang diberikan.",
+      "Perintah kedua menambah anggota lain ke papan yang sama.",
+      "`ZREVRANGE` meminta posisi 0 sampai 2 dari urutan skor tertinggi. `WITHSCORES` ikut menampilkan skornya."
+    ]
   },
   {
     "category": "nosql",
@@ -523,7 +684,13 @@
       "Buat TTL index pada field tanggal itu.",
       "Cek masa berlaku di aplikasi juga kalau datanya nggak boleh dipakai setelah tenggat."
     ],
-    "usage": "Sistem verifikasi kode SMS/Email, session login pengguna, dan cache keranjang tamu."
+    "usage": "Sistem verifikasi kode SMS/Email, session login pengguna, dan cache keranjang tamu.",
+    "codeWalkthrough": [
+      "Pilih koleksi `token_otp`, lalu mulai membuat indeks.",
+      "Gunakan `createdAt` sebagai field tanggal untuk indeks.",
+      "`expireAfterSeconds` menentukan jeda kedaluwarsa dalam detik.",
+      "Baris ini menutup pemanggilan `createIndex`."
+    ]
   },
   {
     "category": "excel",
@@ -538,7 +705,11 @@
       "Argumen 3: Kolom hasil yang ingin diambil",
       "Argumen 4: Teks jika tidak ditemukan (bebas error #N/A!)"
     ],
-    "usage": "Mencocokkan data invoice vendor, cek database barang gudang, atau rekap absensi."
+    "usage": "Mencocokkan data invoice vendor, cek database barang gudang, atau rekap absensi.",
+    "codeWalkthrough": [
+      "`XLOOKUP` mencari nilai A2 di kolom C, mengambil nama dari kolom A, dan punya pesan kalau ID-nya tidak ketemu.",
+      "Baris kedua adalah catatan cara membaca rumus. Masukkan rumus di baris pertama saja ke Excel."
+    ]
   },
   {
     "category": "excel",
@@ -552,7 +723,12 @@
       "Posisikan kursor di baris berikutnya, lalu tekan pintasan Ctrl + E",
       "Periksa sekilas beberapa baris jika ada pola teks yang anomali"
     ],
-    "usage": "Merapikan daftar nama pelanggan, mengekstrak nomor HP dari alamat, atau memisahkan tanggal lahir."
+    "usage": "Merapikan daftar nama pelanggan, mengekstrak nomor HP dari alamat, atau memisahkan tanggal lahir.",
+    "codeWalkthrough": [
+      "Kolom A berisi data awal yang ingin dirapikan.",
+      "Ketik satu contoh hasil di kolom B supaya Excel punya pola.",
+      "Di baris berikutnya, tekan Ctrl + E untuk meminta Excel melanjutkan pola."
+    ]
   },
   {
     "category": "excel",
@@ -566,7 +742,11 @@
       "Kriteria teks atau operator pembanding diapit tanda petik ganda (misal \">=100\")",
       "Kombinasikan dengan referensi sel agar formula dinamis (misal \">=\"&F1)"
     ],
-    "usage": "Membuat dashboard laporan keuangan bulanan, komisi sales, dan stok barang gudang."
+    "usage": "Membuat dashboard laporan keuangan bulanan, komisi sales, dan stok barang gudang.",
+    "codeWalkthrough": [
+      "`SUMIFS` menjumlahkan nominal di kolom D untuk baris yang memenuhi semua syarat setelahnya.",
+      "Catatan ini membantu mencocokkan setiap kolom dengan isi datanya."
+    ]
   },
   {
     "category": "ielts",
@@ -664,7 +844,12 @@
       "Pastikan perintah itu memang perlu akses tambahan.",
       "Kalau sudah yakin, pilih perintah yang mau kamu jalankan lagi."
     ],
-    "usage": "Pakai kalau kamu memang mau mengulang perintah di Bash dan sudah tahu perintah mana yang terakhir dijalankan."
+    "usage": "Pakai kalau kamu memang mau mengulang perintah di Bash dan sudah tahu perintah mana yang terakhir dijalankan.",
+    "codeWalkthrough": [
+      "Perintah ini mencoba memperbarui daftar paket.",
+      "Komentar menunjukkan bahwa percobaan tadi tidak punya izin yang diperlukan.",
+      "Di Bash, `!!` mengambil teks perintah terakhir. `sudo` meminta akses tambahan untuk menjalankannya."
+    ]
   },
   {
     "category": "linux",
@@ -678,7 +863,13 @@
       "Gunakan 755 (rwxr-xr-x) untuk folder atau script yang perlu dieksekusi",
       "Hindari chmod 777 di production karena membuka celah keamanan publik"
     ],
-    "usage": "Mengatur izin file upload dan bash script di server web VPS agar aman dari eksekusi liar."
+    "usage": "Mengatur izin file upload dan bash script di server web VPS agar aman dari eksekusi liar.",
+    "codeWalkthrough": [
+      "Pemilik diberi izin baca, tulis, dan menjalankan file. Nilainya dijumlahkan jadi 7.",
+      "Grup diberi izin baca dan menjalankan file. Jumlahnya jadi 5.",
+      "Pengguna lain mendapat izin yang sama dengan grup.",
+      "`chmod` menerapkan ketiga angka itu ke file `deploy.sh`."
+    ]
   },
   {
     "category": "linux",
@@ -692,7 +883,11 @@
       "Arahkan ke /dev/null jika script dijalankan via cron job tanpa spam email",
       "Ketik & di ujung perintah untuk menjalankan proses di latar belakang"
     ],
-    "usage": "Menulis cron jobs otomatis yang bersih tanpa mengotori disk atau terminal."
+    "usage": "Menulis cron jobs otomatis yang bersih tanpa mengotori disk atau terminal.",
+    "codeWalkthrough": [
+      "Komentar menjelaskan bahwa contoh ini mengalihkan keluaran biasa dan pesan error.",
+      "`>` mengarahkan keluaran biasa ke `/dev/null`. `2>&1` mengarahkan pesan error ke tempat yang sama."
+    ]
   },
   {
     "category": "git",
@@ -706,7 +901,12 @@
       "Cari hash commit atau indeks HEAD@{n} sebelum bencana terjadi",
       "Jalankan git checkout <hash> atau git reset --hard HEAD@{n}"
     ],
-    "usage": "Menyelamatkan kode penting tim yang tidak sengaja ter-reset atau terhapus saat rebase."
+    "usage": "Menyelamatkan kode penting tim yang tidak sengaja ter-reset atau terhapus saat rebase.",
+    "codeWalkthrough": [
+      "`HEAD~1` menunjuk ke commit sebelum commit saat ini. `--hard` juga mereset file yang dilacak.",
+      "`git reflog` memperlihatkan catatan posisi `HEAD` sebelumnya.",
+      "`HEAD@{1}` memilih posisi sebelumnya dari catatan itu. Cek dulu posisi yang ingin dikembalikan sebelum menjalankan reset."
+    ]
   },
   {
     "category": "git",
@@ -720,7 +920,13 @@
       "Gunakan git stash list untuk melihat daftar simpanan",
       "Ketik git stash pop untuk mengembalikan perubahan ke folder kerja"
     ],
-    "usage": "Pindah ke branch review tanpa harus membuat 'wip commit' yang mengotori riwayat git."
+    "usage": "Pindah ke branch review tanpa harus membuat 'wip commit' yang mengotori riwayat git.",
+    "codeWalkthrough": [
+      "Komentar menyebut bahwa file yang baru dibuat juga akan disertakan.",
+      "`stash -u` menyimpan perubahan yang sedang dikerjakan, termasuk file baru yang belum dilacak.",
+      "Komentar menyiapkan langkah untuk mengambil kembali pekerjaan tadi.",
+      "`stash pop` mencoba menerapkan isi stash dan menghapus entri itu jika penerapannya berhasil."
+    ]
   },
   {
     "category": "git",
@@ -734,7 +940,12 @@
       "Pindah ke branch tujuan dengan git checkout <target-branch>",
       "Jalankan git cherry-pick <commit-hash>"
     ],
-    "usage": "Menerapkan hotfix darurat ke branch production tanpa membawa fitur eksperimental yang belum siap."
+    "usage": "Menerapkan hotfix darurat ke branch production tanpa membawa fitur eksperimental yang belum siap.",
+    "codeWalkthrough": [
+      "Komentar memberitahu perubahan dan branch yang dipakai dalam contoh.",
+      "Pindah ke `main` supaya perubahan berikutnya diterapkan di sana.",
+      "`cherry-pick` menerapkan perubahan dari commit dengan ID tersebut."
+    ]
   },
   {
     "category": "cicd",
@@ -748,7 +959,12 @@
       "Kalau ceknya lulus, siapkan build yang mau dirilis.",
       "Coba deploy ke staging sebelum mengirimnya ke pengguna."
     ],
-    "usage": "Berguna kalau tim sering gabungin perubahan dan rilis aplikasi."
+    "usage": "Berguna kalau tim sering gabungin perubahan dan rilis aplikasi.",
+    "codeWalkthrough": [
+      "Baris ini mengenalkan gambaran alur CI/CD dalam bentuk komentar.",
+      "Push memulai pengecekan seperti tes atau linter.",
+      "Setelah pengecekan, alur ini menggambarkan proses build dan deploy."
+    ]
   },
   {
     "category": "cicd",
@@ -762,7 +978,14 @@
       "Kunci versi dependensi dengan file lock (package-lock.json / yarn.lock)",
       "Hindari meng-cache folder hasil build dinamis yang selalu berubah"
     ],
-    "usage": "Mempercepat feedback loop developer saat menunggu status check Pull Request di GitHub."
+    "usage": "Mempercepat feedback loop developer saat menunggu status check Pull Request di GitHub.",
+    "codeWalkthrough": [
+      "Beri nama langkah agar mudah ditemukan di log.",
+      "`uses` memilih action GitHub yang menyiapkan Node.",
+      "`with` membuka daftar opsi untuk action itu.",
+      "Pilih Node versi 20.",
+      "Aktifkan cache npm supaya paket unduhan bisa dipakai kembali."
+    ]
   },
   {
     "category": "cicd",
@@ -776,7 +999,13 @@
       "Pasang fail-fast: false jika ingin seluruh job tetap selesai meski ada 1 versi yang gagal",
       "Ideal untuk author library open-source yang mendukung banyak versi"
     ],
-    "usage": "Memastikan paket NPM atau software kamu berjalan mulus di Windows, Mac, dan Linux tanpa beli banyak laptop."
+    "usage": "Memastikan paket NPM atau software kamu berjalan mulus di Windows, Mac, dan Linux tanpa beli banyak laptop.",
+    "codeWalkthrough": [
+      "`strategy` membuka pengaturan cara menjalankan job.",
+      "`matrix` membuat kombinasi dari pilihan yang ada di bawahnya.",
+      "Baris ini menyediakan dua pilihan sistem operasi.",
+      "Baris terakhir menyediakan tiga versi Node untuk dikombinasikan dengan tiap sistem operasi."
+    ]
   },
   {
     "category": "docker",
@@ -790,7 +1019,16 @@
       "Siapkan tahap terpisah buat menjalankan aplikasi.",
       "Pakai COPY --from=builder buat menyalin hasil build."
     ],
-    "usage": "Mempercepat proses download image di server Kubernetes dan menghemat tagihan cloud storage registry."
+    "usage": "Mempercepat proses download image di server Kubernetes dan menghemat tagihan cloud storage registry.",
+    "codeWalkthrough": [
+      "Mulai tahap `builder` dengan image Node.",
+      "Jadikan `/app` folder kerja di tahap ini.",
+      "Salin isi folder proyek yang tersedia ke folder kerja.",
+      "Jalankan perintah build aplikasi.",
+      "Mulai tahap `runner` yang terpisah.",
+      "Salin hasil build dari tahap `builder` ke image akhir.",
+      "Tentukan perintah bawaan saat container dijalankan."
+    ]
   },
   {
     "category": "docker",
@@ -804,7 +1042,14 @@
       "Jalankan perintah instalasi dependensi sebelum menyalin seluruh kode sumber",
       "Gunakan file .dockerignore agar node_modules lokal tidak ikut ter-copy"
     ],
-    "usage": "Mengurangi waktu build Docker dari 3 menit menjadi hanya 3 detik saat iterasi kode harian."
+    "usage": "Mengurangi waktu build Docker dari 3 menit menjadi hanya 3 detik saat iterasi kode harian.",
+    "codeWalkthrough": [
+      "Komentar memperkenalkan cara mengurutkan langkah untuk membantu cache.",
+      "Salin manifest dan lockfile paket lebih dulu.",
+      "Pasang paket berdasarkan file yang baru disalin.",
+      "Salin kode aplikasi setelah pemasangan paket.",
+      "Jalankan build setelah kode tersedia."
+    ]
   },
   {
     "category": "docker",
@@ -818,7 +1063,11 @@
       "Kalau yang mau dibersihkan itu cache build, pilih docker builder prune.",
       "Baca pesan konfirmasinya sebelum lanjut."
     ],
-    "usage": "Berguna saat kamu lagi beresin ruang penyimpanan di laptop pengembangan."
+    "usage": "Berguna saat kamu lagi beresin ruang penyimpanan di laptop pengembangan.",
+    "codeWalkthrough": [
+      "Cek berapa banyak ruang yang dipakai oleh Docker.",
+      "Minta Docker membersihkan cache build yang bisa dibuang setelah kamu mengonfirmasi."
+    ]
   },
   {
     "category": "tailwind",
@@ -832,7 +1081,12 @@
       "Gunakan garis bawah _ sebagai pengganti spasi di dalam kurung siku",
       "Kombinasikan dengan opacity modifier seperti bg-brand/80"
     ],
-    "usage": "Mengimplementasikan desain Figma pixel-perfect tanpa mengotori berkas CSS global."
+    "usage": "Mengimplementasikan desain Figma pixel-perfect tanpa mengotori berkas CSS global.",
+    "codeWalkthrough": [
+      "Class dalam kurung siku mengisi nilai khusus, seperti posisi `top`, lebar kolom, warna, dan blur.",
+      "Tulisan ini isi elemen yang akan terlihat.",
+      "Tag penutup mengakhiri elemen `div`."
+    ]
   },
   {
     "category": "tailwind",
@@ -846,7 +1100,13 @@
       "Gunakan modifier group-hover: atau group-focus: pada elemen anak yang ingin bereaksi",
       "Gunakan modifier peer pada elemen input/checkbox untuk styling elemen saudara (sibling)"
     ],
-    "usage": "Membuat micro-interactions, tooltip, dan efek kartu interaktif yang sangat responsif."
+    "usage": "Membuat micro-interactions, tooltip, dan efek kartu interaktif yang sangat responsif.",
+    "codeWalkthrough": [
+      "`group` menandai induk yang kondisi hover-nya bisa dipakai oleh elemen di dalamnya.",
+      "Judul berubah warna ketika induknya sedang di-hover.",
+      "Panah awalnya transparan. Class `group-hover` membuatnya terlihat saat induk di-hover.",
+      "Tag penutup mengakhiri kartu."
+    ]
   },
   {
     "category": "tailwind",
@@ -860,7 +1120,14 @@
       "Batasi @apply hanya untuk style global dasar elemen HTML di index.css (seperti tag body atau heading)",
       "Pertahankan class utility di markup agar mudah dibaca sekilas oleh tim"
     ],
-    "usage": "Menjaga arsitektur frontend tetap bersih, modular, dan meminimalisir ukuran file CSS production."
+    "usage": "Menjaga arsitektur frontend tetap bersih, modular, dan meminimalisir ukuran file CSS production.",
+    "codeWalkthrough": [
+      "Komentar menandai contoh penggunaan `@apply` yang ingin dibahas.",
+      "Selector `.btn-primary` mulai mendefinisikan satu class tombol.",
+      "`@apply` memasukkan kumpulan utility class Tailwind ke class tersebut.",
+      "Kurung kurawal menutup aturan CSS.",
+      "Komentar terakhir menyarankan komponen yang bisa dipakai ulang sebagai opsi penataan."
+    ]
   },
   {
     "category": "publicspeaking",
@@ -986,7 +1253,11 @@
       "Pakai ?? sebelum nilai bawaan.",
       "Uji dengan 0, null, dan undefined."
     ],
-    "usage": "Memberi nilai bawaan untuk jumlah stok tanpa mengubah stok 0."
+    "usage": "Memberi nilai bawaan untuk jumlah stok tanpa mengubah stok 0.",
+    "codeWalkthrough": [
+      "`??` mempertahankan 0 karena nilainya ada.",
+      "Nilai `null` membuat `??` memilih angka setelahnya."
+    ]
   },
   {
     "category": "javascript",
@@ -1000,7 +1271,12 @@
       "Tambah elemen dengan push.",
       "Bandingkan dengan mencoba menetapkan array baru ke variabel itu."
     ],
-    "usage": "Mengelola daftar lokal tanpa mengizinkan variabelnya ditetapkan ulang."
+    "usage": "Mengelola daftar lokal tanpa mengizinkan variabelnya ditetapkan ulang.",
+    "codeWalkthrough": [
+      "`const` menetapkan nama `buah` ke satu array.",
+      "`push` menambahkan pir ke dalam array yang sama.",
+      "`join` menyatukan isi array dengan koma dan spasi sebelum `console.log` menampilkannya."
+    ]
   },
   {
     "category": "javascript",
@@ -1014,7 +1290,12 @@
       "Kembalikan hasil itu dari fungsi map.",
       "Simpan array hasil jika akan dipakai lagi."
     ],
-    "usage": "Menyiapkan daftar label atau tampilan harga dari data asli."
+    "usage": "Menyiapkan daftar label atau tampilan harga dari data asli.",
+    "codeWalkthrough": [
+      "Buat daftar berisi dua harga.",
+      "`map` membuat array baru dengan mengalikan setiap harga dengan dua. `join` merapikan tampilannya.",
+      "Baris terakhir membaca daftar awal untuk melihat apakah isinya masih sama."
+    ]
   },
   {
     "category": "htmlcss",
@@ -1028,7 +1309,10 @@
       "Tambahkan margin-inline.",
       "Uji dalam arah teks yang digunakan halaman."
     ],
-    "usage": "Membuat komponen yang dipakai di beberapa bahasa."
+    "usage": "Membuat komponen yang dipakai di beberapa bahasa.",
+    "codeWalkthrough": [
+      "Selector `.kartu` memilih elemen dengan class kartu. `margin-inline` memberi jarak di kedua sisi sesuai arah tulisan."
+    ]
   },
   {
     "category": "htmlcss",
@@ -1042,7 +1326,10 @@
       "Beri teks yang menjelaskan tindakannya.",
       "Uji fokus dan aktivasi tanpa mouse."
     ],
-    "usage": "Membuat tombol tampilan jawaban yang mudah diakses."
+    "usage": "Membuat tombol tampilan jawaban yang mudah diakses.",
+    "codeWalkthrough": [
+      "Tag `button` membuat tombol yang bisa difokuskan dengan keyboard. `type=\"button\"` memilih perilaku tombol biasa."
+    ]
   },
   {
     "category": "htmlcss",
@@ -1056,7 +1343,13 @@
       "Tambahkan gap sesuai jarak yang diinginkan.",
       "Gunakan padding jika tepi kontainer juga perlu ruang."
     ],
-    "usage": "Meratakan jarak tombol dalam satu baris."
+    "usage": "Meratakan jarak tombol dalam satu baris.",
+    "codeWalkthrough": [
+      "Selector `.baris` memilih elemen yang memakai class baris.",
+      "`display: flex` membuat elemen anak mengikuti tata letak flex.",
+      "`gap` memberi jarak 12 piksel di antara elemen anak.",
+      "Kurung kurawal ini menutup aturan CSS."
+    ]
   },
   {
     "category": "dsa",
@@ -1070,7 +1363,13 @@
       "Bandingkan target dengan elemen tengah.",
       "Sesuaikan batas pencarian sampai target ketemu atau rentang habis."
     ],
-    "usage": "Coba waktu mau cari angka di daftar yang sudah diurutkan."
+    "usage": "Coba waktu mau cari angka di daftar yang sudah diurutkan.",
+    "codeWalkthrough": [
+      "Mulai dengan daftar angka yang sudah urut.",
+      "Target adalah angka yang ingin dicari.",
+      "Karena target lebih besar dari angka tengah, separuh kiri bisa dilewati.",
+      "Periksa angka tengah berikutnya di bagian kanan."
+    ]
   },
   {
     "category": "dsa",
@@ -1084,7 +1383,12 @@
       "Ambil tugas dari depan.",
       "Periksa apakah antrean kosong sebelum mengambil item."
     ],
-    "usage": "Menjalankan tugas cetak sesuai urutan permintaan."
+    "usage": "Menjalankan tugas cetak sesuai urutan permintaan.",
+    "codeWalkthrough": [
+      "A masuk duluan dan menempati posisi paling depan.",
+      "B ikut masuk di belakang A.",
+      "Saat mengeluarkan item, ambil dari posisi paling depan."
+    ]
   },
   {
     "category": "dsa",
@@ -1098,7 +1402,12 @@
       "Ambil aksi terbaru dengan pop.",
       "Tangani stack kosong saat riwayat habis."
     ],
-    "usage": "Menyimpan riwayat untuk fitur undo."
+    "usage": "Menyimpan riwayat untuk fitur undo.",
+    "codeWalkthrough": [
+      "`push` menaruh aksi pertama di puncak tumpukan.",
+      "Aksi berikutnya ditaruh di atas aksi pertama.",
+      "`pop` mengambil item yang sekarang ada di puncak."
+    ]
   },
   {
     "category": "networking",
@@ -1112,7 +1421,12 @@
       "Kirim nilai itu lewat If-None-Match saat validasi ulang.",
       "Cek status 304 dan gunakan isi yang sudah disimpan."
     ],
-    "usage": "Mengurangi unduhan ulang berkas yang jarang berubah."
+    "usage": "Mengurangi unduhan ulang berkas yang jarang berubah.",
+    "codeWalkthrough": [
+      "Browser meminta file logo dari server.",
+      "Browser mengirim penanda versi logo yang sudah pernah disimpan.",
+      "Status `304` memberi tahu browser bahwa salinannya masih bisa dipakai."
+    ]
   },
   {
     "category": "networking",
@@ -1126,7 +1440,12 @@
       "Cari record A atau AAAA.",
       "Gunakan alamat yang dikembalikan untuk koneksi."
     ],
-    "usage": "Memahami tahap yang terjadi sebelum browser mengambil halaman web."
+    "usage": "Memahami tahap yang terjadi sebelum browser mengambil halaman web.",
+    "codeWalkthrough": [
+      "Mulai dari nama host yang ingin dibuka.",
+      "Pencarian DNS meminta alamat untuk nama tersebut.",
+      "Alamat yang didapat bisa dipakai ketika membuka koneksi."
+    ]
   },
   {
     "category": "networking",
@@ -1140,7 +1459,12 @@
       "Periksa Content-Type pada respons.",
       "Gunakan parser yang sesuai dengan tipe respons."
     ],
-    "usage": "Meminta versi JSON dari layanan yang menyediakan beberapa format."
+    "usage": "Meminta versi JSON dari layanan yang menyediakan beberapa format.",
+    "codeWalkthrough": [
+      "`GET` meminta data dari alamat `/laporan`.",
+      "`Host` memberitahu server nama situs yang dituju.",
+      "`Accept` menyebut format yang bisa diterima klien, yaitu JSON."
+    ]
   },
   {
     "category": "restapi",
@@ -1154,7 +1478,12 @@
       "Kirim 201 setelah berhasil menyimpan.",
       "Sertakan Location jika URL resource diketahui."
     ],
-    "usage": "Membuka catatan yang baru dibuat setelah formulir disimpan."
+    "usage": "Membuka catatan yang baru dibuat setelah formulir disimpan.",
+    "codeWalkthrough": [
+      "`POST` mengirim permintaan membuat catatan baru ke `/catatan`.",
+      "`Content-Type` memberi tahu server bahwa isi permintaannya berbentuk JSON.",
+      "JSON ini membawa judul catatan yang mau dibuat."
+    ]
   },
   {
     "category": "restapi",
@@ -1168,7 +1497,12 @@
       "Kirim field yang ingin diubah sesuai formatnya.",
       "Ambil ulang resource untuk memeriksa hasil."
     ],
-    "usage": "Mengganti judul catatan tanpa mengirim ulang isinya."
+    "usage": "Mengganti judul catatan tanpa mengirim ulang isinya.",
+    "codeWalkthrough": [
+      "`PATCH` meminta perubahan pada catatan nomor 42.",
+      "Tipe `merge-patch+json` menentukan cara server menerapkan perubahan.",
+      "Isi JSON hanya menyebut `judul`, karena cuma field itu yang mau diganti."
+    ]
   },
   {
     "category": "restapi",
@@ -1182,7 +1516,11 @@
       "Kirim 204 tanpa body setelah berhasil.",
       "Di klien, periksa status sebelum membaca JSON."
     ],
-    "usage": "Menghapus item dari daftar setelah server mengonfirmasi tindakan."
+    "usage": "Menghapus item dari daftar setelah server mengonfirmasi tindakan.",
+    "codeWalkthrough": [
+      "`DELETE` meminta server menghapus catatan nomor 42.",
+      "`204` berarti permintaan berhasil dan respons tidak membawa isi."
+    ]
   },
   {
     "category": "testing",
@@ -1196,7 +1534,14 @@
       "Uji satu nilai di bawah dan tepat di batas.",
       "Tambah satu nilai di atas jika perlu."
     ],
-    "usage": "Menguji syarat diskon, batas kapasitas, atau kelulusan."
+    "usage": "Menguji syarat diskon, batas kapasitas, atau kelulusan.",
+    "codeWalkthrough": [
+      "`test` memberi nama pada skenario yang mau diuji.",
+      "Fungsi ini menganggap nilai 70 ke atas lulus.",
+      "Pemeriksaan pertama mencoba angka tepat di bawah batas kelulusan.",
+      "Pemeriksaan berikutnya mencoba angka tepat di batas.",
+      "Baris terakhir menutup fungsi tes dan pemanggilan `test`."
+    ]
   },
   {
     "category": "testing",
@@ -1210,7 +1555,12 @@
       "Sebutkan hasil yang diharapkan.",
       "Baca nama tes seolah sedang membaca laporan gagal."
     ],
-    "usage": "Mempercepat diagnosis ketika satu dari banyak tes gagal."
+    "usage": "Mempercepat diagnosis ketika satu dari banyak tes gagal.",
+    "codeWalkthrough": [
+      "Nama tes menyebut apa yang mau dibuktikan.",
+      "`trim()` menghapus spasi di tepi. `toBe` membandingkan hasilnya dengan teks yang diharapkan.",
+      "Baris terakhir menutup isi tes."
+    ]
   },
   {
     "category": "testing",
@@ -1224,7 +1574,13 @@
       "Kirim waktu layanan ke fungsi saat aplikasi berjalan.",
       "Kirim nilai tetap saat menguji."
     ],
-    "usage": "Menguji masa berlaku undangan, pengingat, atau penawaran."
+    "usage": "Menguji masa berlaku undangan, pengingat, atau penawaran.",
+    "codeWalkthrough": [
+      "Fungsi menerima waktu sebagai angka masukan lalu membandingkannya dengan batas.",
+      "Nama tes menandai skenario ketika waktunya masih sebelum batas.",
+      "Dengan waktu 99 dan batas 100, tes memeriksa bahwa nilainya belum kedaluwarsa.",
+      "Baris ini menutup fungsi tes."
+    ]
   },
   {
     "category": "interview",
@@ -1377,7 +1733,12 @@
     "howTo": [
       "Ganti Halo! dengan sapaanmu sendiri."
     ],
-    "usage": "Pakai waktu mau lihat programmu sudah berjalan."
+    "usage": "Pakai waktu mau lihat programmu sudah berjalan.",
+    "codeWalkthrough": [
+      "`fn main` menandai fungsi pertama yang dijalankan.",
+      "`println!` menampilkan teks lalu pindah ke baris baru.",
+      "Kurung kurawal menutup fungsi `main`."
+    ]
   },
   {
     "category": "rust",
@@ -1390,7 +1751,13 @@
     "howTo": [
       "Ganti angka 5000 jadi 6000."
     ],
-    "usage": "Berguna kalau kamu mau menyimpan angka sebelum memakainya."
+    "usage": "Berguna kalau kamu mau menyimpan angka sebelum memakainya.",
+    "codeWalkthrough": [
+      "Rust mulai menjalankan instruksi dari `main`.",
+      "`let` memberi nama `harga` ke angka yang disimpan.",
+      "`{}` menyiapkan tempat untuk nilai `harga` ketika teks ditampilkan.",
+      "Kurung kurawal menutup fungsi."
+    ]
   },
   {
     "category": "rust",
@@ -1403,7 +1770,14 @@
     "howTo": [
       "Ganti 1 menjadi 2 di baris penjumlahan."
     ],
-    "usage": "Pakai buat jumlah yang bisa berubah, seperti stok."
+    "usage": "Pakai buat jumlah yang bisa berubah, seperti stok.",
+    "codeWalkthrough": [
+      "Program mulai dari fungsi `main`.",
+      "`let mut` membuat `stok` bisa diganti setelah diberi nilai awal.",
+      "`+=` menambahkan satu ke nilai stok yang sedang tersimpan.",
+      "`println!` membaca nilai stok saat ini dan menampilkannya.",
+      "Kurung kurawal menutup fungsi."
+    ]
   },
   {
     "category": "rust",
@@ -1416,7 +1790,16 @@
     "howTo": [
       "Ubah angka 5 jadi 2."
     ],
-    "usage": "Pakai saat program perlu memilih satu dari dua tindakan."
+    "usage": "Pakai saat program perlu memilih satu dari dua tindakan.",
+    "codeWalkthrough": [
+      "`main` adalah titik awal program.",
+      "`if` memeriksa apakah angka pertama lebih besar dari angka kedua.",
+      "Teks ini hanya ditampilkan kalau syaratnya benar.",
+      "Kurung pertama menutup bagian `if`, lalu `else` membuka pilihan lain.",
+      "Teks ini jalan kalau syarat pertama salah.",
+      "Kurung ini menutup bagian `else`.",
+      "Kurung terakhir menutup fungsi `main`."
+    ]
   },
   {
     "category": "rust",
@@ -1429,7 +1812,14 @@
     "howTo": [
       "Coba ganti angka 3 di rentang jadi 2."
     ],
-    "usage": "Pakai saat kamu mau mengulang suatu langkah beberapa kali."
+    "usage": "Pakai saat kamu mau mengulang suatu langkah beberapa kali.",
+    "codeWalkthrough": [
+      "Mulai dari fungsi `main`.",
+      "`for` mengambil satu angka tiap giliran. `..=` membuat batas akhir ikut dihitung.",
+      "`println!` menampilkan angka yang sedang diambil.",
+      "Kurung ini menutup bagian yang diulang.",
+      "Kurung terakhir menutup `main`."
+    ]
   },
   {
     "category": "rust",
@@ -1442,7 +1832,15 @@
     "howTo": [
       "Ganti angka yang dikirim dari 4 jadi 8."
     ],
-    "usage": "Pakai saat hitungan yang sama perlu dipakai lagi."
+    "usage": "Pakai saat hitungan yang sama perlu dipakai lagi.",
+    "codeWalkthrough": [
+      "Fungsi menerima satu angka bertipe `i32` dan mengembalikan angka dengan tipe yang sama.",
+      "Ekspresi terakhir tanpa titik koma menjadi nilai yang dikembalikan.",
+      "Kurung ini menutup fungsi `tambah_satu`.",
+      "`main` adalah bagian yang Rust jalankan pertama kali.",
+      "Panggil `tambah_satu` dengan angka 4, lalu tampilkan nilai yang dikembalikannya.",
+      "Kurung terakhir menutup `main`."
+    ]
   },
   {
     "category": "llm",
@@ -1534,5 +1932,109 @@
       "Tambahkan satu pertanyaan yang jawabannya tidak tersedia di panduan."
     ],
     "usage": "Pakai sebelum mengandalkan asisten untuk menjawab dari dokumen."
+  },
+  {
+    "category": "everydayenglish",
+    "title": "Minta orang ngulang",
+    "body": "Kamu nggak nangkep kalimat yang barusan diucapkan temanmu.",
+    "example": "Could you say that again?",
+    "exampleFormat": "text",
+    "result": "Boleh ulangi tadi?",
+    "why": "Pakai could you saat mau meminta sesuatu dengan sopan.",
+    "howTo": [
+      "Coba ucapkan kalimatnya sekali seperti lagi ngobrol."
+    ],
+    "usage": "Pakai saat ucapan orang lain kurang terdengar."
+  },
+  {
+    "category": "everydayenglish",
+    "title": "Minta orang bicara lebih pelan",
+    "body": "Orang yang kamu ajak ngobrol bicara agak cepat dan kamu susah ngikutinnya.",
+    "example": "Could you speak a little more slowly?",
+    "exampleFormat": "text",
+    "result": "Bisa bicara sedikit lebih pelan?",
+    "why": "A little artinya sedikit. Frasa ini bikin permintaanmu terasa ringan.",
+    "howTo": [
+      "Coba ucapkan kalimatnya dengan tempo yang nyaman."
+    ],
+    "usage": "Pakai saat kamu masih perlu waktu untuk menangkap kata-katanya."
+  },
+  {
+    "category": "everydayenglish",
+    "title": "Bilang kalau kamu belum paham",
+    "body": "Seorang teman menjelaskan aturan permainan dan ada bagian yang belum kamu pahami.",
+    "example": "I’m not sure I understand this part.",
+    "exampleFormat": "text",
+    "result": "Aku belum yakin paham bagian ini.",
+    "why": "This part membantu menunjukkan bagian yang ingin kamu bahas lagi.",
+    "howTo": [
+      "Coba bayangkan kamu menunjuk bagian yang belum kamu pahami saat mengucapkannya."
+    ],
+    "usage": "Pakai saat kamu mau memberi tahu bagian mana yang masih bikin bingung."
+  },
+  {
+    "category": "everydayenglish",
+    "title": "Kenalan saat baru ketemu",
+    "body": "Kamu baru ketemu teman sekelas sebelum pelajaran mulai.",
+    "example": "Hi, I’m Rani.",
+    "exampleFormat": "text",
+    "result": "Hai, aku Rani.",
+    "why": "Kalimat ini cukup buat membuka obrolan. Kamu bisa langsung pakai namamu sendiri.",
+    "howTo": [
+      "Ganti Rani dengan namamu."
+    ],
+    "usage": "Pakai buat kenalan di kelas atau kegiatan santai."
+  },
+  {
+    "category": "everydayenglish",
+    "title": "Minta bantuan buka botol",
+    "body": "Tutup botolmu susah dibuka dan ada teman duduk di sebelahmu.",
+    "example": "Could you help me open this bottle?",
+    "exampleFormat": "text",
+    "result": "Boleh bantu aku buka botol ini?",
+    "why": "Help me open langsung menyebut bantuan yang kamu butuhkan.",
+    "howTo": [
+      "Coba ucapkan sambil membayangkan kamu menunjukkan botolnya."
+    ],
+    "usage": "Pakai saat kamu butuh bantuan membuka botol."
+  },
+  {
+    "category": "everydayenglish",
+    "title": "Minta waktu sebentar buat mikir",
+    "body": "Seseorang bertanya pendapatmu dan kamu mau mikir dulu sebelum menjawab.",
+    "example": "Can I think about it for a moment?",
+    "exampleFormat": "text",
+    "result": "Boleh aku pikirkan sebentar?",
+    "why": "For a moment artinya sebentar. Kamu bisa pakai kalimat ini buat mengambil jeda sebelum menjawab.",
+    "howTo": [
+      "Ucapkan kalimatnya, lalu coba berhenti sejenak."
+    ],
+    "usage": "Pakai kalau kamu butuh jeda sebelum menjawab pertanyaan."
+  },
+  {
+    "category": "everydayenglish",
+    "title": "Tanya apakah kursinya kosong",
+    "body": "Kamu melihat kursi di sebelah orang lain dan ingin tahu apakah sudah ada yang pakai.",
+    "example": "Is this seat taken?",
+    "exampleFormat": "text",
+    "result": "Kursi ini sudah ada yang pakai?",
+    "why": "Taken di sini berarti kursinya sudah dipakai atau disimpan buat orang lain.",
+    "howTo": [
+      "Coba ucapkan sambil membayangkan kamu menunjuk kursinya."
+    ],
+    "usage": "Pakai sebelum duduk di kursi yang belum jelas kosong atau tidak."
+  },
+  {
+    "category": "everydayenglish",
+    "title": "Pesan teh di kafe",
+    "body": "Kamu lagi di depan kasir dan mau pesan satu teh hangat.",
+    "example": "I’d like a hot tea, please.",
+    "exampleFormat": "text",
+    "result": "Saya mau pesan satu teh hangat.",
+    "why": "I’d like adalah cara yang wajar buat menyebut pesanan. Please bikin permintaannya terdengar sopan.",
+    "howTo": [
+      "Coba ucapkan kalimatnya sekali seperti lagi pesan di kasir."
+    ],
+    "usage": "Pakai saat mau pesan teh hangat di kafe."
   }
 ]
