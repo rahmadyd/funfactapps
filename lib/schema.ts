@@ -20,6 +20,7 @@ export const CATEGORIES = [
   "tailwind",
   "publicspeaking",
   "confidence",
+  "interview",
   // Fase 1 — Software Engineering
   "javascript",
   "htmlcss",

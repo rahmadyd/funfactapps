@@ -371,6 +371,18 @@ export const confidenceSubtopics = [
   "Melanjutkan satu aksi kecil saat orang lain belum menanggapi"
 ];
 
+export const interviewSubtopics = [
+  "Perkenalan di awal interview kerja dengan satu pengalaman yang relevan",
+  "Menjelaskan ketertarikan pada posisi dengan contoh konkret",
+  "Menjawab jika belum punya pengalaman kerja formal",
+  "Meminta waktu sebentar untuk berpikir saat blank",
+  "Meminta pewawancara mengulang atau memperjelas pertanyaan",
+  "Mengakui belum pernah memakai suatu alat dan menjelaskan cara kamu belajar",
+  "Bercerita tentang kesalahan dengan konteks, tindakan, dan hasil",
+  "Menjelaskan perbedaan pendapat tanpa menyalahkan orang lain",
+  "Bertanya balik tentang pekerjaan sehari-hari atau tahap berikutnya",
+];
+
 export function pickCategory(requestedCategory: string): Category {
   if (requestedCategory === "mixed") {
     return CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
@@ -418,6 +430,8 @@ export function getRandomSubtopic(category: Category): string {
       return publicspeakingSubtopics[Math.floor(Math.random() * publicspeakingSubtopics.length)];
     case "confidence":
       return confidenceSubtopics[Math.floor(Math.random() * confidenceSubtopics.length)];
+    case "interview":
+      return interviewSubtopics[Math.floor(Math.random() * interviewSubtopics.length)];
     case "javascript":
       return javascriptSubtopics[Math.floor(Math.random() * javascriptSubtopics.length)];
     case "htmlcss":
@@ -491,6 +505,7 @@ Skema JSON:
     tailwind: "Fokus pada penerapan utility, modifier, breakpoint, atau konfigurasi Tailwind. Beri markup atau konfigurasi yang diperlukan dan jelaskan efek pada kondisi tertentu. Sebut versi yang digunakan bila sintaks atau konfigurasi bergantung pada versi.",
     publicspeaking: "Pusatkan kartu pada hal yang bisa didengar audiens, seperti urutan pesan, jeda, atau cara menjawab. Beri satu situasi serta kalimat yang wajar diucapkan atau latihan singkat. Untuk membandingkan dua cara bicara, gunakan penanda ❌ Hindari: dan ✔ Coba bilang:. Result menyebut perbedaan yang bisa diamati, misalnya poin utama disebut lebih awal. Jangan menjamin reaksi orang lain.",
     confidence: "Pusatkan kartu pada latihan perilaku yang dilakukan dan diamati sendiri. Beri satu latihan ringan dengan patokan sederhana, misalnya berapa percobaan dilakukan atau apa yang terasa lebih mudah setelahnya. Jelaskan kegunaan latihan tanpa mengarang mekanisme biologis, menjanjikan efek instan, atau menyamakan keberhasilan dengan persetujuan orang lain.",
+    interview: "Latih satu momen interview kerja pertama. Pakai exampleFormat text. Di example, beri konteks satu baris dan satu pertanyaan yang wajar dari pewawancara. Di result, tulis satu contoh jawaban pendek yang bisa langsung diucapkan dalam bahasa Indonesia yang sopan dan natural, pakai saya. Kalau subtopiknya blank atau pertanyaan kurang jelas, beri kalimat untuk minta jeda atau klarifikasi. Pakai contoh dari kuliah, proyek pribadi, magang, atau kegiatan lain kalau relevan. Di why, jelaskan satu alasan jawaban itu mudah diikuti. Di howTo, beri dua langkah kecil, misalnya baca jawabannya dulu lalu coba satu kalimat dengan pengalaman sendiri. Tekankan jawaban yang jujur. Jangan menilai performa, mewajibkan hafalan atau timer, menjanjikan kelulusan, atau menambahkan kutipan.",
     javascript: "Fokus pada perilaku bahasa JavaScript atau sistem tipe TypeScript. Beri kode dan keluaran yang cocok. Untuk pemeriksaan tipe, sebut hasil kompilasi atau diagnosis dan bedakan dari perilaku runtime. Jadikan fitur bahasa sebagai fokus, bukan framework atau API khusus Node.js.",
     htmlcss: "Fokus pada HTML dan CSS standar, termasuk semantik, aksesibilitas, dan layout. Beri markup atau CSS secukupnya beserta keadaan yang diuji, misalnya lebar viewport atau fokus keyboard. Result menjelaskan efek di browser.",
     dsa: "Fokus pada operasi struktur data atau langkah algoritma. Beri masukan kecil dan pseudocode atau simulasi singkat, lalu tunjukkan keluaran atau urutan langkah. Jika menyebut kompleksitas, jelaskan asumsi dan kasusnya.",

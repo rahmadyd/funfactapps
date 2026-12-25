@@ -1128,5 +1128,131 @@
       "Kirim nilai tetap saat menguji."
     ],
     "usage": "Menguji masa berlaku undangan, pengingat, atau penawaran."
+  },
+  {
+    "category": "interview",
+    "title": "Kalau diminta “Ceritain tentang diri kamu”, mulai dari mana?",
+    "body": "Cukup mulai dari kegiatanmu sekarang dan satu pengalaman yang nyambung ke posisi ini.",
+    "example": "Di awal interview, pewawancara bertanya, “Boleh ceritakan sedikit tentang diri kamu?”",
+    "exampleFormat": "text",
+    "result": "“Saya baru lulus dan sering bantu mengurus data di organisasi kampus. Salah satu tugas saya merapikan daftar peserta di Excel. Saya tertarik melanjutkan pengalaman itu di posisi admin ini.”",
+    "why": "Jawaban ini memberi gambaran singkat tentang siapa kamu, apa yang pernah kamu kerjakan, dan kenapa itu nyambung ke posisi yang kamu lamar.",
+    "howTo": [
+      "Baca jawabannya dulu dan pilih satu pengalamanmu sendiri.",
+      "Kalau siap, coba ucapkan kalimat pertamanya dengan versimu."
+    ],
+    "usage": "Pakai saat pewawancara minta kamu kenalan di awal."
+  },
+  {
+    "category": "interview",
+    "title": "Kenapa kamu tertarik sama posisi ini?",
+    "body": "Ambil satu bagian dari lowongannya yang memang menarik buat kamu. Hubungkan dengan hal yang pernah kamu coba.",
+    "example": "Pewawancara bertanya, “Apa yang bikin kamu tertarik dengan posisi ini?”",
+    "exampleFormat": "text",
+    "result": "“Saya tertarik dengan bagian rekap data. Waktu mengurus kegiatan kampus, saya suka merapikan data pendaftaran supaya tim gampang melihat siapa yang sudah konfirmasi.”",
+    "why": "Kamu menyebut bagian pekerjaan yang jelas dan memberi contoh kenapa pekerjaan itu menarik buatmu.",
+    "howTo": [
+      "Pilih satu tugas dari deskripsi lowongan.",
+      "Coba sambung dengan satu pengalaman atau kegiatan yang benar-benar pernah kamu lakukan."
+    ],
+    "usage": "Pakai saat ditanya alasan melamar."
+  },
+  {
+    "category": "interview",
+    "title": "Belum pernah kerja formal? Cerita dari pengalaman yang kamu punya",
+    "body": "Kalau belum pernah kerja, kamu bisa pakai contoh dari tugas kelompok, proyek pribadi, atau kegiatan yang pernah kamu bantu.",
+    "example": "Pewawancara bertanya, “Pernah punya tanggung jawab mengatur jadwal atau pekerjaan tim?”",
+    "exampleFormat": "text",
+    "result": "“Belum di pekerjaan formal. Di tugas kelompok, saya pernah bikin jadwal pengumpulan bagian tiap anggota dan mengingatkan tim sebelum tenggat.”",
+    "why": "Contoh ini menunjukkan apa yang kamu lakukan meski pengalamannya datang dari luar pekerjaan formal.",
+    "howTo": [
+      "Pilih satu kegiatan yang memang pernah kamu jalani.",
+      "Sebut satu bagian yang kamu kerjakan sendiri."
+    ],
+    "usage": "Pakai saat diminta contoh pengalaman yang nyambung ke posisi pertama kamu."
+  },
+  {
+    "category": "interview",
+    "title": "Kalau mendadak blank, kamu bisa minta waktu sebentar",
+    "body": "Kamu boleh ambil jeda untuk memilih contoh. Siapkan satu kalimat yang gampang kamu ingat.",
+    "example": "Pewawancara bertanya, “Bisa ceritakan saat kamu menyelesaikan tugas dengan tenggat yang mepet?” Kamu belum langsung ingat contohnya.",
+    "exampleFormat": "text",
+    "result": "“Boleh saya pikir sebentar? Saya mau pilih contoh yang paling pas.”",
+    "why": "Dengan bilang begitu, pewawancara tahu kamu sedang berpikir, dan kamu punya ruang buat mencari satu contoh.",
+    "howTo": [
+      "Baca kalimatnya sekali. Pilih kata yang terasa nyaman buatmu.",
+      "Kalau mau latihan, ucapkan kalimat itu lalu berhenti sebentar."
+    ],
+    "usage": "Pakai saat kamu butuh waktu sebelum mulai menjawab."
+  },
+  {
+    "category": "interview",
+    "title": "Pertanyaannya kurang jelas? Coba minta contoh atau konteks",
+    "body": "Kalau pertanyaannya luas, coba sebut bagian yang mau kamu pastikan. Pertanyaan baliknya cukup satu kalimat.",
+    "example": "Pewawancara bertanya, “Gimana biasanya kamu menangani masalah yang mendadak?” Kamu belum tahu mereka mau dengar contoh soal waktu atau kerja tim.",
+    "exampleFormat": "text",
+    "result": "“Biar saya jawab dengan contoh yang pas, maksudnya kendala soal tenggat waktu atau kendala saat kerja bareng tim?”",
+    "why": "Pilihan yang jelas membantu pewawancara mempersempit pertanyaannya dan memudahkan kamu memilih contoh.",
+    "howTo": [
+      "Cari bagian pertanyaan yang masih belum jelas.",
+      "Coba buka dengan “Biar saya jawab dengan contoh yang pas…”"
+    ],
+    "usage": "Pakai kalau ada beberapa cara untuk memahami pertanyaan yang sama."
+  },
+  {
+    "category": "interview",
+    "title": "Kalau belum pernah pakai alat yang disebut interviewer",
+    "body": "Sebut apa yang belum pernah kamu pakai. Kalau ada pengalaman yang mirip, ceritakan apa yang sudah bisa kamu lakukan.",
+    "example": "Pewawancara bertanya, “Sudah pernah pakai software pencatatan stok?”",
+    "exampleFormat": "text",
+    "result": "“Untuk software stok, saya belum pernah. Saya pernah bikin catatan barang masuk dan keluar di Excel. Kalau ada alur yang dipakai tim, saya bisa mulai dengan mempelajari cara input dan cek datanya.”",
+    "why": "Kamu menunjukkan pengalaman yang memang kamu punya dan cara kamu akan mulai belajar alat yang baru.",
+    "howTo": [
+      "Tulis satu alat yang belum kamu kuasai.",
+      "Cari satu kegiatan mirip yang pernah kamu kerjakan, lalu coba sambungkan dalam satu kalimat."
+    ],
+    "usage": "Pakai kalau pewawancara menanyakan alat atau proses yang belum pernah kamu coba."
+  },
+  {
+    "category": "interview",
+    "title": "Ditanya soal kesalahan? Cerita singkat tentang cara kamu membenahinya",
+    "body": "Ceritakan apa yang terjadi, apa yang kamu lakukan, dan apa hasilnya. Satu contoh kecil cukup.",
+    "example": "Pewawancara bertanya, “Ceritakan satu kesalahan yang pernah kamu buat dan cara menanganinya.”",
+    "exampleFormat": "text",
+    "result": "“Saya pernah mengirim jadwal sebelum mengecek ulang jamnya. Begitu sadar, saya kirim koreksi dan kasih tahu anggota yang terdampak. Setelah itu saya cek jam dan tanggal sebelum mengirim jadwal.”",
+    "why": "Pewawancara bisa mengikuti kejadiannya dan mendengar langsung apa yang kamu lakukan setelah sadar ada masalah.",
+    "howTo": [
+      "Pilih satu kesalahan kecil yang aman untuk diceritakan.",
+      "Tulis tiga kata kunci: kejadian, tindakanmu, dan apa yang berubah."
+    ],
+    "usage": "Pakai saat diminta contoh cara kamu menghadapi masalah atau menerima masukan."
+  },
+  {
+    "category": "interview",
+    "title": "Cerita soal beda pendapat tanpa menyalahkan teman",
+    "body": "Mulai dari hal yang kalian coba putuskan. Lalu ceritakan cara kamu mencari jalan tengah.",
+    "example": "Pewawancara bertanya, “Pernah beda pendapat sama teman satu tim? Waktu itu kamu ngapain?”",
+    "exampleFormat": "text",
+    "result": "“Pernah. Kami beda pendapat soal urutan tugas. Saya tanya bagian mana yang paling mendesak buat masing-masing orang. Setelah lihat tenggatnya, kami sepakat mengerjakan bagian yang dibutuhkan tim lain dulu.”",
+    "why": "Jawaban ini menunjukkan apa yang kamu lakukan untuk memahami orang lain dan bagaimana tim membuat keputusan.",
+    "howTo": [
+      "Pilih satu perbedaan pendapat yang pernah kamu alami.",
+      "Sebut satu pertanyaan yang kamu ajukan atau langkah yang kamu ambil."
+    ],
+    "usage": "Pakai saat diminta contoh kerja sama atau cara menyelesaikan beda pendapat."
+  },
+  {
+    "category": "interview",
+    "title": "Menjelang selesai, kamu juga boleh tanya balik",
+    "body": "Siapkan satu pertanyaan yang memang pengin kamu tahu. Bisa soal pekerjaan sehari-hari atau tahap setelah interview.",
+    "example": "Di akhir obrolan, pewawancara bertanya, “Ada yang mau ditanyakan?”",
+    "exampleFormat": "text",
+    "result": "“Ada. Untuk orang yang baru mulai di posisi ini, biasanya tugas apa yang jadi fokus di minggu-minggu pertama?”",
+    "why": "Pertanyaan ini membantumu membayangkan awal bekerja di posisi itu.",
+    "howTo": [
+      "Pilih satu hal soal pekerjaan yang belum jelas.",
+      "Kalau sudah dibahas, kamu bisa ganti dengan “Setelah interview ini, tahap berikutnya apa, ya?”"
+    ],
+    "usage": "Pakai saat dikasih giliran bertanya di akhir interview."
   }
 ]

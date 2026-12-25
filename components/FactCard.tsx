@@ -110,6 +110,11 @@ const categoryMeta: Record<string, { name: string; tagClass: string; dotClass: s
     tagClass: "bg-rose-50 text-rose-800 border-rose-200/60",
     dotClass: "bg-rose-500",
   },
+  interview: {
+    name: "Latihan Interview",
+    tagClass: "bg-indigo-50 text-indigo-800 border-indigo-200/60",
+    dotClass: "bg-indigo-500",
+  },
   // Fase 1 — Software Engineering
   javascript: {
     name: "JavaScript & TypeScript",
@@ -571,6 +576,7 @@ export default function FactCard({
       case "affirmation": return "Pengingat buat diri sendiri";
       case "publicspeaking": return "Contoh cara ngomong";
       case "confidence": return "Latihan yang bisa kamu coba";
+      case "interview": return "Pertanyaan interview";
       case "ielts": case "toefl": return "Contoh atau latihan";
       case "javascript": return "Kode JavaScript / TypeScript";
       case "htmlcss": return "Markup HTML & CSS";
@@ -589,6 +595,7 @@ export default function FactCard({
       case "affirmation": return "Langkah kecil berikutnya";
       case "publicspeaking": return "Apa bedanya?";
       case "confidence": return "Coba perhatikan";
+      case "interview": return "Contoh jawaban";
       default: return "Hasilnya";
     }
   };
@@ -753,9 +760,9 @@ export default function FactCard({
           >
             <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm">
               <span className="text-base group-hover:scale-110 transition-transform">👁️</span>
-              <span>Lihat hasilnya</span>
+              <span>{fact.category === "interview" ? "Lihat contoh jawaban" : "Lihat hasilnya"}</span>
             </div>
-            {fact.category !== "affirmation" && fact.category !== "confidence" && (
+            {fact.category !== "affirmation" && fact.category !== "confidence" && fact.category !== "interview" && (
               <span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-normal">
                 Coba tebak dulu.
               </span>

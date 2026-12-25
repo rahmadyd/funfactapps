@@ -296,6 +296,9 @@ export default function HomePage() {
   // Focus level
   const focusLevel = sessionCount <= 3 ? "Pemula Penasaran" : sessionCount <= 7 ? "Fokus Terpacu 🔥" : "Master Micro-Learning 🚀";
 
+  const isInterview = selectedCategory === "interview";
+  const progressLabel = isInterview ? "Latihan" : "Fakta";
+  const progressCount = Math.min(sessionCount, sessionSize);
   const isLastFact = Boolean(currentFact) && sessionCount >= sessionSize;
 
   return (
@@ -310,9 +313,13 @@ export default function HomePage() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span>Fakta <strong>{Math.min(sessionCount, sessionSize)}</strong>/{sessionSize}</span>
-              <span className="text-zinc-300 dark:text-zinc-600">•</span>
-              <span className="text-zinc-500 dark:text-zinc-400 text-[11px]">{focusLevel}</span>
+              <span>{progressLabel} <strong>{progressCount}</strong>/{sessionSize}</span>
+              {!isInterview && (
+                <>
+                  <span className="text-zinc-300 dark:text-zinc-600">•</span>
+                  <span className="text-zinc-500 dark:text-zinc-400 text-[11px]">{focusLevel}</span>
+                </>
+              )}
             </div>
           </div>
 
@@ -429,6 +436,7 @@ export default function HomePage() {
           <>
             <SessionComplete
               factsSeen={sessionCount}
+              itemLabel={isInterview ? "latihan" : "fakta"}
               streakDays={streakDays}
               onContinue={handleSessionContinue}
             />
@@ -455,6 +463,12 @@ export default function HomePage() {
           <>
             {/* Main Fact Card */}
             <main className="mb-6" aria-busy={isLoading}>
+              {isInterview && (
+                <div className="max-w-2xl mx-auto mb-4 rounded-xl border border-indigo-200/60 dark:border-indigo-800/60 bg-indigo-50/60 dark:bg-indigo-950/25 px-4 py-3 text-sm leading-relaxed text-indigo-950 dark:text-indigo-100">
+                  <p>Interview kerja sering dimulai dengan kenalan, lanjut ngobrol soal pengalaman, lalu kamu bisa tanya balik.</p>
+                  <p className="mt-1">Baca pertanyaannya dulu. Kamu boleh langsung buka contoh jawaban dan, kalau siap, coba ucapkan satu kalimat dengan versimu.</p>
+                </div>
+              )}
               {isLoading ? <FactCardSkeleton /> : currentFact?.category === selectedCategory ? (
                 <FactCard
                   key={currentFact.title}
@@ -464,7 +478,7 @@ export default function HomePage() {
                   isRevealed={isRevealed}
                   onToggleReveal={toggleReveal}
                   showAllElements={showAll}
-                  sessionProgress={`Fakta ${Math.min(sessionCount, sessionSize)}/${sessionSize}`}
+                  sessionProgress={`${progressLabel} ${progressCount}/${sessionSize}`}
                 />
               ) : (
                 <p role="status" className="py-8 text-center text-sm text-zinc-600 dark:text-zinc-400">
@@ -487,13 +501,13 @@ export default function HomePage() {
                 {isLoading ? (
                   <>
                     <span className="animate-spin rounded-full h-4 w-4 border-2 border-white dark:border-zinc-900 border-t-transparent" />
-                    <span>Memuat fakta baru...</span>
+                    <span>{isInterview ? "Memuat latihan..." : "Memuat fakta baru..."}</span>
                   </>
                 ) : cooldown ? (
                   <span>Menyiapkan...</span>
                 ) : (
                   <>
-                    <span>{isLastFact ? "Selesaikan sesi" : currentFact ? "Fakta Selanjutnya" : "Coba lagi"}</span>
+                    <span>{isLastFact ? "Selesaikan sesi" : currentFact ? `${progressLabel} Selanjutnya` : "Coba lagi"}</span>
                     <svg className="w-4 h-4 text-zinc-400 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
@@ -517,7 +531,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-zinc-400 dark:text-zinc-500">
               <span>Tekan <kbd className="px-1.5 py-0.5 bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded text-zinc-700 dark:text-zinc-300 font-mono text-[10px]">R</kbd> untuk buka/tutup jawaban</span>
               <span>•</span>
-              <span>Tekan <kbd className="px-1.5 py-0.5 bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded text-zinc-700 dark:text-zinc-300 font-mono text-[10px]">Spasi</kbd> untuk fakta berikutnya</span>
+              <span>Tekan <kbd className="px-1.5 py-0.5 bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded text-zinc-700 dark:text-zinc-300 font-mono text-[10px]">Spasi</kbd> untuk {progressLabel.toLowerCase()} berikutnya</span>
             </div>
           </footer>
         )}

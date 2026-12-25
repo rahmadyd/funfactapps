@@ -4,12 +4,14 @@ import { useEffect, useRef } from "react";
 
 interface SessionCompleteProps {
   factsSeen: number;
+  itemLabel: "fakta" | "latihan";
   streakDays: number;
   onContinue: () => void;
 }
 
 export default function SessionComplete({
   factsSeen,
+  itemLabel,
   streakDays,
   onContinue,
 }: SessionCompleteProps) {
@@ -33,7 +35,7 @@ export default function SessionComplete({
       </h2>
 
       <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 mb-2 font-normal leading-relaxed">
-        Kamu sudah melihat {factsSeen} fakta di sesi ini.
+        Kamu sudah melihat {factsSeen} {itemLabel} di sesi ini.
       </p>
 
       {streakDays > 1 && (

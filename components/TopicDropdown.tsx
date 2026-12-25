@@ -41,6 +41,7 @@ const allTopics: TopicItem[] = [
   { id: "ielts", label: "IELTS Prep", icon: "🎯" },
   { id: "japanese", label: "Bahasa Jepang", icon: "🌸" },
   { id: "design", label: "Desain", icon: "🎨" },
+  { id: "interview", label: "Latihan Interview", icon: "💬" },
   { id: "publicspeaking", label: "Public Speaking", icon: "🎙️" },
   { id: "confidence", label: "Percaya Diri", icon: "🦁" },
   { id: "affirmation", label: "Afirmasi Diri", icon: "✨" },
@@ -97,6 +98,7 @@ const topicGroups: TopicGroup[] = [
   {
     name: "Pengembangan Diri",
     items: [
+      { id: "interview", label: "Latihan Interview", icon: "💬" },
       { id: "publicspeaking", label: "Public Speaking", icon: "🎙️" },
       { id: "confidence", label: "Percaya Diri", icon: "🦁" },
       { id: "affirmation", label: "Afirmasi Diri", icon: "✨" },
