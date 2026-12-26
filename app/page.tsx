@@ -550,8 +550,7 @@ export default function HomePage() {
             <main ref={cardContainer} tabIndex={-1} aria-label="Kartu belajar" className="mb-6 scroll-mt-4 outline-none" aria-busy={isLoading}>
               {isInterview && (
                 <div className="max-w-2xl mx-auto mb-4 rounded-xl border border-indigo-200/60 dark:border-indigo-800/60 bg-indigo-50/60 dark:bg-indigo-950/25 px-4 py-3 text-sm leading-relaxed text-indigo-950 dark:text-indigo-100">
-                  <p>Latihan ngobrol buat interview AI Engineer, mulai dari kenalan sampai cerita pengalamanmu.</p>
-                  <p className="mt-1">Boleh langsung lihat contoh jawabannya. Kalau mau coba, pilih satu kalimat dan ganti detailnya pakai pengalamanmu sendiri.</p>
+                  <p>Boleh langsung lihat contoh jawaban. Satu kalimat sudah cukup buat mulai latihan.</p>
                 </div>
               )}
               {isLoading ? <FactCardSkeleton /> : currentFact?.category === selectedCategory ? (

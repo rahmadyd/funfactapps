@@ -505,6 +505,29 @@ export function FactCardSkeleton() {
   );
 }
 
+function InterviewAnswer({ answer }: { answer: string }) {
+  const speech = answer.trim().replace(/^[“"]([\s\S]+)[”"]$/, "$1");
+  const lines = speech.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const sentences = lines.length > 1 ? lines : typeof Intl.Segmenter === "function"
+    ? Array.from(new Intl.Segmenter("id", { granularity: "sentence" }).segment(speech), ({ segment }) => segment.trim())
+    : speech.split(/(?<=[.!?])\s+/);
+  const [opening, ...continuation] = sentences;
+
+  return (
+    <div className="text-base leading-relaxed text-zinc-800 dark:text-zinc-200">
+      <p>{formatInlineMarkdown(opening)}</p>
+      {continuation.length > 0 && (
+        <details className="mt-2 border-t border-zinc-200 dark:border-zinc-700">
+          <summary className="cursor-pointer py-3 text-sm font-medium">Lanjutan jawaban</summary>
+          {continuation.map((sentence, index) => (
+            <p key={index} className="mb-2 last:mb-0">{formatInlineMarkdown(sentence)}</p>
+          ))}
+        </details>
+      )}
+    </div>
+  );
+}
+
 export default function FactCard({
   fact,
   source = "ai",
@@ -569,7 +592,7 @@ export default function FactCard({
   const isCodeExample = hasCodeExample(fact);
   const isInterview = fact.category === "interview";
   const isProgrammingLogic = fact.category === "programminglogic";
-  const explainsResultInline = isInterview || isProgrammingLogic;
+  const explainsResultInline = isProgrammingLogic;
   const isEnglishPhrase = fact.category === "everydayenglish" || fact.category === "ieltssentences" || fact.category === "ieltsvocab";
   const codeLines = isCodeExample ? getCodeLines(fact.example) : [];
   const codeStepCount = Math.min(codeLines.length, fact.codeWalkthrough?.length ?? 0);
@@ -618,7 +641,6 @@ export default function FactCard({
       case "affirmation": return "Langkah kecil berikutnya";
       case "publicspeaking": return "Apa bedanya?";
       case "confidence": return "Coba perhatikan";
-      case "interview": return "Contoh jawaban";
       case "programminglogic": return "Yang muncul di layar";
       default: return "Hasilnya";
     }
@@ -839,24 +861,30 @@ export default function FactCard({
       {/* 3. Tebak & Lihat Hasilnya */}
       <div className="mb-5 border border-zinc-200/90 dark:border-zinc-700 rounded-xl overflow-hidden bg-white dark:bg-zinc-900">
         {isRevealed ? (
-          <div className="animate-pop-in p-4 sm:p-5 bg-emerald-50/40 dark:bg-emerald-950/20 border-l-4 border-emerald-500">
+          <div className={isInterview
+            ? "p-4 sm:p-5 bg-zinc-50/70 dark:bg-zinc-800/50"
+            : "animate-pop-in p-4 sm:p-5 bg-emerald-50/40 dark:bg-emerald-950/20 border-l-4 border-emerald-500"}>
             <div className="flex items-center justify-between mb-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider">
-                <svg className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                </svg>
-                {getResultHeader()}
-              </span>
+              {isInterview ? (
+                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Contoh jawaban</h3>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider">
+                  <svg className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                  </svg>
+                  {getResultHeader()}
+                </span>
+              )}
               <button onClick={onToggleReveal} className="text-[11px] text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 dark:hover:text-zinc-300 underline">
                 Sembunyikan
               </button>
             </div>
             <div className="mt-1">
-              {renderFormattedResult(fact.result, isCodeExample)}
+              {isInterview ? <InterviewAnswer key={fact.title} answer={fact.result} /> : renderFormattedResult(fact.result, isCodeExample)}
             </div>
             {explainsResultInline && (
               <p className="mt-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-                <strong>{isInterview ? "Kenapa jawaban ini jelas?" : "Kenapa hasilnya begitu?"} </strong>
+                <strong>Kenapa hasilnya begitu? </strong>
                 {formatInlineMarkdown(fact.why)}
               </p>
             )}
@@ -875,7 +903,14 @@ export default function FactCard({
       </div>
 
       {/* 5. Bedah Logika & Langkah Praktis — collapsed by default */}
-      <div className="pt-2">
+      {isInterview && (
+        <details key={fact.title} className="rounded-xl border border-zinc-200 dark:border-zinc-700 px-4 text-sm text-zinc-700 dark:text-zinc-300">
+          <summary className="cursor-pointer py-3 font-medium">Coba satu kalimat</summary>
+          <p className="pb-2 leading-relaxed">{formatInlineMarkdown(fact.howTo[0])}</p>
+          <p className="pb-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{formatInlineMarkdown(fact.why)}</p>
+        </details>
+      )}
+      {!isInterview && <div className="pt-2">
         <button
           onClick={() => setShowDetails(!showDetails)}
           className="w-full py-2.5 px-4 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center justify-between transition-colors shadow-sm"
@@ -945,7 +980,7 @@ export default function FactCard({
             </div>
           </div>
         )}
-      </div>
+      </div>}
     </article>
   );
 }

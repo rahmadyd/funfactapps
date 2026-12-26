@@ -1436,11 +1436,10 @@
     "body": "Cukup mulai dari kegiatanmu sekarang dan satu pengalaman yang nyambung ke posisi ini.",
     "example": "Di awal interview, pewawancara bertanya, “Boleh ceritakan sedikit tentang diri kamu?”",
     "exampleFormat": "text",
-    "result": "“Saya lagi belajar bikin alat sederhana pakai AI. Salah satu latihan saya adalah mencoba alat untuk merangkum catatan. Saya suka bagian mengecek apakah ringkasannya masih sesuai dengan isi catatan.”",
+    "result": "Saya lagi belajar bikin alat sederhana pakai AI.\nSalah satu latihan saya adalah bikin ringkasan catatan.\nSaya juga cek apakah poin pentingnya masih ada.",
     "why": "Pewawancara langsung tahu kamu lagi belajar apa. Satu contoh cukup untuk membuka obrolan lebih lanjut.",
     "howTo": [
-      "Baca jawabannya dulu dan pilih satu pengalamanmu sendiri.",
-      "Kalau siap, coba ucapkan kalimat pertamanya dengan versimu."
+      "Coba sebut satu hal yang lagi kamu pelajari."
     ],
     "usage": "Pakai saat pewawancara minta kamu kenalan di awal."
   },
@@ -1450,11 +1449,10 @@
     "body": "Ambil satu bagian dari lowongannya yang memang menarik buat kamu. Hubungkan dengan hal yang pernah kamu coba.",
     "example": "Pewawancara bertanya, “Apa yang bikin kamu tertarik jadi AI Engineer?”",
     "exampleFormat": "text",
-    "result": "“Saya tertarik melihat kapan AI benar-benar bisa membantu. Waktu coba alat yang merangkum catatan, saya lihat sebagian ringkasannya membantu, tapi ada juga poin penting yang kelewat. Saya jadi pengin belajar bikin hasil yang lebih bisa diandalkan.”",
+    "result": "Saya tertarik belajar cara bikin hasil AI yang bisa diandalkan.\nWaktu mencoba merangkum catatan dengan AI, saya lihat ada poin penting yang kelewat.\nSaya jadi ingin belajar cara mengecek hasil seperti itu.",
     "why": "Kamu menyebut bagian pekerjaan yang jelas dan memberi contoh kenapa pekerjaan itu menarik buatmu.",
     "howTo": [
-      "Pilih satu tugas dari deskripsi lowongan.",
-      "Coba sambung dengan satu pengalaman atau kegiatan yang benar-benar pernah kamu lakukan."
+      "Coba sebut satu bagian pekerjaan ini yang bikin kamu penasaran."
     ],
     "usage": "Pakai saat ditanya alasan melamar."
   },
@@ -1464,11 +1462,10 @@
     "body": "Mulai dari masalahnya, lanjut ke bagian yang kamu kerjakan, lalu tutup dengan apa yang kamu pelajari.",
     "example": "Pewawancara bertanya, “Bisa ceritain satu proyek AI yang pernah kamu coba?”",
     "exampleFormat": "text",
-    "result": "“Saya coba bikin alat buat merangkum catatan rapat. Bagian yang saya kerjakan adalah mencoba beberapa catatan dan membandingkan ringkasannya dengan catatan asli. Saya nemu satu tugas penting yang kelewat, jadi saya tahu hasilnya masih perlu dicek.”",
+    "result": "Saya coba bikin alat buat merangkum catatan rapat.\nSaya bandingkan ringkasannya dengan catatan asli.\nTernyata ada satu tugas penting yang kelewat, jadi saya tahu hasilnya perlu dicek lagi.",
     "why": "Ceritanya jelas dari awal. Pewawancara tahu alatnya buat apa, kamu mengerjakan bagian mana, dan apa yang kamu temukan.",
     "howTo": [
-      "Tulis tiga potongan pendek dari proyekmu: tujuannya, bagianmu, dan yang kamu pelajari.",
-      "Coba ucapkan satu kalimat pembuka yang bisa dimengerti teman di luar bidang AI."
+      "Coba jelaskan tujuan proyek latihanmu dalam satu kalimat."
     ],
     "usage": "Pakai saat pewawancara minta kamu cerita tentang proyek belajar, tugas kuliah, atau hal yang kamu coba sendiri."
   },
@@ -1478,11 +1475,10 @@
     "body": "Kalau belum pernah kerja, kamu bisa pakai contoh dari tugas kelompok, proyek pribadi, atau kegiatan yang pernah kamu bantu.",
     "example": "Pewawancara bertanya, “Pernah punya tanggung jawab mengatur jadwal atau pekerjaan tim?”",
     "exampleFormat": "text",
-    "result": "“Belum di pekerjaan formal. Di tugas kelompok, saya pernah bikin jadwal pengumpulan bagian tiap anggota dan mengingatkan tim sebelum tenggat.”",
+    "result": "Pengalaman saya sejauh ini dari tugas kelompok.\nDi salah satu tugas, saya bikin jadwal dan mengingatkan tim sebelum tenggat.",
     "why": "Contoh ini menunjukkan apa yang kamu lakukan meski pengalamannya datang dari luar pekerjaan formal.",
     "howTo": [
-      "Pilih satu kegiatan yang memang pernah kamu jalani.",
-      "Sebut satu bagian yang kamu kerjakan sendiri."
+      "Coba sebut satu hal yang kamu kerjakan di tugas kuliah atau proyek pribadi."
     ],
     "usage": "Pakai saat diminta contoh pengalaman yang nyambung ke posisi pertama kamu."
   },
@@ -1492,11 +1488,10 @@
     "body": "Kamu boleh ambil jeda untuk memilih contoh. Siapkan satu kalimat yang gampang kamu ingat.",
     "example": "Pewawancara bertanya, “Bisa ceritakan saat kamu menyelesaikan tugas dengan tenggat yang mepet?” Kamu belum langsung ingat contohnya.",
     "exampleFormat": "text",
-    "result": "“Boleh saya pikir sebentar? Saya mau pilih contoh yang paling pas.”",
+    "result": "Boleh saya pikir sebentar supaya bisa kasih contoh yang pas?",
     "why": "Dengan bilang begitu, pewawancara tahu kamu sedang berpikir, dan kamu punya ruang buat mencari satu contoh.",
     "howTo": [
-      "Baca kalimatnya sekali. Pilih kata yang terasa nyaman buatmu.",
-      "Kalau mau latihan, ucapkan kalimat itu lalu berhenti sebentar."
+      "Kalau nyaman, coba ucapkan kalimat ini sekali."
     ],
     "usage": "Pakai saat kamu butuh waktu sebelum mulai menjawab."
   },
@@ -1506,11 +1501,10 @@
     "body": "Kalau pertanyaannya luas, coba sebut bagian yang mau kamu pastikan. Pertanyaan baliknya cukup satu kalimat.",
     "example": "Pewawancara bertanya, “Gimana biasanya kamu menangani masalah yang mendadak?” Kamu belum tahu mereka mau dengar contoh soal waktu atau kerja tim.",
     "exampleFormat": "text",
-    "result": "“Biar saya jawab dengan contoh yang pas, maksudnya kendala soal tenggat waktu atau kendala saat kerja bareng tim?”",
+    "result": "Boleh saya pastikan dulu, maksudnya kendala soal waktu atau soal kerja bareng tim?",
     "why": "Pilihan yang jelas membantu pewawancara mempersempit pertanyaannya dan memudahkan kamu memilih contoh.",
     "howTo": [
-      "Cari bagian pertanyaan yang masih belum jelas.",
-      "Coba buka dengan “Biar saya jawab dengan contoh yang pas…”"
+      "Coba ucapkan “Boleh saya pastikan dulu maksud pertanyaannya?”"
     ],
     "usage": "Pakai kalau ada beberapa cara untuk memahami pertanyaan yang sama."
   },
@@ -1520,11 +1514,10 @@
     "body": "Sebut apa yang belum pernah kamu pakai. Kalau ada pengalaman yang mirip, ceritakan apa yang sudah bisa kamu lakukan.",
     "example": "Pewawancara bertanya, “Kamu pernah pakai alat AI yang dipakai tim kami?” Kamu belum pernah dengar nama alatnya.",
     "exampleFormat": "text",
-    "result": "“Saya belum pernah pakai alat itu. Boleh tahu biasanya tim memakainya buat apa? Kalau ada contoh sederhana yang bisa saya pelajari, saya mau mulai dari situ.”",
+    "result": "Saya belum pernah pakai alat itu, tapi saya tertarik belajar.\nBoleh tahu tim biasanya memakainya buat apa?",
     "why": "Jawaban ini jelas soal apa yang belum kamu coba dan apa langkah pertamamu untuk belajar.",
     "howTo": [
-      "Tulis satu alat yang belum kamu kuasai.",
-      "Coba ucapkan satu kalimat tentang apa yang ingin kamu pelajari dulu."
+      "Coba bilang dengan bahasamu sendiri kalau kamu belum pernah pakai satu alat."
     ],
     "usage": "Pakai kalau pewawancara menanyakan alat atau proses yang belum pernah kamu coba."
   },
@@ -1534,11 +1527,10 @@
     "body": "Ceritakan apa yang terjadi, apa yang kamu lakukan, dan apa hasilnya. Satu contoh kecil cukup.",
     "example": "Pewawancara bertanya, “Ceritakan satu kesalahan yang pernah kamu buat dan cara menanganinya.”",
     "exampleFormat": "text",
-    "result": "“Saya pernah mengirim jadwal sebelum mengecek ulang jamnya. Begitu sadar, saya kirim koreksi dan kasih tahu anggota yang terdampak. Setelah itu saya cek jam dan tanggal sebelum mengirim jadwal.”",
+    "result": "Saya pernah mengirim jadwal dengan jam yang keliru.\nBegitu sadar, saya kirim koreksi ke tim.\nSejak itu, saya cek jam dan tanggal sebelum mengirim jadwal.",
     "why": "Pewawancara bisa mengikuti kejadiannya dan mendengar langsung apa yang kamu lakukan setelah sadar ada masalah.",
     "howTo": [
-      "Pilih satu kesalahan kecil yang aman untuk diceritakan.",
-      "Tulis tiga kata kunci: kejadian, tindakanmu, dan apa yang berubah."
+      "Coba sebut satu tindakan yang kamu ambil setelah sadar ada kesalahan."
     ],
     "usage": "Pakai saat diminta contoh cara kamu menghadapi masalah atau menerima masukan."
   },
@@ -1548,11 +1540,10 @@
     "body": "Mulai dari hal yang kalian coba putuskan. Lalu ceritakan cara kamu mencari jalan tengah.",
     "example": "Pewawancara bertanya, “Pernah beda pendapat sama teman satu tim? Waktu itu kamu ngapain?”",
     "exampleFormat": "text",
-    "result": "“Pernah. Kami beda pendapat soal urutan tugas. Saya tanya bagian mana yang paling mendesak buat masing-masing orang. Setelah lihat tenggatnya, kami sepakat mengerjakan bagian yang dibutuhkan tim lain dulu.”",
+    "result": "Tim saya pernah beda pendapat soal tugas mana yang perlu didahulukan.\nSaya tanya kebutuhan tiap orang dulu.\nSetelah lihat tenggatnya, kami sepakat mendahulukan tugas yang ditunggu tim lain.",
     "why": "Jawaban ini menunjukkan apa yang kamu lakukan untuk memahami orang lain dan bagaimana tim membuat keputusan.",
     "howTo": [
-      "Pilih satu perbedaan pendapat yang pernah kamu alami.",
-      "Sebut satu pertanyaan yang kamu ajukan atau langkah yang kamu ambil."
+      "Coba ceritakan satu hal yang kamu lakukan waktu beda pendapat."
     ],
     "usage": "Pakai saat diminta contoh kerja sama atau cara menyelesaikan beda pendapat."
   },
@@ -1562,11 +1553,10 @@
     "body": "Siapkan satu pertanyaan yang memang pengin kamu tahu. Bisa soal pekerjaan sehari-hari atau tahap setelah interview.",
     "example": "Di akhir obrolan, pewawancara bertanya, “Ada yang mau ditanyakan?”",
     "exampleFormat": "text",
-    "result": "“Ada. Saya ingin tahu, waktu AI Engineer baru bergabung di tim ini, biasanya tugas pertamanya seperti apa?”",
+    "result": "Biasanya tugas pertama AI Engineer yang baru bergabung di tim ini seperti apa?",
     "why": "Pertanyaan ini membantumu membayangkan awal bekerja di posisi itu.",
     "howTo": [
-      "Pilih satu hal soal pekerjaan yang belum jelas.",
-      "Kalau sudah dibahas, kamu bisa ganti dengan “Setelah interview ini, tahap berikutnya apa, ya?”"
+      "Coba pilih satu hal tentang tim yang ingin kamu tanyakan."
     ],
     "usage": "Pakai saat dikasih giliran bertanya di akhir interview."
   },
@@ -1783,6 +1773,123 @@
   },
   {
     "category": "ieltsvocab",
+    "title": "rise",
+    "body": "Writing Task 1. Pakai saat angka di grafik naik.",
+    "example": "Ticket prices **rose** in May.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · naik\n**Kalimat** · Harga tiket naik pada bulan Mei.",
+    "why": "Rose adalah bentuk lampau dari rise. Mei di contoh ini sudah lewat.",
+    "howTo": [
+      "Ganti May dengan bulan lain."
+    ],
+    "usage": "Cocok buat grafik harga, suhu, atau jumlah pengunjung."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "fall",
+    "body": "Writing Task 1. Pakai saat angka di grafik turun.",
+    "example": "Food prices **fell** in June.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · turun\n**Kalimat** · Harga makanan turun pada bulan Juni.",
+    "why": "Fell adalah bentuk lampau dari fall.",
+    "howTo": [
+      "Ganti June dengan bulan lain."
+    ],
+    "usage": "Cocok buat grafik harga atau jumlah penjualan."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "improve",
+    "body": "Speaking. Pakai saat kamu cerita tentang sesuatu yang jadi lebih baik.",
+    "example": "I want to **improve** my English.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · meningkatkan\n**Kalimat** · Aku ingin meningkatkan kemampuan bahasa Inggrisku.",
+    "why": "Setelah improve, sebutkan hal yang mau kamu tingkatkan.",
+    "howTo": [
+      "Ganti my English dengan kemampuan lain yang mau kamu latih."
+    ],
+    "usage": "Cocok saat ditanya tentang tujuan belajarmu."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "benefit",
+    "body": "Writing Task 2. Pakai saat kamu mau menyebut satu manfaat.",
+    "example": "One **benefit** of online classes is that students can study at home.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · manfaat\n**Kalimat** · Salah satu manfaat kelas online adalah siswa bisa belajar di rumah.",
+    "why": "Setelah one benefit of, sebutkan hal yang manfaatnya mau kamu bahas.",
+    "howTo": [
+      "Ganti online classes dengan topik lain yang kamu kenal."
+    ],
+    "usage": "Cocok untuk mulai menjelaskan sisi baik suatu pilihan."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "eligible",
+    "body": "Reading atau Listening. Cari kata ini di informasi yang menjelaskan siapa yang memenuhi syarat.",
+    "example": "Students under 18 are **eligible for** a reduced fare.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · memenuhi syarat\n**Kalimat** · Siswa di bawah usia 18 tahun memenuhi syarat untuk mendapat tarif lebih murah.",
+    "why": "Pola eligible for diikuti hal yang bisa diterima, seperti tarif lebih murah.",
+    "howTo": [
+      "Tunjuk syarat usia yang disebut dalam contoh."
+    ],
+    "usage": "Pakai saat membaca pengumuman atau aturan pendaftaran."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "compulsory",
+    "body": "Reading atau Listening. Perhatikan kata ini saat instruksi menyebut sesuatu yang wajib dilakukan.",
+    "example": "Attending the safety briefing is **compulsory** for all new volunteers.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · wajib\n**Kalimat** · Semua relawan baru wajib menghadiri pengarahan keselamatan.",
+    "why": "Compulsory membantu kamu mengenali kegiatan yang harus diikuti.",
+    "howTo": [
+      "Coba tunjuk kegiatan yang wajib diikuti dalam kalimat ini."
+    ],
+    "usage": "Pakai saat membaca aturan atau mendengar instruksi."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "outweigh",
+    "body": "Writing Task 2. Pakai saat salah satu sisi punya dampak yang lebih besar.",
+    "example": "The benefits of cycling to work may **outweigh** the drawbacks for people who live nearby.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · lebih besar daripada\n**Kalimat** · Manfaat bersepeda ke kantor mungkin lebih besar daripada kekurangannya bagi orang yang tinggal dekat.",
+    "why": "Pasangan benefits outweigh the drawbacks membantu menyatakan kesimpulan dari perbandingan.",
+    "howTo": [
+      "Ganti cycling to work dengan pilihan lain yang mau kamu bandingkan."
+    ],
+    "usage": "Pakai saat mempertimbangkan dua sisi suatu pilihan."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "tend to",
+    "body": "Speaking. Pakai untuk kebiasaan yang sering terjadi dalam situasi tertentu.",
+    "example": "I **tend to** listen to podcasts when I travel by bus.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · biasanya atau cenderung\n**Kalimat** · Aku biasanya mendengarkan podcast saat naik bus.",
+    "why": "Setelah tend to, pakai bentuk dasar kata kerja, seperti listen.",
+    "howTo": [
+      "Ganti listen to podcasts dengan kebiasaanmu sendiri."
+    ],
+    "usage": "Pakai saat menjawab pertanyaan tentang kebiasaan."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "make time for",
+    "body": "Speaking. Pakai saat kamu menyisihkan waktu untuk sesuatu meski lagi sibuk.",
+    "example": "I try to **make time for** drawing at the weekend.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · menyisihkan waktu untuk\n**Kalimat** · Aku berusaha menyisihkan waktu untuk menggambar di akhir pekan.",
+    "why": "Setelah make time for, kamu bisa pakai nama kegiatan, seperti drawing.",
+    "howTo": [
+      "Ganti drawing dengan kegiatan yang ingin kamu sempatkan."
+    ],
+    "usage": "Pakai saat cerita tentang waktu luang atau rutinitas."
+  },
+  {
+    "category": "ieltsvocab",
     "title": "remain stable",
     "body": "Writing Task 1. Pakai saat angka hampir nggak berubah selama satu periode.",
     "example": "Bus fares **remained stable** between 2020 and 2024.",
@@ -1848,19 +1955,6 @@
   },
   {
     "category": "ieltsvocab",
-    "title": "outweigh",
-    "body": "Writing Task 2. Pakai saat salah satu sisi punya dampak yang lebih besar.",
-    "example": "The benefits of cycling to work may **outweigh** the drawbacks for people who live nearby.",
-    "exampleFormat": "text",
-    "result": "**Kosakata** · lebih besar daripada\n**Kalimat** · Manfaat bersepeda ke kantor mungkin lebih besar daripada kekurangannya bagi orang yang tinggal dekat.",
-    "why": "Pasangan benefits outweigh the drawbacks membantu menyatakan kesimpulan dari perbandingan.",
-    "howTo": [
-      "Ganti cycling to work dengan pilihan lain yang mau kamu bandingkan."
-    ],
-    "usage": "Pakai saat mempertimbangkan dua sisi suatu pilihan."
-  },
-  {
-    "category": "ieltsvocab",
     "title": "a viable option",
     "body": "Writing Task 2. Pakai untuk pilihan yang masuk akal dan bisa dilakukan.",
     "example": "A shared shuttle could be **a viable option** for residents who live far from a train station.",
@@ -1884,58 +1978,6 @@
       "Ganti kegiatan merawat taman dengan kegiatan lain."
     ],
     "usage": "Pakai saat membaca atau menulis tentang penentuan prioritas."
-  },
-  {
-    "category": "ieltsvocab",
-    "title": "eligible",
-    "body": "Reading atau Listening. Cari kata ini di informasi yang menjelaskan siapa yang memenuhi syarat.",
-    "example": "Students under 18 are **eligible for** a reduced fare.",
-    "exampleFormat": "text",
-    "result": "**Kosakata** · memenuhi syarat\n**Kalimat** · Siswa di bawah usia 18 tahun memenuhi syarat untuk mendapat tarif lebih murah.",
-    "why": "Pola eligible for diikuti hal yang bisa diterima, seperti tarif lebih murah.",
-    "howTo": [
-      "Tunjuk syarat usia yang disebut dalam contoh."
-    ],
-    "usage": "Pakai saat membaca pengumuman atau aturan pendaftaran."
-  },
-  {
-    "category": "ieltsvocab",
-    "title": "compulsory",
-    "body": "Reading atau Listening. Perhatikan kata ini saat instruksi menyebut sesuatu yang wajib dilakukan.",
-    "example": "Attending the safety briefing is **compulsory** for all new volunteers.",
-    "exampleFormat": "text",
-    "result": "**Kosakata** · wajib\n**Kalimat** · Semua relawan baru wajib menghadiri pengarahan keselamatan.",
-    "why": "Compulsory membantu kamu mengenali kegiatan yang harus diikuti.",
-    "howTo": [
-      "Coba tunjuk kegiatan yang wajib diikuti dalam kalimat ini."
-    ],
-    "usage": "Pakai saat membaca aturan atau mendengar instruksi."
-  },
-  {
-    "category": "ieltsvocab",
-    "title": "tend to",
-    "body": "Speaking. Pakai untuk kebiasaan yang sering terjadi dalam situasi tertentu.",
-    "example": "I **tend to** listen to podcasts when I travel by bus.",
-    "exampleFormat": "text",
-    "result": "**Kosakata** · biasanya atau cenderung\n**Kalimat** · Aku biasanya mendengarkan podcast saat naik bus.",
-    "why": "Setelah tend to, pakai bentuk dasar kata kerja, seperti listen.",
-    "howTo": [
-      "Ganti listen to podcasts dengan kebiasaanmu sendiri."
-    ],
-    "usage": "Pakai saat menjawab pertanyaan tentang kebiasaan."
-  },
-  {
-    "category": "ieltsvocab",
-    "title": "make time for",
-    "body": "Speaking. Pakai saat kamu menyisihkan waktu untuk sesuatu meski lagi sibuk.",
-    "example": "I try to **make time for** drawing at the weekend.",
-    "exampleFormat": "text",
-    "result": "**Kosakata** · menyisihkan waktu untuk\n**Kalimat** · Aku berusaha menyisihkan waktu untuk menggambar di akhir pekan.",
-    "why": "Setelah make time for, kamu bisa pakai nama kegiatan, seperti drawing.",
-    "howTo": [
-      "Ganti drawing dengan kegiatan yang ingin kamu sempatkan."
-    ],
-    "usage": "Pakai saat cerita tentang waktu luang atau rutinitas."
   },
   {
     "category": "ieltssentences",

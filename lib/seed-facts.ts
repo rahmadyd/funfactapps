@@ -9,6 +9,7 @@ const seedFacts = seed.flatMap((entry) => {
 const courses: Partial<Record<Category, Fact[]>> = {
   python: seedFacts.filter((fact) => fact.category === "python"),
   programminglogic: seedFacts.filter((fact) => fact.category === "programminglogic"),
+  ieltsvocab: seedFacts.filter((fact) => fact.category === "ieltsvocab"),
   clipstudiopaint: seedFacts.filter((fact) => fact.category === "clipstudiopaint"),
   pentablet: seedFacts.filter((fact) => fact.category === "pentablet"),
 };
