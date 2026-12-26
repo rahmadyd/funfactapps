@@ -13,7 +13,8 @@ export const PYTHON_FRAMEWORK_LABELS: Record<(typeof PYTHON_FRAMEWORKS)[number],
   django: "Django",
 };
 
-const archivedCategories = ["htmlcss", "react", "tailwind", "nodejs"] as const;
+const archivedCodeCategories = ["htmlcss", "react", "tailwind", "nodejs"] as const;
+const archivedCategories = [...archivedCodeCategories, "everydayenglish"] as const;
 
 export const CATEGORIES = [
   "python",
@@ -21,7 +22,7 @@ export const CATEGORIES = [
   ...PYTHON_FRAMEWORKS,
   "rust",
   "llm",
-  "everydayenglish",
+  "ieltsvocab",
   "toefl",
   "design",
   "clipstudiopaint",
@@ -69,6 +70,10 @@ export const FactSchema = z.object({
   body: nonEmptyText,
   example: workedContent,
   exampleFormat: z.enum(["code", "text"]).optional(),
+  illustration: z.object({
+    src: z.string().regex(/^\/practice\/[a-z0-9-]+\.webp$/),
+    alt: nonEmptyText,
+  }).optional(),
   codeWalkthrough: z.array(nonEmptyText).min(1).optional(),
   japaneseExamples: z.array(z.object({
     japanese: nonEmptyText.refine((text) => hasJapanese(text) && !/\r?\n/.test(text)),
@@ -85,7 +90,7 @@ export const FactSchema = z.object({
 export type Fact = z.infer<typeof FactSchema>;
 
 const codeCategories: readonly Fact["category"][] = [
-  "python", "programminglogic", ...PYTHON_FRAMEWORKS, ...archivedCategories, "rust", "machinelearning", "sql", "nosql",
+  "python", "programminglogic", ...PYTHON_FRAMEWORKS, ...archivedCodeCategories, "rust", "machinelearning", "sql", "nosql",
   "excel", "linux", "git", "cicd", "docker", "javascript", "dsa", "networking", "restapi", "testing",
 ];
 

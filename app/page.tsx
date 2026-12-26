@@ -176,8 +176,10 @@ export default function HomePage() {
     setIsClient(true);
     setFavorites(getFavorites());
 
-    const savedTopic = CategorySchema.safeParse(getLastTopic());
+    const previousTopic = getLastTopic();
+    const savedTopic = CategorySchema.safeParse(previousTopic === "everydayenglish" ? "ieltsvocab" : previousTopic);
     const initialTopic = savedTopic.success ? savedTopic.data : "python";
+    if (previousTopic === "everydayenglish") setLastTopic(initialTopic);
     setSelectedCategory(initialTopic);
     setSessionSizeState(getSessionSize());
 
@@ -198,7 +200,7 @@ export default function HomePage() {
     if (savedSession?.fact.category === initialTopic && (
       !lessons || savedSession.fact.title === savedLesson?.title
     )) {
-      setCurrentFact(savedSession.fact);
+      setCurrentFact(savedLesson ?? savedSession.fact);
       setSource(savedSession.source);
       setSessionCount(savedSession.count);
       setIsRevealed(savedSession.revealed);

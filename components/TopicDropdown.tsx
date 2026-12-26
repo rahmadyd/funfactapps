@@ -74,7 +74,7 @@ const topicGroups: TopicGroup[] = [
   {
     name: "Bahasa & Ilustrasi",
     items: [
-      { id: "everydayenglish", label: "Inggris Sehari-hari", icon: "🗣️" },
+      { id: "ieltsvocab", label: "Kosakata IELTS", icon: "📚" },
       { id: "toefl", label: "TOEFL & Grammar", icon: "📘" },
       { id: "ielts", label: "IELTS Prep", icon: "🎯" },
       { id: "ieltssentences", label: "Kalimat IELTS", icon: "✍️" },

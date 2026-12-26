@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { categoryUsesCode, getCodeLines, hasCodeExample, PYTHON_FRAMEWORKS, PYTHON_FRAMEWORK_LABELS, type Fact } from "@/lib/schema";
 import { readLegacyJapaneseExamples } from "@/lib/japanese";
 import { saveFavorite, removeFavorite, getFavorites } from "@/lib/storage";
@@ -37,6 +38,11 @@ const categoryMeta: Record<string, { name: string; tagClass: string; dotClass: s
   },
   everydayenglish: {
     name: "Inggris Sehari-hari",
+    tagClass: "bg-emerald-50 text-emerald-800 border-emerald-200/60",
+    dotClass: "bg-emerald-500",
+  },
+  ieltsvocab: {
+    name: "Kosakata IELTS",
     tagClass: "bg-emerald-50 text-emerald-800 border-emerald-200/60",
     dotClass: "bg-emerald-500",
   },
@@ -564,7 +570,7 @@ export default function FactCard({
   const isInterview = fact.category === "interview";
   const isProgrammingLogic = fact.category === "programminglogic";
   const explainsResultInline = isInterview || isProgrammingLogic;
-  const isEnglishPhrase = fact.category === "everydayenglish" || fact.category === "ieltssentences";
+  const isEnglishPhrase = fact.category === "everydayenglish" || fact.category === "ieltssentences" || fact.category === "ieltsvocab";
   const codeLines = isCodeExample ? getCodeLines(fact.example) : [];
   const codeStepCount = Math.min(codeLines.length, fact.codeWalkthrough?.length ?? 0);
   const activeCodeLine = codeStep < codeStepCount ? codeLines[codeStep] : undefined;
@@ -592,6 +598,7 @@ export default function FactCard({
       case "interview": return "Pertanyaan interview";
       case "ielts": case "toefl": return "Contoh atau latihan";
       case "everydayenglish": case "ieltssentences": return "Kalimat yang bisa kamu pakai";
+      case "ieltsvocab": return "Contoh pemakaian";
       case "javascript": return "Kode JavaScript / TypeScript";
       case "htmlcss": return "Markup HTML & CSS";
       case "dsa": return "Pseudocode / Algoritma";
@@ -607,7 +614,7 @@ export default function FactCard({
     switch (fact.category) {
       case "ielts": case "toefl": return "Jawaban dan alasannya";
       case "japanese": return "Artinya";
-      case "everydayenglish": case "ieltssentences": return "Artinya";
+      case "everydayenglish": case "ieltssentences": case "ieltsvocab": return "Artinya";
       case "affirmation": return "Langkah kecil berikutnya";
       case "publicspeaking": return "Apa bedanya?";
       case "confidence": return "Coba perhatikan";
@@ -712,7 +719,7 @@ export default function FactCard({
       )}
 
       {/* 1. Title (The Big Hook) */}
-      <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug mb-4">
+      <h2 lang={fact.category === "ieltsvocab" ? "en" : undefined} className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug mb-4">
         {fact.title}
       </h2>
 
@@ -753,6 +760,16 @@ export default function FactCard({
           )}
         </div>
         <div className="p-4 sm:p-5">
+          {fact.illustration && (
+            <Image
+              src={fact.illustration.src}
+              alt={fact.illustration.alt}
+              width={760}
+              height={420}
+              unoptimized
+              className="mb-4 h-auto w-full rounded-lg border border-zinc-200 dark:border-zinc-700"
+            />
+          )}
           {isEnglishPhrase && (
             <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{formatInlineMarkdown(fact.body)}</p>
           )}
@@ -863,7 +880,7 @@ export default function FactCard({
           onClick={() => setShowDetails(!showDetails)}
           className="w-full py-2.5 px-4 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center justify-between transition-colors shadow-sm"
         >
-          <span>{showDetails ? "Tutup penjelasan" : explainsResultInline ? "Coba latihan ini" : "Baca alasan dan cara mencobanya"}</span>
+          <span>{showDetails ? "Tutup penjelasan" : fact.illustration ? "Kenapa begitu?" : explainsResultInline ? "Coba latihan ini" : "Baca alasan dan cara mencobanya"}</span>
           <svg
             className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${showDetails ? "rotate-180" : ""}`}
             fill="none"
@@ -888,22 +905,24 @@ export default function FactCard({
               </div>
             )}
 
-            <div className="p-4 bg-zinc-50/70 dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-2.5">
-                <span className="text-zinc-500">⚡</span>
-                <span>Coba sendiri</span>
+            {!fact.illustration && (
+              <div className="p-4 bg-zinc-50/70 dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-2.5">
+                  <span className="text-zinc-500">⚡</span>
+                  <span>Coba sendiri</span>
+                </div>
+                <ul className="space-y-2">
+                  {fact.howTo.map((step, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
+                      <span className="flex-shrink-0 w-4 h-4 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-[10px] font-bold inline-flex items-center justify-center mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <span className="leading-snug">{formatScannableStep(step)}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="space-y-2">
-                {fact.howTo.map((step, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
-                    <span className="flex-shrink-0 w-4 h-4 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-[10px] font-bold inline-flex items-center justify-center mt-0.5">
-                      {idx + 1}
-                    </span>
-                    <span className="leading-snug">{formatScannableStep(step)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            )}
 
             {fact.quote && (
               <div className="p-3.5 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700 border-l-2 border-l-zinc-900 dark:border-l-zinc-400">

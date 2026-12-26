@@ -40,15 +40,14 @@ export const llmSubtopics = [
   "menguji jawaban AI dengan contoh dan sumber yang jelas",
 ];
 
-export const everydayEnglishSubtopics = [
-  "minta orang mengulang ucapannya",
-  "minta orang bicara sedikit lebih pelan",
-  "bilang belum paham dengan sopan",
-  "kenalan saat baru ketemu",
-  "minta bantuan untuk hal kecil",
-  "minta waktu sebentar sebelum menjawab",
-  "minta izin untuk ikut duduk",
-  "memesan minuman di kafe",
+const ieltsVocabularySubtopics = [
+  "tren yang stabil, menurun sedikit, atau mencapai puncak dalam grafik",
+  "menyebut bagian dari total pada grafik",
+  "menjelaskan tantangan atau kebutuhan dalam esai",
+  "menjelaskan kelebihan dan kekurangan sebuah pilihan",
+  "memberi usulan yang bisa dijalankan",
+  "mengenali syarat dan ketentuan dalam bacaan atau pengumuman",
+  "menceritakan kecenderungan atau kebiasaan dalam Speaking",
 ];
 
 export const toeflSubtopics = [
@@ -402,8 +401,8 @@ export function getRandomSubtopic(category: Category): string {
       return rustSubtopics[Math.floor(Math.random() * rustSubtopics.length)];
     case "llm":
       return llmSubtopics[Math.floor(Math.random() * llmSubtopics.length)];
-    case "everydayenglish":
-      return everydayEnglishSubtopics[Math.floor(Math.random() * everydayEnglishSubtopics.length)];
+    case "ieltsvocab":
+      return ieltsVocabularySubtopics[Math.floor(Math.random() * ieltsVocabularySubtopics.length)];
     case "toefl":
       return toeflSubtopics[Math.floor(Math.random() * toeflSubtopics.length)];
     case "design":
@@ -510,7 +509,7 @@ ${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris 
     python: "Anggap ini kali pertama pembaca belajar Python. Jelaskan satu konsep dasar dari subtopik yang dipilih. Pakai nama seperti nama, harga, atau buah. Di example, beri 1-4 baris kode Python 3 utuh yang bisa langsung dijalankan, tanpa impor, pustaka tambahan, masukan ketik, atau trik satu baris. Pakai exampleFormat code dan tulis output persis di result. Isi codeWalkthrough dengan satu penjelasan pendek untuk setiap baris kode yang tidak kosong, sesuai urutannya. Jelaskan simbol atau kata yang baru muncul, bagian mana yang dijalankan, dan apa arti spasi di awal jika relevan. Hindari membocorkan output persis di penjelasan. Di body, jelaskan intinya dengan satu kalimat pendek. Di why, jelaskan kenapa hasilnya begitu. Di howTo, beri satu perubahan kecil yang bisa dicoba. Hindari generator, comprehension, class, file, dan detail internal Python.",
     rust: "Anggap pembaca baru mulai belajar Rust. Bahas satu konsep dari subtopik. Pakai exampleFormat code dan beri program Rust utuh dengan fn main, tanpa crate tambahan atau masukan ketik. Tulis keluaran persis di result. Di why, jelaskan satu bagian kode dengan bahasa sederhana, seperti tanda seru di println! atau kapan perlu mut. Beri satu perubahan kecil untuk dicoba. Hindari kepemilikan lanjutan, lifetime, trait, async, dan unsafe.",
     llm: "Bahas satu konsep AI berbasis LLM dengan bahasa pemula. Pakai exampleFormat text dan skenario pendek dari catatan, dokumen, atau alat baca. Untuk RAG, tunjukkan potongan sumber yang ditemukan dan jawaban yang merujuk ke sumber. Untuk Document AI, tunjukkan satu informasi yang diambil dan cara mengeceknya. Untuk agent atau alur agentic, tunjukkan langkah memilih alat, membaca, mengecek, dan berhenti sesuai tujuan. Pakai data fiktif dan alat baca saja. Jelaskan istilah seperti RAG saat pertama muncul. Result harus langsung menjawab atau menunjukkan hasil dari contoh yang sama.",
-    everydayenglish: "Buat satu kartu percakapan Inggris Sehari-hari untuk pemula. Di body, gambarkan satu situasi nyata dalam satu kalimat Indonesia. Pakai exampleFormat text. Di example, tulis tepat satu kalimat Inggris yang pendek, wajar diucapkan, dan bisa langsung dipakai dalam situasi tadi. Di result, tulis hanya arti kalimat itu dalam bahasa Indonesia yang natural. Di why, jelaskan dengan singkat kapan ungkapannya terasa pas. Di howTo, beri satu latihan kecil, misalnya ucapkan kalimatnya sekali. Hindari dialog, daftar variasi, soal ujian, atau uraian grammar panjang.",
+    ieltsvocab: "Buat satu kartu Kosakata IELTS. Pilih satu kata atau pasangan kata yang wajar untuk konteks IELTS, misalnya remain stable, pose a challenge, atau a viable option. Judul hanya kata atau frasanya. Di body, sebut bagian IELTS yang cocok dan kapan kata itu dipakai dengan satu kalimat pendek. Pakai exampleFormat text. Di example, beri satu kalimat Inggris orisinal yang menebalkan kata atau frasa target dengan **, sesuai tata bahasa. Di result, beri arti frasa dan terjemahan kalimat sebagai dua baris pendek. Di why, jelaskan satu petunjuk pemakaian, misalnya preposisi yang ikut atau pasangan kata yang umum. Di howTo, beri satu langkah kecil. Lewati skor band, daftar kosakata, penilaian level, dan soal ujian.",
     toefl: "Buat latihan berbahasa Inggris yang sesuai subtopik TOEFL. Untuk kosakata dan grammar, beri kalimat dengan satu bagian yang perlu dipahami atau diperbaiki. Untuk Reading atau Listening, beri kutipan atau transkrip singkat dan satu pertanyaan. Untuk Speaking atau Writing, beri situasi dan satu tugas singkat. Result berisi jawaban atau respons contoh dalam bahasa yang sesuai, lalu alasan dalam bahasa Indonesia. Terjemahkan bila membantu.",
     design: "Ini kategori Ilustrasi Digital untuk pemula, mencakup gambar raster dan vektor. Pakai exampleFormat text. Pilih satu teknik dan satu objek sederhana yang bisa langsung digambar, seperti daun, gelas, wajah, atau karakter kecil. Misalnya atur pegangan kurva vektor, atur layer sketsa dan garis bersih, atau tentukan sisi gelap dari arah cahaya. Jelaskan istilah baru dengan kata sehari-hari. Di result, ceritakan perubahan yang bisa dilihat pada gambar. Di howTo, beri satu atau dua langkah kecil untuk dicoba di aplikasi gambar apa pun yang mendukung teknik itu. Fokus pada menggambar, hindari poster, logo, kemasan, tipografi, dan layout cetak.",
     japanese: "Pakai bahasa Jepang pemula JLPT N5, satu pola per kartu. Pakai exampleFormat text. Isi japaneseExamples dengan satu contoh pendek, atau dua jika benar-benar membandingkan bentuk. Setiap objek punya japanese berisi satu bentuk Jepang dengan furigana kanji{hiragana}, misalnya 学生{がくせい}, dan romaji yang hanya berisi cara baca bentuk itu dengan huruf Latin. Kalau ada dua bentuk, beri label singkat dalam bahasa Indonesia, misalnya Positif dan Negatif untuk bentuk nai, atau Satu buku dan Dua buku untuk penghitung. Untuk jumlah, gunakan angka dan kata penghitung yang sesuai. Salin pasangan yang sama ke example, satu baris Jepang lalu satu baris romaji per pasangan. Isi result dengan satu arti per contoh, urut dan gunakan label yang sama jika ada dua. Taruh catatan tambahan pendek di why. Isi howTo dengan satu hal kecil yang bisa dicoba.",

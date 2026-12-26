@@ -1782,108 +1782,160 @@
     "usage": "Pakai sebelum mengandalkan asisten untuk menjawab dari dokumen."
   },
   {
-    "category": "everydayenglish",
-    "title": "Minta orang ngulang",
-    "body": "Kamu nggak nangkep kalimat yang barusan diucapkan temanmu.",
-    "example": "Could you say that again?",
+    "category": "ieltsvocab",
+    "title": "remain stable",
+    "body": "Writing Task 1. Pakai saat angka hampir nggak berubah selama satu periode.",
+    "example": "Bus fares **remained stable** between 2020 and 2024.",
     "exampleFormat": "text",
-    "result": "Boleh ulangi tadi?",
-    "why": "Pakai could you saat mau meminta sesuatu dengan sopan.",
+    "result": "**Kosakata** · tetap stabil\n**Kalimat** · Tarif bus tetap stabil dari 2020 sampai 2024.",
+    "why": "Pakai remained stable untuk menjelaskan periode yang sudah lewat.",
     "howTo": [
-      "Coba ucapkan kalimatnya sekali seperti lagi ngobrol."
+      "Ganti bus fares dengan angka lain yang tetap stabil."
     ],
-    "usage": "Pakai saat ucapan orang lain kurang terdengar."
+    "usage": "Pakai saat merangkum garis pada grafik yang nyaris datar."
   },
   {
-    "category": "everydayenglish",
-    "title": "Minta orang bicara lebih pelan",
-    "body": "Orang yang kamu ajak ngobrol bicara agak cepat dan kamu susah ngikutinnya.",
-    "example": "Could you speak a little more slowly?",
+    "category": "ieltsvocab",
+    "title": "a slight decline",
+    "body": "Writing Task 1. Pakai saat penurunan angkanya kecil.",
+    "example": "There was **a slight decline** in the number of library visitors in June.",
     "exampleFormat": "text",
-    "result": "Bisa bicara sedikit lebih pelan?",
-    "why": "A little artinya sedikit. Frasa ini bikin permintaanmu terasa ringan.",
+    "result": "**Kosakata** · sedikit penurunan\n**Kalimat** · Jumlah pengunjung perpustakaan sedikit menurun pada bulan Juni.",
+    "why": "Pola a decline in diikuti hal yang menurun, seperti jumlah pengunjung.",
     "howTo": [
-      "Coba ucapkan kalimatnya dengan tempo yang nyaman."
+      "Coba ganti jumlah pengunjung dengan jumlah penumpang."
     ],
-    "usage": "Pakai saat kamu masih perlu waktu untuk menangkap kata-katanya."
+    "usage": "Pakai saat perubahan pada grafik kecil tapi tetap perlu disebut."
   },
   {
-    "category": "everydayenglish",
-    "title": "Bilang kalau kamu belum paham",
-    "body": "Seorang teman menjelaskan aturan permainan dan ada bagian yang belum kamu pahami.",
-    "example": "I’m not sure I understand this part.",
+    "category": "ieltsvocab",
+    "title": "reach a peak",
+    "body": "Writing Task 1. Pakai saat kamu menyebut titik tertinggi pada grafik.",
+    "example": "Electricity use **reached a peak** of 900 units in July.",
     "exampleFormat": "text",
-    "result": "Aku belum yakin paham bagian ini.",
-    "why": "This part membantu menunjukkan bagian yang ingin kamu bahas lagi.",
+    "result": "**Kosakata** · mencapai titik tertinggi\n**Kalimat** · Penggunaan listrik mencapai titik tertinggi sebesar 900 unit pada bulan Juli.",
+    "why": "Bagian a peak of diikuti angka di titik tertinggi itu.",
     "howTo": [
-      "Coba bayangkan kamu menunjuk bagian yang belum kamu pahami saat mengucapkannya."
+      "Ganti 900 dengan angka tertinggi dari grafik latihanmu."
     ],
-    "usage": "Pakai saat kamu mau memberi tahu bagian mana yang masih bikin bingung."
+    "usage": "Pakai saat grafik punya satu puncak yang jelas."
   },
   {
-    "category": "everydayenglish",
-    "title": "Kenalan saat baru ketemu",
-    "body": "Kamu baru ketemu teman sekelas sebelum pelajaran mulai.",
-    "example": "Hi, I’m Rani.",
+    "category": "ieltsvocab",
+    "title": "account for",
+    "body": "Writing Task 1. Pakai saat satu kelompok mengambil bagian tertentu dari total.",
+    "example": "Online orders **accounted for** 40% of total sales.",
     "exampleFormat": "text",
-    "result": "Hai, aku Rani.",
-    "why": "Kalimat ini cukup buat membuka obrolan. Kamu bisa langsung pakai namamu sendiri.",
+    "result": "**Kosakata** · mencakup atau menyumbang sebagian dari total\n**Kalimat** · Pesanan online menyumbang 40% dari total penjualan.",
+    "why": "Di konteks grafik ini, frasa ini menghubungkan kategori dengan porsinya dari total.",
     "howTo": [
-      "Ganti Rani dengan namamu."
+      "Ganti online orders dengan kategori lain yang mau kamu jelaskan."
     ],
-    "usage": "Pakai buat kenalan di kelas atau kegiatan santai."
+    "usage": "Pakai saat menjelaskan persentase pada grafik atau tabel."
   },
   {
-    "category": "everydayenglish",
-    "title": "Minta bantuan buka botol",
-    "body": "Tutup botolmu susah dibuka dan ada teman duduk di sebelahmu.",
-    "example": "Could you help me open this bottle?",
+    "category": "ieltsvocab",
+    "title": "pose a challenge",
+    "body": "Writing Task 2. Pakai buat menjelaskan apa yang bikin suatu situasi jadi sulit.",
+    "example": "Limited internet access can **pose a challenge** for students who study at home.",
     "exampleFormat": "text",
-    "result": "Boleh bantu aku buka botol ini?",
-    "why": "Help me open langsung menyebut bantuan yang kamu butuhkan.",
+    "result": "**Kosakata** · menjadi tantangan\n**Kalimat** · Akses internet yang terbatas bisa menjadi tantangan bagi siswa yang belajar di rumah.",
+    "why": "Kamu bisa pakai for setelah challenge untuk menyebut siapa yang terdampak.",
     "howTo": [
-      "Coba ucapkan sambil membayangkan kamu menunjukkan botolnya."
+      "Ganti students dengan kelompok yang terkena dampak pada topikmu."
     ],
-    "usage": "Pakai saat kamu butuh bantuan membuka botol."
+    "usage": "Pakai saat memperkenalkan masalah di paragraf esai."
   },
   {
-    "category": "everydayenglish",
-    "title": "Minta waktu sebentar buat mikir",
-    "body": "Seseorang bertanya pendapatmu dan kamu mau mikir dulu sebelum menjawab.",
-    "example": "Can I think about it for a moment?",
+    "category": "ieltsvocab",
+    "title": "outweigh",
+    "body": "Writing Task 2. Pakai saat salah satu sisi punya dampak yang lebih besar.",
+    "example": "The benefits of cycling to work may **outweigh** the drawbacks for people who live nearby.",
     "exampleFormat": "text",
-    "result": "Boleh aku pikirkan sebentar?",
-    "why": "For a moment artinya sebentar. Kamu bisa pakai kalimat ini buat mengambil jeda sebelum menjawab.",
+    "result": "**Kosakata** · lebih besar daripada\n**Kalimat** · Manfaat bersepeda ke kantor mungkin lebih besar daripada kekurangannya bagi orang yang tinggal dekat.",
+    "why": "Pasangan benefits outweigh the drawbacks membantu menyatakan kesimpulan dari perbandingan.",
     "howTo": [
-      "Ucapkan kalimatnya, lalu coba berhenti sejenak."
+      "Ganti cycling to work dengan pilihan lain yang mau kamu bandingkan."
     ],
-    "usage": "Pakai kalau kamu butuh jeda sebelum menjawab pertanyaan."
+    "usage": "Pakai saat mempertimbangkan dua sisi suatu pilihan."
   },
   {
-    "category": "everydayenglish",
-    "title": "Tanya apakah kursinya kosong",
-    "body": "Kamu melihat kursi di sebelah orang lain dan ingin tahu apakah sudah ada yang pakai.",
-    "example": "Is this seat taken?",
+    "category": "ieltsvocab",
+    "title": "a viable option",
+    "body": "Writing Task 2. Pakai untuk pilihan yang masuk akal dan bisa dilakukan.",
+    "example": "A shared shuttle could be **a viable option** for residents who live far from a train station.",
     "exampleFormat": "text",
-    "result": "Kursi ini sudah ada yang pakai?",
-    "why": "Taken di sini berarti kursinya sudah dipakai atau disimpan buat orang lain.",
+    "result": "**Kosakata** · pilihan yang layak atau bisa dijalankan\n**Kalimat** · Kendaraan antar-jemput bersama bisa jadi pilihan yang layak bagi warga yang tinggal jauh dari stasiun kereta.",
+    "why": "Viable cocok saat kamu mempertimbangkan apakah usulnya bisa dijalankan.",
     "howTo": [
-      "Coba ucapkan sambil membayangkan kamu menunjuk kursinya."
+      "Coba pikirkan satu pilihan yang layak untuk masalah di lingkunganmu."
     ],
-    "usage": "Pakai sebelum duduk di kursi yang belum jelas kosong atau tidak."
+    "usage": "Pakai saat memberi usulan di esai."
   },
   {
-    "category": "everydayenglish",
-    "title": "Pesan teh di kafe",
-    "body": "Kamu lagi di depan kasir dan mau pesan satu teh hangat.",
-    "example": "I’d like a hot tea, please.",
+    "category": "ieltsvocab",
+    "title": "allocate resources",
+    "body": "Writing Task 2 atau Reading. Pakai saat membahas ke mana waktu, dana, atau tenaga diarahkan.",
+    "example": "Local councils can **allocate more resources to** maintaining public parks.",
     "exampleFormat": "text",
-    "result": "Saya mau pesan satu teh hangat.",
-    "why": "I’d like adalah cara yang wajar buat menyebut pesanan. Please bikin permintaannya terdengar sopan.",
+    "result": "**Kosakata** · mengalokasikan sumber daya\n**Kalimat** · Pemerintah setempat bisa mengalokasikan lebih banyak sumber daya untuk merawat taman umum.",
+    "why": "Pola allocate resources to menunjukkan kegiatan yang akan menerima sumber daya.",
     "howTo": [
-      "Coba ucapkan kalimatnya sekali seperti lagi pesan di kasir."
+      "Ganti kegiatan merawat taman dengan kegiatan lain."
     ],
-    "usage": "Pakai saat mau pesan teh hangat di kafe."
+    "usage": "Pakai saat membaca atau menulis tentang penentuan prioritas."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "eligible",
+    "body": "Reading atau Listening. Cari kata ini di informasi yang menjelaskan siapa yang memenuhi syarat.",
+    "example": "Students under 18 are **eligible for** a reduced fare.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · memenuhi syarat\n**Kalimat** · Siswa di bawah usia 18 tahun memenuhi syarat untuk mendapat tarif lebih murah.",
+    "why": "Pola eligible for diikuti hal yang bisa diterima, seperti tarif lebih murah.",
+    "howTo": [
+      "Tunjuk syarat usia yang disebut dalam contoh."
+    ],
+    "usage": "Pakai saat membaca pengumuman atau aturan pendaftaran."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "compulsory",
+    "body": "Reading atau Listening. Perhatikan kata ini saat instruksi menyebut sesuatu yang wajib dilakukan.",
+    "example": "Attending the safety briefing is **compulsory** for all new volunteers.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · wajib\n**Kalimat** · Semua relawan baru wajib menghadiri pengarahan keselamatan.",
+    "why": "Compulsory membantu kamu mengenali kegiatan yang harus diikuti.",
+    "howTo": [
+      "Coba tunjuk kegiatan yang wajib diikuti dalam kalimat ini."
+    ],
+    "usage": "Pakai saat membaca aturan atau mendengar instruksi."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "tend to",
+    "body": "Speaking. Pakai untuk kebiasaan yang sering terjadi dalam situasi tertentu.",
+    "example": "I **tend to** listen to podcasts when I travel by bus.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · biasanya atau cenderung\n**Kalimat** · Aku biasanya mendengarkan podcast saat naik bus.",
+    "why": "Setelah tend to, pakai bentuk dasar kata kerja, seperti listen.",
+    "howTo": [
+      "Ganti listen to podcasts dengan kebiasaanmu sendiri."
+    ],
+    "usage": "Pakai saat menjawab pertanyaan tentang kebiasaan."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "make time for",
+    "body": "Speaking. Pakai saat kamu menyisihkan waktu untuk sesuatu meski lagi sibuk.",
+    "example": "I try to **make time for** drawing at the weekend.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · menyisihkan waktu untuk\n**Kalimat** · Aku berusaha menyisihkan waktu untuk menggambar di akhir pekan.",
+    "why": "Setelah make time for, kamu bisa pakai nama kegiatan, seperti drawing.",
+    "howTo": [
+      "Ganti drawing dengan kegiatan yang ingin kamu sempatkan."
+    ],
+    "usage": "Pakai saat cerita tentang waktu luang atau rutinitas."
   },
   {
     "category": "ieltssentences",
@@ -2598,182 +2650,238 @@
     "category": "clipstudiopaint",
     "title": "Buka kanvas kosong",
     "body": "Kanvas itu tempat kamu menggambar. Buat satu dulu buat latihan.",
-    "example": "Di Clip Studio Paint desktop, pilih File → New. Pilih jenis Illustration, lalu tekan OK.",
+    "example": "Di Clip Studio Paint desktop, pilih File → New.",
     "exampleFormat": "text",
-    "result": "Kanvas kosong terbuka dan siap dipakai buat coretan pertama.",
+    "result": "Dialog pengaturan kanvas terbuka. Ukuran bawaan bisa dipakai untuk kanvas latihan.",
     "why": "Kanvas yang dibuat khusus latihan bisa kamu pakai untuk mencoba alat apa saja.",
     "howTo": [
-      "Coba buka satu kanvas kosong."
+      "Di Clip Studio Paint desktop, pilih File → New."
     ],
-    "usage": "Pakai saat mau mulai gambar baru di Clip Studio Paint."
+    "usage": "Pakai saat mau mulai gambar baru di Clip Studio Paint.",
+    "illustration": {
+      "src": "/practice/clip-new.webp",
+      "alt": "Menu File terbuka dan pilihan New disorot."
+    }
   },
   {
     "category": "clipstudiopaint",
     "title": "Coba bikin satu garis dengan Pen",
     "body": "Mulai dari satu goresan supaya kamu tahu kuasnya sudah meninggalkan jejak.",
-    "example": "Pilih alat Pen, pakai warna gelap, lalu tarik satu garis pendek di kanvas.",
+    "example": "Klik alat Pen di panel Tool.",
     "exampleFormat": "text",
-    "result": "Satu garis kelihatan di tempat yang kamu lewati dengan pena.",
+    "result": "Alat Pen terpilih dan siap dipakai di kanvas yang sudah terbuka.",
     "why": "Warna gelap memudahkan kamu melihat jejak pena di kanvas terang.",
     "howTo": [
-      "Coba ulangi garisnya sekali lagi di samping garis pertama."
+      "Klik alat Pen di panel Tool."
     ],
-    "usage": "Pakai setelah membuka kanvas dan ingin cek alat gambar."
+    "usage": "Pakai setelah membuka kanvas dan ingin cek alat gambar.",
+    "illustration": {
+      "src": "/practice/clip-pen.webp",
+      "alt": "Pilihan Pen disorot di panel Tool dan ada contoh goresan di kanvas."
+    }
   },
   {
     "category": "clipstudiopaint",
     "title": "Batalkan satu coretan",
     "body": "Pakai Undo saat mau kembali satu langkah dari tindakan terakhir.",
-    "example": "Buat dua coretan di kanvas desktop, lalu pilih Edit → Undo satu kali.",
+    "example": "Dengan satu coretan yang baru dibuat, klik Edit → Undo.",
     "exampleFormat": "text",
-    "result": "Coretan kedua hilang, dan coretan pertama masih terlihat.",
+    "result": "Coretan terakhir hilang. Goresan yang dibuat sebelumnya tetap terlihat.",
     "why": "Undo membatalkan tindakan paling baru dalam urutan edit.",
     "howTo": [
-      "Coba gambar satu coretan baru lalu batalkan sekali."
+      "Dengan satu coretan yang baru dibuat, klik Edit → Undo."
     ],
-    "usage": "Pakai saat mau memperbaiki satu langkah sambil menggambar."
+    "usage": "Pakai saat mau memperbaiki satu langkah sambil menggambar.",
+    "illustration": {
+      "src": "/practice/clip-undo.webp",
+      "alt": "Pilihan Undo disorot di menu Edit di samping contoh coretan."
+    }
   },
   {
     "category": "clipstudiopaint",
     "title": "Tambahkan layer buat garis bersih",
     "body": "Pisahkan sketsa dan garis bersih supaya gampang dibenahi.",
-    "example": "Di Clip Studio Paint desktop, pilih New Raster Layer di panel Layer. Buat satu garis di layer baru, lalu sembunyikan layer sketsa.",
+    "example": "Di panel Layer, klik New Raster Layer.",
     "exampleFormat": "text",
-    "result": "Garis dari layer baru tetap terlihat dan sketsanya tersembunyi.",
+    "result": "Satu layer kosong muncul di atas layer yang sedang dipilih.",
     "why": "Layer baru menyimpan goresannya sendiri di atas sketsa.",
     "howTo": [
-      "Coba nyalakan lagi ikon mata di layer sketsa."
+      "Di panel Layer, klik New Raster Layer."
     ],
-    "usage": "Pakai saat mulai merapikan sketsa."
+    "usage": "Pakai saat mulai merapikan sketsa.",
+    "illustration": {
+      "src": "/practice/clip-layer.webp",
+      "alt": "Diagram panel Layer dengan tombol New Raster Layer yang disorot di atas sketsa."
+    }
   },
   {
     "category": "clipstudiopaint",
     "title": "Bikin sketsa lebih samar",
     "body": "Opacity mengatur seberapa jelas gambar di satu layer.",
-    "example": "Pilih layer sketsa di panel Layer, lalu turunkan opacity-nya, misalnya ke sekitar 40%.",
+    "example": "Dengan layer sketsa terpilih, geser Opacity ke sekitar 40%.",
     "exampleFormat": "text",
-    "result": "Sketsa terlihat lebih samar, jadi garis baru di layer atas lebih mudah dilihat.",
+    "result": "Layer sketsa terlihat lebih samar.",
     "why": "Opacity yang lebih rendah membuat goresan di layer itu lebih transparan.",
     "howTo": [
-      "Geser opacity sedikit demi sedikit sampai sketsa masih enak diikuti."
+      "Dengan layer sketsa terpilih, geser Opacity ke sekitar 40%."
     ],
-    "usage": "Pakai saat sketsa terlalu gelap buat dijiplak garis bersihnya."
+    "usage": "Pakai saat sketsa terlalu gelap buat dijiplak garis bersihnya.",
+    "illustration": {
+      "src": "/practice/clip-opacity.webp",
+      "alt": "Penggeser Opacity di panel Layer menunjukkan 40 persen. Garis sketsa di kanvas terlihat samar."
+    }
   },
   {
     "category": "clipstudiopaint",
     "title": "Simpan gambar sebagai file .clip",
     "body": "File .clip menyimpan layer supaya kamu bisa buka dan edit lagi nanti.",
-    "example": "Di desktop, pilih File → Save lalu simpan kanvas latihan dalam format Clip Studio (.clip).",
+    "example": "Klik File → Save untuk menyimpan proyek .clip.",
     "exampleFormat": "text",
-    "result": "Kamu punya satu file proyek yang masih menyimpan layer-nya.",
+    "result": "Kalau baru pertama kali simpan, dialog nama dan lokasi file terbuka. Untuk proyek .clip yang sudah ada, perubahannya tersimpan.",
     "why": "Format .clip menyimpan bagian proyek yang kamu perlukan untuk melanjutkan gambar.",
     "howTo": [
-      "Beri nama file yang gampang dicari, misalnya latihan-garis.clip."
+      "Klik File → Save untuk menyimpan proyek .clip."
     ],
-    "usage": "Pakai saat mau menyimpan gambar untuk dilanjutkan."
+    "usage": "Pakai saat mau menyimpan gambar untuk dilanjutkan.",
+    "illustration": {
+      "src": "/practice/clip-save.webp",
+      "alt": "Pilihan Save disorot di menu File dengan contoh nama file latihan.clip."
+    }
   },
   {
     "category": "clipstudiopaint",
     "title": "Ekspor salinan PNG",
     "body": "PNG bisa kamu pakai untuk melihat atau membagikan gambar yang sudah jadi.",
-    "example": "Di desktop, pilih File → Export (Single Layer), lalu pilih PNG untuk menyimpan salinan gambar.",
+    "example": "Pilih PNG dari File → Export (Single Layer).",
     "exampleFormat": "text",
-    "result": "Terbuat satu file PNG dengan tampilan gambar dari layer yang terlihat.",
+    "result": "Dialog ekspor PNG terbuka.",
     "why": "Ekspor menggabungkan tampilan layer untuk membuat satu gambar yang mudah dibuka.",
     "howTo": [
-      "Coba buka file PNG yang baru diekspor."
+      "Pilih PNG dari File → Export (Single Layer)."
     ],
-    "usage": "Pakai saat mau mengirim atau mengunggah salinan gambar."
+    "usage": "Pakai saat mau mengirim atau mengunggah salinan gambar.",
+    "illustration": {
+      "src": "/practice/clip-export.webp",
+      "alt": "Pilihan Export (Single Layer) disorot di menu File dan jenis file tujuannya ditandai PNG."
+    }
   },
   {
     "category": "pentablet",
     "title": "Cek apakah penanya terdeteksi",
     "body": "Tes penanya dulu dengan melihat apakah kursor ikut bergerak.",
-    "example": "Sambungkan pentab sesuai petunjuk modelmu. Dekatkan pena ke area gambar dan geser sedikit sambil lihat kursor.",
+    "example": "Geser pena sedikit di atas area aktif pentab sambil lihat kursor.",
     "exampleFormat": "text",
-    "result": "Kalau pena terbaca, kursor ikut bergerak.",
+    "result": "Kalau pena terdeteksi, kursor di layar ikut bergerak.",
     "why": "Cek sederhana ini membantu kamu tahu apakah komputer menerima gerakan pena.",
     "howTo": [
-      "Kalau kursor diam, cek deteksi perangkat di aplikasi pengaturan merek pentabmu."
+      "Geser pena sedikit di atas area aktif pentab sambil lihat kursor."
     ],
-    "usage": "Pakai saat pertama kali menyambungkan pentab."
+    "usage": "Pakai saat pertama kali menyambungkan pentab.",
+    "illustration": {
+      "src": "/practice/pentab-detect.webp",
+      "alt": "Panah di atas pentab menunjukkan gerakan pena dan panah di monitor menunjukkan arah kursor."
+    }
   },
   {
     "category": "pentablet",
     "title": "Geser kursor sebelum menyentuh",
     "body": "Hover itu menggerakkan pena sedikit di atas permukaan pentab.",
-    "example": "Arahkan kursor ke satu sudut kanvas dengan pena terangkat sedikit. Sentuhkan ujungnya sekali saat sudah sampai.",
+    "example": "Gerakkan ujung pena ke kanan sambil tetap melayang di atas pentab.",
     "exampleFormat": "text",
-    "result": "Kursor berpindah saat pena melayang, lalu muncul satu titik saat alat gambar aktif dan pena menyentuh.",
-    "why": "Gerakan di atas permukaan membantu kamu menentukan posisi sebelum mulai menggambar.",
+    "result": "Kursor bergerak tanpa meninggalkan goresan.",
+    "why": "Pena bisa membaca posisi saat melayang dekat permukaan. Goresan baru muncul saat ujungnya menyentuh dengan alat gambar aktif.",
     "howTo": [
-      "Coba pindah ke sudut lain dan bikin satu titik lagi."
+      "Gerakkan ujung pena ke kanan sambil tetap melayang di atas pentab."
     ],
-    "usage": "Pakai saat kamu mau menaruh goresan tepat di tempat yang dipilih."
+    "usage": "Pakai saat kamu mau menaruh goresan tepat di tempat yang dipilih.",
+    "illustration": {
+      "src": "/practice/pentab-hover.webp",
+      "alt": "Ujung pena terlihat berjarak dari permukaan pentab dan panah mengarah ke kanan."
+    }
   },
   {
     "category": "pentablet",
     "title": "Cocokkan area pentab dengan layar gambar",
     "body": "Mapping mengatur bagian layar mana yang mengikuti area pentab.",
-    "example": "Kalau pakai dua monitor, cari pengaturan pemetaan atau area kerja di driver pentab. Pilih monitor tempat kanvas dibuka.",
+    "example": "Di pengaturan area kerja pentab, pilih layar tempat kanvas dibuka.",
     "exampleFormat": "text",
-    "result": "Gerakan pena diarahkan ke monitor yang kamu pilih.",
+    "result": "Area aktif pentab mengikuti layar yang kamu pilih.",
     "why": "Pemetaan menentukan hubungan posisi pena di pentab dengan posisi kursor di layar.",
     "howTo": [
-      "Gerakkan pena ke satu sudut area aktif dan lihat ke mana kursor pergi."
+      "Di pengaturan area kerja pentab, pilih layar tempat kanvas dibuka."
     ],
-    "usage": "Pakai kalau kursor sering masuk ke monitor sebelah saat menggambar."
+    "usage": "Pakai kalau kursor sering masuk ke monitor sebelah saat menggambar.",
+    "illustration": {
+      "src": "/practice/pentab-mapping.webp",
+      "alt": "Pentab terhubung lewat panah ke layar kedua yang diberi sorotan."
+    }
   },
   {
     "category": "pentablet",
-    "title": "Bikin dua titik di tempat yang kamu pilih",
-    "body": "Latih arah tangan dulu sebelum mencoba gambar yang rumit.",
-    "example": "Pilih satu kuas. Arahkan kursor ke kiri kanvas dan ketuk sekali, lalu cari tempat di kanan dan ketuk lagi.",
+    "title": "Ketuk satu titik di sasaran",
+    "body": "Siapkan satu lingkaran kecil sebagai sasaran, lalu coba taruh titik di tengahnya.",
+    "example": "Dengan kuas aktif, ketuk sekali di tengah sasaran pada kanvas.",
     "exampleFormat": "text",
-    "result": "Dua titik muncul sesuai dua lokasi yang kamu pilih.",
-    "why": "Memberi tanda satu per satu membantu kamu mencocokkan gerakan tangan dengan posisi kursor.",
+    "result": "Kalau kursor tepat sasaran, titik muncul di tengah lingkaran.",
+    "why": "Sasaran memberi petunjuk visual buat mencocokkan posisi kursor dengan gerakan tangan.",
     "howTo": [
-      "Lihat layarnya dan coba beri satu titik di tengah kedua titik tadi."
+      "Dengan kuas aktif, ketuk sekali di tengah sasaran pada kanvas."
     ],
-    "usage": "Pakai buat membiasakan diri dengan pentab tanpa layar."
+    "usage": "Pakai saat latihan ketepatan posisi pena.",
+    "illustration": {
+      "src": "/practice/pentab-dots.webp",
+      "alt": "Pena menunjuk satu sasaran bulat di kanvas, dengan satu titik di tengahnya."
+    }
   },
   {
     "category": "pentablet",
     "title": "Coba tekanan ringan dan sedang",
     "body": "Pakai satu kuas yang peka terhadap tekanan supaya perbedaannya bisa kelihatan.",
-    "example": "Tarik satu garis dengan sentuhan ringan, lalu satu garis lagi dengan tekanan sedikit lebih kuat. Pakai kuas yang sama.",
+    "example": "Tarik satu garis dengan tekanan yang pelan-pelan bertambah, pakai kuas yang peka terhadap tekanan.",
     "exampleFormat": "text",
-    "result": "Kalau kuas merespons tekanan, garis kedua bisa terlihat lebih tebal atau lebih gelap.",
-    "why": "Pengaturan kuas menentukan apakah tekanan memengaruhi ketebalan, warna, atau keduanya.",
+    "result": "Ketebalan atau warna garis bisa berubah sepanjang goresan, tergantung pengaturan kuas.",
+    "why": "Tekanan yang berubah perlahan bisa menghasilkan perubahan tebal atau gelap dalam satu goresan.",
     "howTo": [
-      "Coba satu garis yang dimulai ringan lalu agak ditekan di tengah."
+      "Tarik satu garis dengan tekanan yang pelan-pelan bertambah, pakai kuas yang peka terhadap tekanan."
     ],
-    "usage": "Pakai untuk mengenali respons pena dan kuas yang sedang dipakai."
+    "usage": "Pakai untuk mengenali respons satu kuas terhadap tekanan.",
+    "illustration": {
+      "src": "/practice/pentab-pressure.webp",
+      "alt": "Garis terlihat tipis di kiri lalu makin tebal ke kanan, mengikuti arah panah."
+    }
   },
   {
     "category": "pentablet",
     "title": "Hubungkan dua titik dengan satu garis pendek",
     "body": "Dua titik bisa jadi pegangan untuk awal dan akhir gerakanmu.",
-    "example": "Buat dua titik yang berdekatan, lalu tarik satu garis dari titik pertama ke titik kedua.",
+    "example": "Tarik satu garis dari titik kiri ke titik kanan.",
     "exampleFormat": "text",
-    "result": "Garis menghubungkan dua titik, dan kamu bisa lihat di mana ujungnya berhenti.",
+    "result": "Garis mulai dari titik pertama dan berakhir di dekat titik kedua.",
     "why": "Titik awal dan akhir membuat tujuan gerakan tangan lebih jelas.",
     "howTo": [
-      "Gambar sepasang titik baru dan coba sekali lagi."
+      "Tarik satu garis dari titik kiri ke titik kanan."
     ],
-    "usage": "Pakai saat ingin melatih arah goresan tanpa perlu gambar panjang."
+    "usage": "Pakai saat ingin melatih arah goresan tanpa perlu gambar panjang.",
+    "illustration": {
+      "src": "/practice/pentab-line.webp",
+      "alt": "Dua titik dihubungkan oleh garis dengan panah yang menuju ke kanan."
+    }
   },
   {
     "category": "pentablet",
     "title": "Coba satu lengkung seperti huruf C",
     "body": "Latih satu bentuk pendek supaya bisa fokus ke gerakan penanya.",
-    "example": "Bikin satu garis melengkung seperti huruf C di kanvas latihan. Ulangi sekali di sebelahnya.",
+    "example": "Tarik satu garis melengkung seperti huruf C.",
     "exampleFormat": "text",
-    "result": "Kamu bisa lihat dua lengkung dan membandingkan lebar bukaannya.",
+    "result": "Satu lengkung terbentuk di kanvas.",
     "why": "Mengulang satu bentuk memudahkan kamu memperhatikan satu hal, seperti seberapa lebar lengkungnya.",
     "howTo": [
-      "Coba bikin satu C lain yang sedikit lebih besar."
+      "Tarik satu garis melengkung seperti huruf C."
     ],
-    "usage": "Pakai sebelum berlatih garis luar daun, rambut, atau bentuk bulat."
+    "usage": "Pakai sebelum berlatih garis luar daun, rambut, atau bentuk bulat.",
+    "illustration": {
+      "src": "/practice/pentab-curve.webp",
+      "alt": "Garis lengkung seperti huruf C dengan titik mulai dan panah di ujungnya."
+    }
   }
 ]
