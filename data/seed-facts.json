@@ -1567,6 +1567,11 @@
     "example": "Penjual menawarkan meja bekas seharga Rp300.000. Anggaranmu Rp250.000.",
     "exampleFormat": "text",
     "result": "Kalau Rp250.000 boleh, Kak?",
+    "negotiationFollowUp": {
+      "kind": "counteroffer",
+      "theirReply": "Paling rendah Rp275.000, Kak.",
+      "yourReply": "Makasih, Kak, tapi budget saya mentok Rp250.000, jadi saya lewat dulu ya."
+    },
     "why": "Angkanya jelas, jadi penjual bisa menerima atau memberi tawaran balik.",
     "howTo": [
       "Coba ganti angkanya dengan batas anggaranmu."
@@ -1580,6 +1585,11 @@
     "example": "Kamu dapat tawaran untuk posisi AI Engineer yang juga membantu memantau hasil sistem setelah rilis.",
     "exampleFormat": "text",
     "result": "Melihat tanggung jawab memantau hasil setelah rilis, apakah masih ada ruang untuk menyesuaikan tawarannya?",
+    "negotiationFollowUp": {
+      "kind": "refusal",
+      "theirReply": "Untuk posisi ini, tawaran gajinya sudah final.",
+      "yourReply": "Baik, boleh saya pelajari dulu paketnya dan kasih kabar besok?"
+    },
     "why": "Perekrut tahu bagian dari pekerjaan yang jadi dasar permintaanmu.",
     "howTo": [
       "Coba ganti bagian tanggung jawab dengan satu tugas dari lowonganmu."
@@ -1593,6 +1603,11 @@
     "example": "Tim butuh hasil hari ini, tapi kamu baru bisa menyelesaikan laporan lengkap besok.",
     "exampleFormat": "text",
     "result": "Saya bisa kirim ringkasannya sore ini dan laporan lengkap besok pagi.\nApakah ringkasannya cukup buat rapat hari ini?",
+    "negotiationFollowUp": {
+      "kind": "refusal",
+      "theirReply": "Ringkasan saja belum cukup buat rapat.",
+      "yourReply": "Bagian mana yang paling dibutuhkan untuk rapat supaya saya bisa dahulukan?"
+    },
     "why": "Tim bisa menilai apakah kiriman pertama cukup untuk kebutuhan yang mendesak.",
     "howTo": [
       "Coba sebut satu bagian yang bisa kamu kirim lebih dulu."
@@ -1606,6 +1621,11 @@
     "example": "Klien memesan dua ilustrasi dan sekarang minta satu versi tambahan.",
     "exampleFormat": "text",
     "result": "Saya bisa buat versi tambahannya.\nBoleh kita sepakati dulu biaya dan jadwal untuk versi itu?",
+    "negotiationFollowUp": {
+      "kind": "refusal",
+      "theirReply": "Kami nggak punya anggaran tambahan untuk versi itu.",
+      "yourReply": "Kalau begitu, kita bisa tukar salah satu dari dua ilustrasi yang disepakati dengan versi itu."
+    },
     "why": "Kalian bisa memutuskan tambahannya dengan tahu apa yang berubah.",
     "howTo": [
       "Coba sebut satu permintaan tambahan yang biasanya butuh waktu ekstra."
@@ -1619,6 +1639,11 @@
     "example": "Kamu dan teman serumah sama-sama sibuk. Kamu masih bisa masak, tapi sulit sempat cuci piring.",
     "exampleFormat": "text",
     "result": "Aku bisa masak malam ini, boleh kamu yang cuci piring?",
+    "negotiationFollowUp": {
+      "kind": "counteroffer",
+      "theirReply": "Aku baru sempat cuci piring besok pagi.",
+      "yourReply": "Boleh, kita rendam dulu piringnya malam ini, ya?"
+    },
     "why": "Kalian sama-sama tahu bagian yang ditawarkan dan yang diminta.",
     "howTo": [
       "Coba ganti masak dan cuci piring dengan dua tugas yang lagi kamu bagi."
@@ -1632,6 +1657,11 @@
     "example": "Kamu ada keperluan Sabtu pagi dan bisa menggantikan jadwal rekanmu Minggu pagi.",
     "exampleFormat": "text",
     "result": "Boleh tukar jadwal?\nKalau kamu bisa ambil Sabtu pagi, aku bisa gantiin kamu Minggu pagi.",
+    "negotiationFollowUp": {
+      "kind": "refusal",
+      "theirReply": "Aku nggak bisa ambil Sabtu pagi.",
+      "yourReply": "Oke, makasih sudah jawab, nanti aku cek apakah ada rekan lain yang bisa."
+    },
     "why": "Rekanmu bisa langsung cek apakah kedua jadwalnya cocok.",
     "howTo": [
       "Coba ganti dua jadwalnya dengan waktu yang memang bisa kamu tepati."
@@ -1645,6 +1675,11 @@
     "example": "Temanmu ngajak makan di tempat mahal, tapi kamu lagi membatasi pengeluaran.",
     "exampleFormat": "text",
     "result": "Aku lagi pengin hemat, gimana kalau kita makan di warung dekat sini?",
+    "negotiationFollowUp": {
+      "kind": "counteroffer",
+      "theirReply": "Kalau tetap ke tempat itu, gimana kalau patungan satu menu?",
+      "yourReply": "Boleh kita cek harganya dulu supaya bagianku tetap masuk budget?"
+    },
     "why": "Temanmu tahu kebutuhanmu dan masih punya pilihan untuk ketemu.",
     "howTo": [
       "Coba pilih satu tempat yang nyaman buat anggaranmu."
@@ -1658,6 +1693,11 @@
     "example": "Penyewa studio menolak potongan harga untuk kelas gambar, tapi kamu bisa memilih jam lain.",
     "exampleFormat": "text",
     "result": "Kalau harganya tetap, ada pilihan jam lain yang biayanya lebih rendah?",
+    "negotiationFollowUp": {
+      "kind": "counteroffer",
+      "theirReply": "Harga itu cuma bisa kalau kamu ambil jam pagi.",
+      "yourReply": "Boleh kirim pilihan jam paginya supaya saya bisa cek jadwal?"
+    },
     "why": "Kamu membuka pilihan lewat jadwal tanpa mengulang tawaran yang sama.",
     "howTo": [
       "Coba pilih satu hal yang bisa kamu ubah selain harga."
@@ -1671,6 +1711,11 @@
     "example": "Seseorang menawarkan jadwal proyek baru dan ingin jawaban saat itu juga.",
     "exampleFormat": "text",
     "result": "Boleh saya cek jadwal dulu dan kasih kabar besok siang?",
+    "negotiationFollowUp": {
+      "kind": "counteroffer",
+      "theirReply": "Besok siang kelamaan, kalau besok jam sembilan bisa?",
+      "yourReply": "Saya cek jadwal malam ini dan kabari sebelum jam sembilan besok, ya."
+    },
     "why": "Kamu dapat waktu untuk mengecek, dan mereka tahu kapan menunggu jawaban.",
     "howTo": [
       "Coba pilih satu waktu yang realistis buat memberi kabar."
@@ -1684,6 +1729,11 @@
     "example": "Kamu diminta mulai proyek akhir pekan ini, padahal waktu luangmu baru ada minggu depan.",
     "exampleFormat": "text",
     "result": "Terima kasih sudah ngajak, tapi saya belum bisa mulai akhir pekan ini.",
+    "negotiationFollowUp": {
+      "kind": "counteroffer",
+      "theirReply": "Kalau mulai Minggu sore masih bisa?",
+      "yourReply": "Minggu sore juga belum bisa, tapi saya bisa mulai Senin kalau masih cocok."
+    },
     "why": "Orang lain tahu keputusanmu dan bisa mencari pilihan lain.",
     "howTo": [
       "Coba ganti akhir pekan ini dengan batas yang ingin kamu sampaikan."

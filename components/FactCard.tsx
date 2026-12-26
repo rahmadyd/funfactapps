@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { categoryUsesCode, getCodeLines, hasCodeExample, PYTHON_FRAMEWORKS, PYTHON_FRAMEWORK_LABELS, type Fact } from "@/lib/schema";
 import { readLegacyJapaneseExamples } from "@/lib/japanese";
+import { getNegotiationFollowUp } from "@/lib/seed-facts";
 import { saveFavorite, removeFavorite, getFavorites } from "@/lib/storage";
 import { useState, useEffect } from "react";
 
@@ -549,6 +550,8 @@ export default function FactCard({
   const [codeStep, setCodeStep] = useState(0);
   const [bodyExpanded, setBodyExpanded] = useState(false);
   const [showMoreActions, setShowMoreActions] = useState(false);
+  const negotiationFollowUp = getNegotiationFollowUp(fact);
+  const followUpLabel = negotiationFollowUp?.kind === "counteroffer" ? "Kalau dia nawar balik" : "Kalau dia menolak";
 
   // Reset on new fact
   useEffect(() => {
@@ -587,7 +590,10 @@ export default function FactCard({
 
   const handleCopyFact = async () => {
     try {
-      const shareText = `💡 ${fact.title}\n\n${fact.body}\n\nContoh:\n${fact.example}\n\n${fact.result}\n\nVia Fun Fact Acak`;
+      const followUpText = negotiationFollowUp
+        ? `\n\n${followUpLabel}\nDia: ${negotiationFollowUp.theirReply}\nKamu bisa jawab: ${negotiationFollowUp.yourReply}`
+        : "";
+      const shareText = `💡 ${fact.title}\n\n${fact.body}\n\nContoh:\n${fact.example}\n\n${fact.result}${followUpText}\n\nVia Fun Fact Acak`;
       await navigator.clipboard.writeText(shareText);
       setCopiedFact(true);
       setTimeout(() => setCopiedFact(false), 2000);
@@ -892,6 +898,21 @@ export default function FactCard({
             <div className="mt-1">
               {isConversationPractice ? <SpokenExample key={fact.title} answer={fact.result} /> : renderFormattedResult(fact.result, isCodeExample)}
             </div>
+            {negotiationFollowUp && (
+              <details key={fact.title} className="mt-2 border-t border-zinc-200 dark:border-zinc-700">
+                <summary className="cursor-pointer py-3 text-sm font-medium text-zinc-800 dark:text-zinc-200">{followUpLabel}</summary>
+                <dl className="space-y-3 pb-1 leading-relaxed text-zinc-800 dark:text-zinc-200">
+                  <div>
+                    <dt className="text-sm font-medium text-zinc-600 dark:text-zinc-400">Dia</dt>
+                    <dd>{negotiationFollowUp.theirReply}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm font-semibold">Kamu bisa jawab</dt>
+                    <dd>{negotiationFollowUp.yourReply}</dd>
+                  </div>
+                </dl>
+              </details>
+            )}
             {explainsResultInline && (
               <p className="mt-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
                 <strong>Kenapa hasilnya begitu? </strong>

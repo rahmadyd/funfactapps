@@ -507,14 +507,14 @@ Skema JSON:
   "example": string,
   "exampleFormat": "code" atau "text",
 ${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris jika exampleFormat code,\n' : ""}${category === "japanese" ? '  "japaneseExamples": array objek { japanese: string, romaji: string, label: string (wajib untuk dua contoh) },\n' : ""}  "result": string,
-  "why": string,
+${category === "negosiasi" ? '  "negotiationFollowUp": { "kind": "refusal" atau "counteroffer", "theirReply": string, "yourReply": string },\n' : ""}  "why": string,
   "howTo": array berisi 1-4 string,
   "usage": string,
   "quote": string (opsional)
 }`;
 
   const categorySpecificRules: Record<Category, string> = {
-    negosiasi: "Buat satu latihan negosiasi pemula untuk subtopik terpilih. Judul singkat menyebut situasi, body memberi satu cara menyikapinya, dan example memuat satu konteks konkret dengan exampleFormat text. Di result, tulis satu kalimat pendek yang bisa langsung diucapkan, maksimal 150 karakter. Tambahkan paling banyak satu kalimat pendek di baris kedua jika perlu. Pakai bahasa santai dan sopan, aku atau saya sesuai lawan bicara. Beri usul atau batas yang jelas, dengan ruang bagi lawan bicara untuk menjawab. Jika tawaran ditolak, contoh boleh berupa alternatif, minta waktu, atau berhenti dengan sopan. Di why, jelaskan satu alasan praktis dalam satu kalimat. Di howTo, tulis tepat satu latihan kecil, misalnya ganti angka atau waktu dengan versimu. Di usage, beri satu kalimat tentang kapan kalimat itu berguna. Pakai situasi fiktif dan hindari ancaman, manipulasi, jargon, kutipan, skor, serta daftar panjang.",
+    negosiasi: "Buat satu latihan negosiasi pemula untuk subtopik terpilih. Judul menyebut satu situasi, body memberi satu cara menyikapinya, dan example memuat satu konteks konkret dengan exampleFormat text. Di result, tulis satu kalimat pendek yang bisa langsung diucapkan, maksimal 150 karakter. Tambahkan paling banyak satu kalimat pendek di baris kedua jika perlu. Isi negotiationFollowUp dengan tepat satu kelanjutan untuk percakapan yang sama. Gunakan kind refusal saat mereka menolak, atau counteroffer saat mereka mengajukan tawaran lain. Isi theirReply dengan ucapan mereka setelah result, lalu yourReply dengan ucapan yang bisa dipakai pembaca. Masing-masing satu kalimat pendek maksimal 150 karakter, tanpa label atau tanda kutip. Pertahankan orang, angka, waktu, dan batas dari situasi awal. Balas tawaran dengan satu langkah wajar, misalnya beri alternatif, minta waktu, atau akhiri dengan sopan jika batasnya tidak cocok. Pakai aku atau saya sesuai lawan bicara. Di why, jelaskan satu alasan praktis. Di howTo, tulis tepat satu latihan kecil. Di usage, beri satu kalimat tentang kapan ini berguna. Gunakan situasi fiktif dan hindari ancaman, manipulasi, jargon, kutipan, skor, serta daftar panjang.",
     fastapi: "Tunjukkan satu bagian kecil API FastAPI, misalnya menghubungkan URL GET ke fungsi atau membaca nilai query. Cantumkan URL yang dipakai dan hasil JSON-nya.",
     flask: "Tunjukkan satu route Flask dengan balasan teks, nilai di jalur URL, atau parameter query. Cantumkan contoh URL dan respons yang sesuai.",
     gradio: "Tunjukkan Gradio Interface yang menghubungkan satu fungsi Python ke masukan dan keluaran sederhana. Pakai fungsi lokal dan jelaskan aksi pengguna sebelum menyebut hasil.",

@@ -64,6 +64,7 @@ const workedContent = z.string().refine((value) => {
     && !/^[-–—.…?*`_\s]+$/.test(content)
     && !/^(?:n\s*\/\s*a|tbd|placeholder|belum tersedia|tidak ada (?:contoh|hasil))\.?$/i.test(content);
 }, "Isi contoh atau hasil harus konkret.");
+const spokenLine = workedContent.pipe(nonEmptyText.max(150).refine((text) => !/[\r\n]/.test(text)));
 
 export const FactSchema = z.object({
   category: z.enum([...CATEGORIES, ...archivedCategories]),
@@ -82,6 +83,11 @@ export const FactSchema = z.object({
     label: nonEmptyText.max(36).optional(),
   })).min(1).max(2).optional(),
   result: workedContent,
+  negotiationFollowUp: z.object({
+    kind: z.enum(["refusal", "counteroffer"]),
+    theirReply: spokenLine,
+    yourReply: spokenLine,
+  }).optional(),
   why: nonEmptyText,
   howTo: z.array(nonEmptyText).min(1).max(8),
   usage: nonEmptyText,
@@ -141,6 +147,10 @@ export const PracticeFactSchema = FactSchema
   }, {
     path: ["result"],
     message: "Beri satu atau dua kalimat singkat dan satu langkah latihan.",
+  })
+  .refine((fact) => fact.category !== "negosiasi" || Boolean(fact.negotiationFollowUp), {
+    path: ["negotiationFollowUp"],
+    message: "Beri satu contoh penolakan atau tawaran balik, lalu satu jawaban yang cocok.",
   });
 
 export const FACT_REQUEST_TIMEOUT_MS = 6000;

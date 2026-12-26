@@ -18,6 +18,12 @@ export function getCuratedCards(category: Category): Fact[] | undefined {
   return curatedCards[category];
 }
 
+export function getNegotiationFollowUp(fact: Fact): Fact["negotiationFollowUp"] {
+  if (fact.category !== "negosiasi") return;
+  return fact.negotiationFollowUp ?? seedFacts.find((card) => card.category === "negosiasi"
+    && card.title === fact.title && card.example === fact.example && card.result === fact.result)?.negotiationFollowUp;
+}
+
 export function pickSeedFact(category: Category, recent: string[]): Fact | undefined {
   const matching = getCuratedCards(category) ?? seedFacts.filter((fact) => fact.category === category);
   let pool = matching.filter((fact) => !recent.includes(fact.title));
