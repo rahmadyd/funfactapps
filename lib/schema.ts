@@ -1,8 +1,24 @@
 import { z } from "zod";
 import { hasJapanese } from "./japanese";
 
+export const PYTHON_FRAMEWORKS = ["fastapi", "flask", "gradio", "streamlit", "chainlit", "nicegui", "django"] as const;
+
+export const PYTHON_FRAMEWORK_LABELS: Record<(typeof PYTHON_FRAMEWORKS)[number], string> = {
+  fastapi: "FastAPI",
+  flask: "Flask",
+  gradio: "Gradio",
+  streamlit: "Streamlit",
+  chainlit: "Chainlit",
+  nicegui: "NiceGUI",
+  django: "Django",
+};
+
+const archivedCategories = ["htmlcss", "react", "tailwind", "nodejs"] as const;
+
 export const CATEGORIES = [
   "python",
+  "programminglogic",
+  ...PYTHON_FRAMEWORKS,
   "rust",
   "llm",
   "everydayenglish",
@@ -10,8 +26,6 @@ export const CATEGORIES = [
   "design",
   "japanese",
   "machinelearning",
-  "react",
-  "nodejs",
   "sql",
   "nosql",
   "excel",
@@ -22,18 +36,18 @@ export const CATEGORIES = [
   "git",
   "cicd",
   "docker",
-  "tailwind",
   "publicspeaking",
   "confidence",
   "interview",
   // Fase 1 — Software Engineering
   "javascript",
-  "htmlcss",
   "dsa",
   "networking",
   "restapi",
   "testing",
 ] as const;
+export const CategorySchema = z.enum(CATEGORIES);
+export type Category = z.infer<typeof CategorySchema>;
 
 const nonEmptyText = z.string().trim().min(1);
 const workedContent = z.string().refine((value) => {
@@ -48,7 +62,7 @@ const workedContent = z.string().refine((value) => {
 }, "Isi contoh atau hasil harus konkret.");
 
 export const FactSchema = z.object({
-  category: z.enum(CATEGORIES),
+  category: z.enum([...CATEGORIES, ...archivedCategories]),
   title: nonEmptyText.max(250),
   body: nonEmptyText,
   example: workedContent,
@@ -67,15 +81,13 @@ export const FactSchema = z.object({
 });
 
 export type Fact = z.infer<typeof FactSchema>;
-export type Category = Fact["category"];
 
-const codeCategories: readonly Category[] = [
-  "python", "rust", "machinelearning", "react", "nodejs", "sql", "nosql",
-  "excel", "linux", "git", "cicd", "docker", "tailwind",
-  "javascript", "htmlcss", "dsa", "networking", "restapi", "testing",
+const codeCategories: readonly Fact["category"][] = [
+  "python", "programminglogic", ...PYTHON_FRAMEWORKS, ...archivedCategories, "rust", "machinelearning", "sql", "nosql",
+  "excel", "linux", "git", "cicd", "docker", "javascript", "dsa", "networking", "restapi", "testing",
 ];
 
-export function categoryUsesCode(category: Category): boolean {
+export function categoryUsesCode(category: Fact["category"]): boolean {
   return codeCategories.includes(category);
 }
 
@@ -97,14 +109,18 @@ export const PracticeFactSchema = FactSchema
     path: ["japaneseExamples"],
     message: "Pasangkan setiap contoh Jepang dengan romajinya dan beri label jika ada dua bentuk.",
   })
-  .refine((fact) => fact.category !== "python" || fact.exampleFormat === "code", {
+  .refine((fact) => (
+    (fact.category !== "python" && fact.category !== "programminglogic") || fact.exampleFormat === "code"
+  ), {
     path: ["exampleFormat"],
     message: "Contoh Python harus berupa kode.",
   })
   .refine((fact) => {
     if (!hasCodeExample(fact)) return true;
     const lineCount = getCodeLines(fact.example).length;
-    return fact.codeWalkthrough?.length === lineCount && (fact.category !== "python" || lineCount <= 4);
+    if (fact.category === "python" && lineCount > 4) return false;
+    if (fact.category === "programminglogic" && (lineCount < 2 || lineCount > 6)) return false;
+    return fact.codeWalkthrough?.length === lineCount;
   }, {
     path: ["codeWalkthrough"],
     message: "Beri satu penjelasan untuk tiap baris kode yang tidak kosong.",

@@ -101,8 +101,6 @@ export async function POST(req: Request) {
         (bodyJson as Record<string, unknown>).category = "git";
       if (rawCat === "ci/cd" || rawCat === "ci-cd" || rawCat === "ci_cd")
         (bodyJson as Record<string, unknown>).category = "cicd";
-      if (rawCat === "tailwindcss")
-        (bodyJson as Record<string, unknown>).category = "tailwind";
       if (
         rawCat === "publicspeaking" ||
         rawCat === "public-speaking" ||
@@ -121,8 +119,6 @@ export async function POST(req: Request) {
         (bodyJson as Record<string, unknown>).category = "confidence";
       if (rawCat === "js" || rawCat === "typescript" || rawCat === "ts" || rawCat === "js/ts")
         (bodyJson as Record<string, unknown>).category = "javascript";
-      if (rawCat === "html" || rawCat === "css" || rawCat === "html/css" || rawCat === "html-css")
-        (bodyJson as Record<string, unknown>).category = "htmlcss";
       if (rawCat === "algorithms" || rawCat === "data-structures" || rawCat === "algo")
         (bodyJson as Record<string, unknown>).category = "dsa";
       if (rawCat === "http" || rawCat === "network" || rawCat === "networking-http")

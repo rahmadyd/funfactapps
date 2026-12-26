@@ -1,4 +1,4 @@
-import { CATEGORIES, categoryUsesCode, type Category } from "./schema";
+import { CATEGORIES, categoryUsesCode, PYTHON_FRAMEWORKS, type Category } from "./schema";
 
 export const pythonSubtopics = [
   "menampilkan satu pesan dengan print()",
@@ -10,6 +10,16 @@ export const pythonSubtopics = [
   "mengulang tugas sederhana dengan for",
   "membuat dan memanggil fungsi tanpa argumen"
 ];
+
+const pythonFrameworkSubtopics: Record<(typeof PYTHON_FRAMEWORKS)[number], string[]> = {
+  fastapi: ["balas satu GET dengan JSON", "ambil nama dari jalur URL", "nilai bawaan parameter query"],
+  flask: ["balas satu route dengan teks", "ambil nama dari jalur URL", "baca satu parameter query"],
+  gradio: ["hubungkan fungsi Python dengan kotak teks", "masukan dan keluaran angka", "contoh masukan yang bisa diklik"],
+  streamlit: ["tampilkan satu teks", "baca nama dari widget", "pakai nilai slider"],
+  chainlit: ["sapa saat chat dibuka", "baca isi pesan", "tampilkan satu langkah saat merespons"],
+  nicegui: ["tampilkan label", "jalankan fungsi saat tombol diklik", "ambil nilai dari input teks"],
+  django: ["view yang mengirim teks", "hubungkan URL dengan view", "view yang mengirim JSON"],
+};
 
 export const rustSubtopics = [
   "menampilkan teks dengan println!",
@@ -99,35 +109,6 @@ export const machinelearningSubtopics = [
   "neural networks basics",
   "dimensionality reduction",
   "anomaly detection"
-];
-
-export const reactSubtopics = [
-  "useState batching dan asynchronous state update",
-  "useEffect dependency array dan cleanup function",
-  "key prop pada rendering list dan reconciliation",
-  "useMemo dan useCallback: kapan perlu vs prematur",
-  "useRef untuk manipulasi DOM dan mutable state tanpa re-render",
-  "controlled vs uncontrolled components pada form",
-  "custom hooks untuk modularisasi logika bisnis",
-  "aturan Hooks (Rules of Hooks & call order)",
-  "React.memo dan pencegahan re-render yang tidak perlu",
-  "React Server Components (RSC) vs Client Components",
-  "lifting state up dan unidirectional data flow",
-  "Suspense dan Error Boundaries untuk penanganan loading & error"
-];
-
-export const nodejsSubtopics = [
-  "Event Loop (Call Stack, Microtask queue, Macrotask queue)",
-  "Non-blocking asynchronous I/O vs synchronous execution",
-  "Buffer dan Streams untuk hemat memori saat baca/tulis data besar",
-  "CommonJS (require) vs ES Modules (import/export)",
-  "process.nextTick vs setImmediate timing",
-  "fs/promises untuk operasi file async yang bersih",
-  "Worker Threads vs Cluster module untuk CPU-heavy task",
-  "Environment variables (process.env) dan pengelolaan secret",
-  "Error handling async/await dan uncaughtException / unhandledRejection",
-  "NPM semantic versioning (tilde ~ vs caret ^)",
-  "Event Emitter pattern dan arsitektur decoupled"
 ];
 
 export const sqlSubtopics = [
@@ -270,21 +251,6 @@ export const dockerSubtopics = [
   "Healthcheck instruction untuk pantau kesiapan container otomatis"
 ];
 
-export const tailwindSubtopics = [
-  "Filosofi Utility-First: kenapa bukan inline style dan anti class bloat",
-  "Arbitrary Values [value]: custom spacing, colors, dan calc() instan",
-  "Modifier State & Pseudo-class (hover, focus-visible, active, disabled)",
-  "Parent & Sibling States (group-hover, peer-checked, group-focus)",
-  "Responsive Design: mobile-first breakpoint (sm, md, lg, xl, 2xl)",
-  "Dark Mode strategy: selector class vs system media query",
-  "Container Queries (@container, @md, @lg) untuk komponen modular",
-  "Grid & Flexbox modern utilities (gap, place-items, col-span)",
-  "Tipografi & @tailwindcss/typography plugin (prose class)",
-  "Kapan memakai @apply vs kapan @apply menjadi anti-pattern",
-  "Tailwind JIT engine: zero-config engine & optimasi build instant",
-  "Gradient, backdrop-blur, dan Glassmorphism utilities"
-];
-
 export const publicspeakingSubtopics = [
   "Menolak permintaan kerja dengan alasan dan alternatif yang jelas",
   "Menjawab pertanyaan spontan di rapat dengan poin, alasan, dan contoh",
@@ -315,19 +281,15 @@ export const javascriptSubtopics = [
   "error handling (try/catch, custom errors)"
 ];
 
-export const htmlcssSubtopics = [
-  "semantic HTML (header, main, nav, article, section)",
-  "Flexbox layout (justify-content, align-items, gap)",
-  "CSS Grid (grid-template, fr unit, auto-fit/fill)",
-  "CSS Selectors (specificity, pseudo-classes, pseudo-elements)",
-  "CSS Variables (custom properties \u0026 theming)",
-  "Responsive design (media queries, mobile-first)",
-  "Position (static, relative, absolute, fixed, sticky)",
-  "Box Model (margin, padding, border, box-sizing)",
-  "Accessibility (aria, alt, role, focus management)",
-  "CSS animations dan transitions",
-  "Forms dan validasi HTML5",
-  "BEM naming convention dan CSS architecture"
+const programmingLogicSubtopics = [
+  "mengikuti perubahan nilai dari atas ke bawah",
+  "mengecek angka yang tepat di batas syarat if",
+  "mengecek dua syarat sekaligus dengan and",
+  "memilih minimal satu syarat dengan or",
+  "memahami kenapa elif hanya dipilih jika syarat sebelumnya gagal",
+  "mengikuti angka yang keluar dari range",
+  "menghitung item yang memenuhi satu syarat di dalam loop",
+  "menjumlahkan nilai sedikit demi sedikit di dalam loop",
 ];
 
 export const dsaSubtopics = [
@@ -429,6 +391,10 @@ export function getRandomSubtopic(category: Category): string {
   switch (category) {
     case "python":
       return pythonSubtopics[Math.floor(Math.random() * pythonSubtopics.length)];
+    case "fastapi": case "flask": case "gradio": case "streamlit": case "chainlit": case "nicegui": case "django": {
+      const topics = pythonFrameworkSubtopics[category];
+      return topics[Math.floor(Math.random() * topics.length)];
+    }
     case "rust":
       return rustSubtopics[Math.floor(Math.random() * rustSubtopics.length)];
     case "llm":
@@ -443,10 +409,6 @@ export function getRandomSubtopic(category: Category): string {
       return japaneseSubtopics[Math.floor(Math.random() * japaneseSubtopics.length)];
     case "machinelearning":
       return machinelearningSubtopics[Math.floor(Math.random() * machinelearningSubtopics.length)];
-    case "react":
-      return reactSubtopics[Math.floor(Math.random() * reactSubtopics.length)];
-    case "nodejs":
-      return nodejsSubtopics[Math.floor(Math.random() * nodejsSubtopics.length)];
     case "sql":
       return sqlSubtopics[Math.floor(Math.random() * sqlSubtopics.length)];
     case "nosql":
@@ -467,8 +429,6 @@ export function getRandomSubtopic(category: Category): string {
       return cicdSubtopics[Math.floor(Math.random() * cicdSubtopics.length)];
     case "docker":
       return dockerSubtopics[Math.floor(Math.random() * dockerSubtopics.length)];
-    case "tailwind":
-      return tailwindSubtopics[Math.floor(Math.random() * tailwindSubtopics.length)];
     case "publicspeaking":
       return publicspeakingSubtopics[Math.floor(Math.random() * publicspeakingSubtopics.length)];
     case "confidence":
@@ -477,10 +437,10 @@ export function getRandomSubtopic(category: Category): string {
       return interviewSubtopics[Math.floor(Math.random() * interviewSubtopics.length)];
     case "javascript":
       return javascriptSubtopics[Math.floor(Math.random() * javascriptSubtopics.length)];
-    case "htmlcss":
-      return htmlcssSubtopics[Math.floor(Math.random() * htmlcssSubtopics.length)];
     case "dsa":
       return dsaSubtopics[Math.floor(Math.random() * dsaSubtopics.length)];
+    case "programminglogic":
+      return programmingLogicSubtopics[Math.floor(Math.random() * programmingLogicSubtopics.length)];
     case "networking":
       return networkingSubtopics[Math.floor(Math.random() * networkingSubtopics.length)];
     case "restapi":
@@ -500,6 +460,9 @@ export function buildMessages(category: Category, avoid: string[] = []) {
     "satu detail yang mudah luput bagi pemula",
   ];
   const randomAngle = angles[Math.floor(Math.random() * angles.length)];
+  const frameworkNote = PYTHON_FRAMEWORKS.some((id) => id === category)
+    ? "Pakai Python saja untuk cuplikan pemula. Fokus satu tugas dan jelaskan apa yang dilihat pengguna setelah aksi sederhana. Sebut berkas atau konteks jika cuplikannya bergantung pada aplikasi yang sudah ada. Beri satu perubahan kecil yang bisa dicoba. Lewati HTML, CSS, JavaScript, deployment, dan konfigurasi panjang."
+    : "";
 
   const systemPrompt = `Tulis satu kartu belajar singkat dalam bahasa Indonesia, seperti teman yang lagi menjelaskan sesuatu ke pemula.
 
@@ -530,6 +493,13 @@ ${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris 
 }`;
 
   const categorySpecificRules: Record<Category, string> = {
+    fastapi: "Tunjukkan satu bagian kecil API FastAPI, misalnya menghubungkan URL GET ke fungsi atau membaca nilai query. Cantumkan URL yang dipakai dan hasil JSON-nya.",
+    flask: "Tunjukkan satu route Flask dengan balasan teks, nilai di jalur URL, atau parameter query. Cantumkan contoh URL dan respons yang sesuai.",
+    gradio: "Tunjukkan Gradio Interface yang menghubungkan satu fungsi Python ke masukan dan keluaran sederhana. Pakai fungsi lokal dan jelaskan aksi pengguna sebelum menyebut hasil.",
+    streamlit: "Gunakan satu elemen atau widget Streamlit seperti write, text_input, atau slider. Jelaskan nilai yang dipilih dan hasil yang muncul di halaman.",
+    chainlit: "Tunjukkan satu momen di chat Chainlit dengan balasan lokal, misalnya sapaan, membaca pesan, atau satu Step. Jelaskan satu aksi pengguna dan teks yang terlihat.",
+    nicegui: "Gunakan satu komponen dasar NiceGUI atau satu aksi tombol yang ditangani fungsi Python. Sebut apa yang tampil sebelum atau sesudah aksi.",
+    django: "Tunjukkan satu view Django atau pemetaan URL Python. Sebut apakah cuplikan untuk views.py atau urls.py pada proyek yang sudah disiapkan. Gunakan respons teks atau JSON sederhana.",
     python: "Anggap ini kali pertama pembaca belajar Python. Jelaskan satu konsep dasar dari subtopik yang dipilih. Pakai nama seperti nama, harga, atau buah. Di example, beri 1-4 baris kode Python 3 utuh yang bisa langsung dijalankan, tanpa impor, pustaka tambahan, masukan ketik, atau trik satu baris. Pakai exampleFormat code dan tulis output persis di result. Isi codeWalkthrough dengan satu penjelasan pendek untuk setiap baris kode yang tidak kosong, sesuai urutannya. Jelaskan simbol atau kata yang baru muncul, bagian mana yang dijalankan, dan apa arti spasi di awal jika relevan. Hindari membocorkan output persis di penjelasan. Di body, jelaskan intinya dengan satu kalimat pendek. Di why, jelaskan kenapa hasilnya begitu. Di howTo, beri satu perubahan kecil yang bisa dicoba. Hindari generator, comprehension, class, file, dan detail internal Python.",
     rust: "Anggap pembaca baru mulai belajar Rust. Bahas satu konsep dari subtopik. Pakai exampleFormat code dan beri program Rust utuh dengan fn main, tanpa crate tambahan atau masukan ketik. Tulis keluaran persis di result. Di why, jelaskan satu bagian kode dengan bahasa sederhana, seperti tanda seru di println! atau kapan perlu mut. Beri satu perubahan kecil untuk dicoba. Hindari kepemilikan lanjutan, lifetime, trait, async, dan unsafe.",
     llm: "Bahas satu konsep AI berbasis LLM dengan bahasa pemula. Pakai exampleFormat text dan skenario pendek dari catatan, dokumen, atau alat baca. Untuk RAG, tunjukkan potongan sumber yang ditemukan dan jawaban yang merujuk ke sumber. Untuk Document AI, tunjukkan satu informasi yang diambil dan cara mengeceknya. Untuk agent atau alur agentic, tunjukkan langkah memilih alat, membaca, mengecek, dan berhenti sesuai tujuan. Pakai data fiktif dan alat baca saja. Jelaskan istilah seperti RAG saat pertama muncul. Result harus langsung menjawab atau menunjukkan hasil dari contoh yang sama.",
@@ -538,8 +508,6 @@ ${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris 
     design: "Ini kategori Ilustrasi Digital untuk pemula, mencakup gambar raster dan vektor. Pakai exampleFormat text. Pilih satu teknik dan satu objek sederhana yang bisa langsung digambar, seperti daun, gelas, wajah, atau karakter kecil. Misalnya atur pegangan kurva vektor, atur layer sketsa dan garis bersih, atau tentukan sisi gelap dari arah cahaya. Jelaskan istilah baru dengan kata sehari-hari. Di result, ceritakan perubahan yang bisa dilihat pada gambar. Di howTo, beri satu atau dua langkah kecil untuk dicoba di aplikasi gambar apa pun yang mendukung teknik itu. Fokus pada menggambar, hindari poster, logo, kemasan, tipografi, dan layout cetak.",
     japanese: "Pakai bahasa Jepang pemula JLPT N5, satu pola per kartu. Pakai exampleFormat text. Isi japaneseExamples dengan satu contoh pendek, atau dua jika benar-benar membandingkan bentuk. Setiap objek punya japanese berisi satu bentuk Jepang dengan furigana kanji{hiragana}, misalnya 学生{がくせい}, dan romaji yang hanya berisi cara baca bentuk itu dengan huruf Latin. Kalau ada dua bentuk, beri label singkat dalam bahasa Indonesia, misalnya Positif dan Negatif untuk bentuk nai, atau Satu buku dan Dua buku untuk penghitung. Untuk jumlah, gunakan angka dan kata penghitung yang sesuai. Salin pasangan yang sama ke example, satu baris Jepang lalu satu baris romaji per pasangan. Isi result dengan satu arti per contoh, urut dan gunakan label yang sama jika ada dua. Taruh catatan tambahan pendek di why. Isi howTo dengan satu hal kecil yang bisa dicoba.",
     machinelearning: "Fokus pada pilihan model, data, atau evaluasi. Beri dataset mini, perbandingan hasil eksperimen, atau pseudocode sesuai subtopik. Jelaskan hasil yang bisa disimpulkan dari contoh dan satu batasannya. Jangan mengklaim akurasi atau keunggulan yang tidak ditunjukkan contoh.",
-    react: "Pusatkan kartu pada perilaku React seperti render, props, state, Hooks, atau boundaries. Beri potongan komponen yang relevan dan jelaskan aksi pengguna serta hasil render. Gunakan skenario untuk konsep arsitektur. Sebutkan versi atau mode React jika perilakunya bergantung pada itu.",
-    nodejs: "Fokus pada perilaku runtime Node.js, modul bawaan, I/O, atau tooling ekosistem. Beri cuplikan runtime atau urutan operasi yang bisa ditelusuri. Sebutkan konteks modul dan versi jika memengaruhi hasil, terutama untuk event loop dan sistem modul.",
     sql: "Fokus pada query, data relasional, indeks, dan transaksi. Beri data mini dan query beserta hasilnya, atau skenario relasional untuk desain dan transaksi. Sebut dialek bila sintaks atau hasilnya berbeda antar mesin. Jangan menjanjikan urutan baris tanpa dasar dari query.",
     nosql: "Fokus pada pemodelan dokumen, key-value, partisi, atau konsistensi. Sebut mesin atau model penyimpanan yang dipakai. Beri dokumen, operasi, atau skenario mini dan jelaskan konsekuensi untuk pembacaan, penulisan, atau penyimpanan.",
     excel: "Fokus pada pekerjaan admin. Untuk rumus, cantumkan sel dan nilai masukan, rumus, lalu nilai hasil. Untuk fitur seperti PivotTable, beri tabel mini dan tindakan yang dilakukan, lalu jelaskan perubahan di lembar kerja. Sebut versi atau pemisah argumen bila relevan.",
@@ -550,13 +518,12 @@ ${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris 
     git: "Fokus pada riwayat, branch, commit, dan kolaborasi Git atau GitHub. Beri keadaan repo awal dan perintah atau skenario. Hasil menjelaskan perubahan riwayat, status, atau alur review. Bila riwayat atau berkas berubah, jelaskan dampaknya pada contoh repo uji.",
     cicd: "Fokus pada kapan dan bagaimana pipeline build, pengujian, atau rilis berjalan. Beri konfigurasi singkat atau skenario otomatisasi. Result menyebut job yang berjalan, kondisi lulus, artefak, atau keputusan deploy. Bahas eksekusi pengujian di pipeline tanpa mengubah kartu menjadi tutorial menulis tes.",
     docker: "Fokus pada image, container, volume, dan jaringan lokal container. Beri perintah, potongan konfigurasi, atau perbandingan skenario. Result menunjukkan efek pada image atau container. Hindari angka ukuran atau performa tanpa data pada contoh.",
-    tailwind: "Fokus pada penerapan utility, modifier, breakpoint, atau konfigurasi Tailwind. Beri markup atau konfigurasi yang diperlukan dan jelaskan efek pada kondisi tertentu. Sebut versi yang digunakan bila sintaks atau konfigurasi bergantung pada versi.",
     publicspeaking: "Pusatkan kartu pada hal yang bisa didengar audiens, seperti urutan pesan, jeda, atau cara menjawab. Beri satu situasi serta kalimat yang wajar diucapkan atau latihan singkat. Untuk membandingkan dua cara bicara, gunakan penanda ❌ Hindari: dan ✔ Coba bilang:. Result menyebut perbedaan yang bisa diamati, misalnya poin utama disebut lebih awal. Jangan menjamin reaksi orang lain.",
     confidence: "Pusatkan kartu pada latihan perilaku yang dilakukan dan diamati sendiri. Beri satu latihan ringan dengan patokan sederhana, misalnya berapa percobaan dilakukan atau apa yang terasa lebih mudah setelahnya. Jelaskan kegunaan latihan tanpa mengarang mekanisme biologis, menjanjikan efek instan, atau menyamakan keberhasilan dengan persetujuan orang lain.",
     interview: "Latih satu momen awal interview untuk posisi AI Engineer. Fokus pada cara ngobrol dengan pewawancara: kenalan, alasan tertarik, cerita proyek, kerja sama, atau merespons saat belum tahu. Pakai konteks AI hanya ketika membantu membayangkan situasinya. Hindari soal teknis seperti coding, rumus, arsitektur model, atau hafalan istilah. Pakai exampleFormat text. Di example, beri konteks satu baris dan satu pertanyaan yang wajar. Di result, beri contoh jawaban yang sopan, natural, dan singkat dengan saya. Kalau subtopiknya blank atau pertanyaan kurang jelas, beri satu kalimat untuk minta jeda atau klarifikasi. Untuk cerita proyek kecil, sebut tujuan, bagian yang benar-benar dikerjakan, dan apa yang dipelajari, dengan bahasa yang juga dipahami orang di luar AI. Contoh boleh dari proyek belajar, kuliah, atau magang. Di why, sebut satu hal konkret yang membuat jawaban mudah diikuti. Di howTo, beri dua langkah kecil untuk mencoba dengan pengalaman sendiri. Jangan mengarang pengalaman untuk pengguna, menilai performa, mewajibkan hafalan atau timer, menjanjikan kelulusan, atau menambahkan kutipan.",
     javascript: "Fokus pada perilaku bahasa JavaScript atau sistem tipe TypeScript. Beri kode dan keluaran yang cocok. Untuk pemeriksaan tipe, sebut hasil kompilasi atau diagnosis dan bedakan dari perilaku runtime. Jadikan fitur bahasa sebagai fokus, bukan framework atau API khusus Node.js.",
-    htmlcss: "Fokus pada HTML dan CSS standar, termasuk semantik, aksesibilitas, dan layout. Beri markup atau CSS secukupnya beserta keadaan yang diuji, misalnya lebar viewport atau fokus keyboard. Result menjelaskan efek di browser.",
     dsa: "Fokus pada operasi struktur data atau langkah algoritma. Beri masukan kecil dan pseudocode atau simulasi singkat, lalu tunjukkan keluaran atau urutan langkah. Jika menyebut kompleksitas, jelaskan asumsi dan kasusnya.",
+    programminglogic: "Latih cara menelusuri satu keputusan, perubahan nilai, atau pengulangan. Pakai exampleFormat code dan 2-6 baris Python 3 yang bisa langsung jalan tanpa impor atau input ketik. Pakai nilai kecil dan situasi sehari-hari. Di body, ajak pembaca menebak satu hal sebelum membuka hasil. Di codeWalkthrough, bantu ikuti urutan baris dengan satu kalimat per baris. Simpan keluaran persis di result. Di why, jelaskan langkah yang menentukan hasil dengan kalimat singkat. Di howTo, beri satu perubahan kecil yang bisa dicoba. Hindari framework, struktur data lanjutan, dan teori kompleksitas.",
     networking: "Ikuti jalur request di browser, jaringan, atau perantara. Beri jejak singkat koneksi, pesan, atau header, lalu jelaskan apa yang dilakukan komponen tertentu. Untuk CORS, jelaskan perilaku browser atau preflight. Untuk cache, jelaskan peran browser atau CDN. Kontrak resource, desain endpoint, token, dan izin akses masuk REST API & Auth.",
     restapi: "Fokus pada kontrak resource, bentuk respons, validasi, atau keputusan autentikasi dan otorisasi. Beri contoh request ke endpoint fiktif dengan data uji. Result menunjukkan respons atau keputusan akses dan alasannya. Bahas metode dan status sebagai keputusan dalam kontrak API. DNS, koneksi, cache browser, dan CORS preflight masuk Networking & HTTP.",
     testing: "Fokus pada cara sebuah tes memberi bukti atas satu perilaku. Beri masukan, aksi, dan assertion, atau skenario singkat jika membandingkan jenis tes. Result menjelaskan apa yang lulus atau gagal dan mengapa. Pengaturan job dan gerbang rilis masuk CI/CD.",
@@ -567,7 +534,8 @@ Subtopik: ${subtopic}
 Sudut pandang jika sesuai subtopik: ${randomAngle}
 Judul sebelumnya: ${JSON.stringify(avoid)}
 
-${categorySpecificRules[category]}`;
+${categorySpecificRules[category]}
+${frameworkNote}`;
 
   return [
     { role: "system" as const, content: systemPrompt },

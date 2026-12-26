@@ -56,22 +56,6 @@ const categories: CategoryConfig[] = [
     ariaLabel: "Fakta algoritma machine learning dan data science",
   },
   {
-    id: "react",
-    label: "React.js",
-    icon: "⚛️",
-    activeClass: "bg-cyan-600 text-white border-cyan-600 shadow-md ring-2 ring-cyan-500/25 scale-[1.03]",
-    inactiveClass: "bg-cyan-50/80 text-cyan-700 border-cyan-200/90 hover:bg-cyan-100/80 hover:border-cyan-300 shadow-sm",
-    ariaLabel: "Fakta React.js, hooks, dan frontend modern",
-  },
-  {
-    id: "nodejs",
-    label: "Node.js",
-    icon: "🟢",
-    activeClass: "bg-emerald-700 text-white border-emerald-700 shadow-md ring-2 ring-emerald-600/25 scale-[1.03]",
-    inactiveClass: "bg-emerald-50/80 text-emerald-800 border-emerald-200/90 hover:bg-emerald-100/80 hover:border-emerald-300 shadow-sm",
-    ariaLabel: "Fakta runtime Node.js dan arsitektur backend",
-  },
-  {
     id: "sql",
     label: "SQL Database",
     icon: "🗄️",
@@ -142,14 +126,6 @@ const categories: CategoryConfig[] = [
     activeClass: "bg-blue-600 text-white border-blue-600 shadow-md ring-2 ring-blue-500/25 scale-[1.03]",
     inactiveClass: "bg-blue-50/80 text-blue-700 border-blue-200/90 hover:bg-blue-100/80 hover:border-blue-300 shadow-sm",
     ariaLabel: "Fakta containerization Docker dan Docker Compose",
-  },
-  {
-    id: "tailwind",
-    label: "Tailwind CSS",
-    icon: "🌊",
-    activeClass: "bg-teal-600 text-white border-teal-600 shadow-md ring-2 ring-teal-500/25 scale-[1.03]",
-    inactiveClass: "bg-teal-50/80 text-teal-800 border-teal-200/90 hover:bg-teal-100/80 hover:border-teal-300 shadow-sm",
-    ariaLabel: "Fakta styling utility-first modern Tailwind CSS",
   },
   {
     id: "publicspeaking",

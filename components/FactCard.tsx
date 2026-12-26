@@ -1,6 +1,6 @@
 "use client";
 
-import { categoryUsesCode, getCodeLines, hasCodeExample, type Fact } from "@/lib/schema";
+import { categoryUsesCode, getCodeLines, hasCodeExample, PYTHON_FRAMEWORKS, PYTHON_FRAMEWORK_LABELS, type Fact } from "@/lib/schema";
 import { readLegacyJapaneseExamples } from "@/lib/japanese";
 import { saveFavorite, removeFavorite, getFavorites } from "@/lib/storage";
 import { useState, useEffect } from "react";
@@ -15,6 +15,11 @@ interface FactCardProps {
 }
 
 const categoryMeta: Record<string, { name: string; tagClass: string; dotClass: string }> = {
+  programminglogic: {
+    name: "Logika Pemrograman",
+    tagClass: "bg-violet-50 text-violet-800 border-violet-200/60",
+    dotClass: "bg-violet-500",
+  },
   ieltssentences: {
     name: "Kalimat IELTS",
     tagClass: "bg-amber-50 text-amber-800 border-amber-200/60",
@@ -554,6 +559,8 @@ export default function FactCard({
 
   const isCodeExample = hasCodeExample(fact);
   const isInterview = fact.category === "interview";
+  const isProgrammingLogic = fact.category === "programminglogic";
+  const explainsResultInline = isInterview || isProgrammingLogic;
   const isEnglishPhrase = fact.category === "everydayenglish" || fact.category === "ieltssentences";
   const codeLines = isCodeExample ? getCodeLines(fact.example) : [];
 
@@ -565,7 +572,7 @@ export default function FactCard({
       case "nosql": return "Query / Dokumen NoSQL";
       case "react": return "Kode Komponen / Hook";
       case "nodejs": return "Kode Runtime Node.js";
-      case "python": return "Kode Python";
+      case "python": case "programminglogic": return "Kode Python";
       case "rust": return "Kode Rust";
       case "llm": return "Contoh singkat";
       case "machinelearning": return "Pseudocode / Kode ML";
@@ -599,12 +606,14 @@ export default function FactCard({
       case "publicspeaking": return "Apa bedanya?";
       case "confidence": return "Coba perhatikan";
       case "interview": return "Contoh jawaban";
+      case "programminglogic": return "Yang muncul di layar";
       default: return "Hasilnya";
     }
   };
 
+  const framework = PYTHON_FRAMEWORKS.find((id) => id === fact.category);
   const currentCategory = categoryMeta[fact.category] || {
-    name: fact.category,
+    name: framework ? PYTHON_FRAMEWORK_LABELS[framework] : fact.category,
     tagClass: "bg-zinc-100 text-zinc-700 border-zinc-200",
     dotClass: "bg-zinc-500",
   };
@@ -787,9 +796,9 @@ export default function FactCard({
             <div className="mt-1">
               {renderFormattedResult(fact.result, isCodeExample)}
             </div>
-            {isInterview && (
+            {explainsResultInline && (
               <p className="mt-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-                <strong>Kenapa jawaban ini jelas? </strong>
+                <strong>{isInterview ? "Kenapa jawaban ini jelas?" : "Kenapa hasilnya begitu?"} </strong>
                 {formatInlineMarkdown(fact.why)}
               </p>
             )}
@@ -801,7 +810,7 @@ export default function FactCard({
           >
             <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm">
               <span className="text-base group-hover:scale-110 transition-transform">👁️</span>
-              <span>{isInterview ? "Lihat contoh jawaban" : isEnglishPhrase ? "Lihat artinya" : "Lihat hasilnya"}</span>
+              <span>{isInterview ? "Lihat contoh jawaban" : isEnglishPhrase ? "Lihat artinya" : isProgrammingLogic ? "Lihat hasil dan alasannya" : "Lihat hasilnya"}</span>
             </div>
           </button>
         )}
@@ -813,7 +822,7 @@ export default function FactCard({
           onClick={() => setShowDetails(!showDetails)}
           className="w-full py-2.5 px-4 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center justify-between transition-colors shadow-sm"
         >
-          <span>{showDetails ? "Tutup penjelasan" : isInterview ? "Coba latihan ini" : "Baca alasan dan cara mencobanya"}</span>
+          <span>{showDetails ? "Tutup penjelasan" : explainsResultInline ? "Coba latihan ini" : "Baca alasan dan cara mencobanya"}</span>
           <svg
             className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${showDetails ? "rotate-180" : ""}`}
             fill="none"
@@ -826,7 +835,7 @@ export default function FactCard({
 
         {showDetails && (
           <div className="animate-pop-in mt-4 space-y-4 pt-1">
-            {!isInterview && (
+            {!explainsResultInline && (
               <div className="p-4 bg-zinc-50/70 dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-2">
                   <span className="text-zinc-500">❓</span>

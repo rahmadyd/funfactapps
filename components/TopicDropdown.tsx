@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { PYTHON_FRAMEWORKS, PYTHON_FRAMEWORK_LABELS } from "@/lib/schema";
 
 interface TopicDropdownProps {
   selectedCategory: string;
@@ -19,50 +20,18 @@ interface TopicGroup {
   items: TopicItem[];
 }
 
-const allTopics: TopicItem[] = [
-  { id: "python", label: "Python", icon: "🐍" },
-  { id: "rust", label: "Rust Dasar", icon: "🦀" },
-  { id: "javascript", label: "JavaScript & TypeScript", icon: "⚡" },
-  { id: "htmlcss", label: "HTML & CSS", icon: "🌐" },
-  { id: "react", label: "React.js", icon: "⚛️" },
-  { id: "tailwind", label: "Tailwind CSS", icon: "🌊" },
-  { id: "nodejs", label: "Node.js", icon: "🟢" },
-  { id: "sql", label: "Database SQL", icon: "🗄️" },
-  { id: "nosql", label: "Database NoSQL", icon: "🍃" },
-  { id: "machinelearning", label: "Data & ML", icon: "🤖" },
-  { id: "llm", label: "LLM", icon: "💬" },
-  { id: "dsa", label: "Data Structures & Algorithms", icon: "🧩" },
-  { id: "networking", label: "Networking & HTTP", icon: "🌍" },
-  { id: "restapi", label: "REST API & Auth", icon: "🔐" },
-  { id: "testing", label: "Testing", icon: "🧪" },
-  { id: "git", label: "Git & GitHub", icon: "🐙" },
-  { id: "linux", label: "Linux", icon: "🐧" },
-  { id: "docker", label: "Docker", icon: "🐳" },
-  { id: "cicd", label: "CI/CD", icon: "🚀" },
-  { id: "everydayenglish", label: "Inggris Sehari-hari", icon: "🗣️" },
-  { id: "toefl", label: "TOEFL & Grammar", icon: "📘" },
-  { id: "ielts", label: "IELTS Prep", icon: "🎯" },
-  { id: "ieltssentences", label: "Kalimat IELTS", icon: "✍️" },
-  { id: "japanese", label: "Bahasa Jepang", icon: "🌸" },
-  { id: "design", label: "Ilustrasi Digital", icon: "🎨" },
-  { id: "interview", label: "Latihan Interview", icon: "💬" },
-  { id: "publicspeaking", label: "Public Speaking", icon: "🎙️" },
-  { id: "confidence", label: "Percaya Diri", icon: "🦁" },
-  { id: "affirmation", label: "Afirmasi Diri", icon: "✨" },
-  { id: "excel", label: "Excel (Admin)", icon: "📊" },
-];
-
 const topicGroups: TopicGroup[] = [
+  {
+    name: "Framework Python",
+    items: PYTHON_FRAMEWORKS.map((id) => ({ id, label: PYTHON_FRAMEWORK_LABELS[id], icon: "🐍" })),
+  },
   {
     name: "Pemrograman",
     items: [
       { id: "python", label: "Python", icon: "🐍" },
+      { id: "programminglogic", label: "Logika Pemrograman", icon: "🧩" },
       { id: "rust", label: "Rust Dasar", icon: "🦀" },
       { id: "javascript", label: "JavaScript & TypeScript", icon: "⚡" },
-      { id: "htmlcss", label: "HTML & CSS", icon: "🌐" },
-      { id: "react", label: "React.js", icon: "⚛️" },
-      { id: "tailwind", label: "Tailwind CSS", icon: "🌊" },
-      { id: "nodejs", label: "Node.js", icon: "🟢" },
     ],
   },
   {
@@ -114,6 +83,8 @@ const topicGroups: TopicGroup[] = [
     ],
   },
 ];
+
+const allTopics = topicGroups.flatMap((group) => group.items);
 
 function getTopicLabel(id: string): { label: string; icon: string } {
   const found = allTopics.find((t) => t.id === id);

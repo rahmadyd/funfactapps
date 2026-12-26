@@ -1,6 +1,6 @@
 "use client";
 
-import { Fact } from "@/lib/schema";
+import { PYTHON_FRAMEWORK_LABELS, type Fact } from "@/lib/schema";
 import { removeFavorite } from "@/lib/storage";
 import { useState, useEffect } from "react";
 
@@ -12,6 +12,7 @@ interface FavoritesProps {
 
 const categoryDotColor: Record<string, string> = {
   python: "bg-indigo-500",
+  programminglogic: "bg-violet-500",
   rust: "bg-orange-600",
   llm: "bg-violet-500",
   everydayenglish: "bg-emerald-500",
@@ -44,7 +45,9 @@ const categoryDotColor: Record<string, string> = {
 };
 
 const categoryNames: Record<string, string> = {
+  ...PYTHON_FRAMEWORK_LABELS,
   python: "Python",
+  programminglogic: "Logika Pemrograman",
   rust: "Rust Dasar",
   llm: "LLM",
   everydayenglish: "Inggris Sehari-hari",

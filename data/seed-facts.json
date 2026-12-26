@@ -536,126 +536,6 @@
     ]
   },
   {
-    "category": "react",
-    "title": "State di React tidak langsung ter-update (Batching)",
-    "body": "Habis memanggil setState, nilai state di fungsi yang sedang jalan masih sama. Nilai barunya baru kelihatan saat render berikutnya.",
-    "example": "const [count, setCount] = useState(0);\nconst tambahDua = () => {\n  setCount(count + 1);\n  setCount(count + 1);\n  console.log(count);\n};",
-    "result": "Di console masih 0, dan setelah render nilai count hanya naik jadi 1, bukan 2.",
-    "why": "React mengelompokkan (batch) banyak update state ke dalam satu re-render demi efisiensi performa.",
-    "howTo": [
-      "Pakai updater function jika nilai baru tergantung nilai lama: setCount(prev => prev + 1)",
-      "Hindari membaca state langsung setelah baris setter di event handler",
-      "Gunakan useEffect jika ingin bereaksi terhadap perubahan state"
-    ],
-    "usage": "Menghindari bug counter ganda, input formulir, atau kalkulasi keranjang belanja.",
-    "codeWalkthrough": [
-      "`useState(0)` menyiapkan nilai awal nol dan fungsi untuk meminta perubahan.",
-      "Baris ini membuat fungsi yang bisa dipanggil saat pengguna ingin menambah hitungan.",
-      "Panggilan pertama memakai nilai `count` dari render yang sedang berjalan.",
-      "Panggilan kedua masih memakai `count` yang sama. Kedua panggilan meminta nilai baru yang sama.",
-      "Log membaca nilai yang ada di render ini.",
-      "Kurung kurawal menutup isi fungsi."
-    ]
-  },
-  {
-    "category": "react",
-    "title": "Jangan pakai index array sebagai 'key' pada list dinamis",
-    "body": "Kalau daftar bisa diurutkan ulang, posisi item bisa berubah. Pakai ID yang stabil supaya React tahu item mana yang sama.",
-    "example": "items.map((item, index) => (\n  <TodoItem key={index} item={item} />\n))\n// Berbahaya jika ada delete atau sort",
-    "result": "Input teks tertinggal di baris yang salah dan animasi reorder menjadi kacau.",
-    "why": "React memakai key untuk mengenali identitas unik elemen saat diffing Virtual DOM. Jika index bergeser, React salah mencocokkan state internal komponen.",
-    "howTo": [
-      "Gunakan ID unik dari database (misal: item.id atau UUID)",
-      "Index hanya boleh jika list bersifat statis dan tidak pernah di-filter/di-sort",
-      "Jangan gunakan Math.random() sebagai key karena memicu unmount tiap render"
-    ],
-    "usage": "Membuat daftar Todo, keranjang belanja, atau tabel data yang bisa dihapus dan diurutkan.",
-    "codeWalkthrough": [
-      "`map` mengambil item dan posisi item dari daftar.",
-      "React menerima posisi sebagai `key`, yaitu penanda identitas item saat daftar dirender ulang.",
-      "Tanda kurung menutup bagian yang mengubah setiap item jadi komponen.",
-      "Komentar mengingatkan bahwa posisi bisa berubah kalau item dihapus atau diurutkan."
-    ]
-  },
-  {
-    "category": "react",
-    "title": "useMemo & useCallback sering dipakai berlebihan",
-    "body": "Kalau komponen sudah cepat, nambah useMemo atau useCallback belum tentu membantu. Cek dulu bagian yang memang terasa lambat.",
-    "example": "// Seringkali tidak perlu:\nconst total = useMemo(() => a + b, [a, b]);\n// Cukup tulis langsung:\nconst total = a + b;",
-    "result": "Kalkulasi ringan seperti penjumlahan justru lebih lambat karena overhead pembacaan dependency array.",
-    "why": "React membuat fungsi closure dan membandingkan array dependencies di setiap render untuk useMemo/useCallback.",
-    "howTo": [
-      "Gunakan useMemo hanya untuk kalkulasi berat (misal loop ribuan data)",
-      "Gunakan useCallback jika fungsi dioper ke child component yang dibungkus React.memo",
-      "Fokus pada profiling performa (React DevTools) sebelum optimasi"
-    ],
-    "usage": "Mengoptimalkan tabel data besar atau grafik interaktif tanpa membuang memori di komponen kecil.",
-    "codeWalkthrough": [
-      "Baris yang diawali `//` cuma catatan, jadi JavaScript melewatinya.",
-      "`useMemo` menyimpan hasil penjumlahan dan menghitung ulang kalau `a` atau `b` berubah.",
-      "Komentar berikutnya mengenalkan alternatif yang lebih pendek.",
-      "Baris ini langsung menjumlahkan `a` dan `b` saat komponen dirender."
-    ]
-  },
-  {
-    "category": "nodejs",
-    "title": "Kenapa timer 0 ms di Node.js tetap harus menunggu?",
-    "body": "Timer 0 ms nggak memotong kode yang sedang jalan. Coba lihat urutan tulisan yang muncul di contoh ini.",
-    "example": "console.log('1. Mulai');\nsetTimeout(() => console.log('2. Timer selesai'), 0);\nconsole.log('3. Selesai');",
-    "result": "1. Mulai\n3. Selesai\n2. Timer selesai",
-    "why": "Callback timer baru bisa jalan setelah kode sinkron selesai dan event loop sampai ke giliran timer.",
-    "howTo": [
-      "Jalankan contoh dan cek urutan ketiga log-nya.",
-      "Pindahkan log terakhir ke dalam callback timer.",
-      "Jalankan lagi dan lihat apa yang berubah."
-    ],
-    "usage": "Ini membantu saat kamu lagi mencari tahu kenapa log dari callback muncul belakangan.",
-    "codeWalkthrough": [
-      "Log ini langsung dijalankan saat barisnya dibaca.",
-      "`setTimeout` menjadwalkan fungsi kecil untuk nanti. Angka nol tidak menyela kode yang sedang berjalan.",
-      "Log terakhir masih termasuk kode yang jalan langsung."
-    ]
-  },
-  {
-    "category": "nodejs",
-    "title": "Gunakan Streams daripada fs.readFile untuk file raksasa",
-    "body": "Kalau filenya besar, coba baca sedikit demi sedikit dengan stream. Kamu nggak perlu memuat seluruh isi file ke memori sekaligus.",
-    "example": "import { createReadStream, createWriteStream } from 'fs';\n// Mengalirkan data per potongan kecil (chunks):\ncreateReadStream('video-besar.mp4')\n  .pipe(createWriteStream('salinan.mp4'));",
-    "result": "RAM yang dipakai hanya belasan Megabyte meskipun ukuran file mencapai beberapa Gigabyte.",
-    "why": "Streams memproses data sepotong demi sepotong (buffer chunk 64KB) tanpa harus menampung seluruh file di memori.",
-    "howTo": [
-      "Gunakan fs.createReadStream untuk membaca file besar",
-      "Gunakan stream pipeline untuk error handling yang aman",
-      "Terapkan transform stream untuk kompresi gzip on-the-fly"
-    ],
-    "usage": "Upload/download file video, parsing file CSV ratusan ribu baris, atau streaming media.",
-    "codeWalkthrough": [
-      "Impor dua fungsi dari modul `fs` untuk membaca dan menulis file.",
-      "Komentar memberi tahu bahwa data dikirim dalam potongan kecil.",
-      "`createReadStream` membuka aliran baca dari file sumber.",
-      "`.pipe(...)` mengirim potongan itu ke aliran yang menulis file salinan."
-    ]
-  },
-  {
-    "category": "nodejs",
-    "title": "process.nextTick mendahului setTimeout 0",
-    "body": "Di contoh ini, Node.js menyelesaikan baris biasa dulu, lalu menjalankan nextTick, baru callback timer.",
-    "example": "setTimeout(() => console.log('Timeout'), 0);\nprocess.nextTick(() => console.log('NextTick'));\nconsole.log('Baris Biasa');",
-    "result": "Baris Biasa\nNextTick\nTimeout",
-    "why": "nextTick queue diproses segera setelah operasi yang sedang berjalan selesai, sebelum Event Loop melanjutkan putarannya.",
-    "howTo": [
-      "Gunakan nextTick hanya saat perlu mengizinkan user mengikat event handler sebelum callback jalan",
-      "Hindari pemanggilan rekursif nextTick agar tidak menyebabkan I/O starvation",
-      "Gunakan setImmediate jika ingin callback berjalan di fase check loop berikutnya"
-    ],
-    "usage": "Menulis library Node.js tingkat lanjut atau penanganan siklus event emitter yang presisi.",
-    "codeWalkthrough": [
-      "Jadwalkan satu pesan lewat timer.",
-      "`process.nextTick` menaruh pesan lain untuk dijalankan setelah bagian kode yang sedang berjalan.",
-      "Pesan biasa ini langsung ditulis sebelum callback dijalankan."
-    ]
-  },
-  {
     "category": "sql",
     "title": "WHERE vs HAVING: Kapan harus pakai mana?",
     "body": "Mau menyaring baris sebelum dihitung? Pakai WHERE. Kalau yang mau disaring itu hasil per kelompok, pakai HAVING.",
@@ -1152,66 +1032,6 @@
     ]
   },
   {
-    "category": "tailwind",
-    "title": "Pakai ukuran khusus langsung di class Tailwind",
-    "body": "Perlu lebar yang nggak ada di daftar ukuran Tailwind? Tulis nilainya di dalam kurung siku.",
-    "example": "<div className=\"top-[117px] grid-cols-[200px_1fr] bg-[#1a202c]/80 backdrop-blur-[2px]\">\n  Desain Presisi\n</div>",
-    "result": "Bagian pertama dapat top: 117px. Bagian kedua memakai kolom pertama 200px dan kolom kedua mengambil ruang yang tersisa.",
-    "why": "Compiler JIT (Just-In-Time) Tailwind men-generate class CSS on-the-fly saat mendeteksi tanda kurung siku [].",
-    "howTo": [
-      "Gunakan kurung siku [ ] untuk nilai spesifik seperti h-[calc(100vh-64px)]",
-      "Gunakan garis bawah _ sebagai pengganti spasi di dalam kurung siku",
-      "Kombinasikan dengan opacity modifier seperti bg-brand/80"
-    ],
-    "usage": "Mengimplementasikan desain Figma pixel-perfect tanpa mengotori berkas CSS global.",
-    "codeWalkthrough": [
-      "Class dalam kurung siku mengisi nilai khusus, seperti posisi `top`, lebar kolom, warna, dan blur.",
-      "Tulisan ini isi elemen yang akan terlihat.",
-      "Tag penutup mengakhiri elemen `div`."
-    ]
-  },
-  {
-    "category": "tailwind",
-    "title": "group-hover dan peer: styling elemen lain tanpa sebaris JavaScript",
-    "body": "Kalau ikon perlu berubah warna waktu kartunya di-hover, tandai kartunya sebagai group dan pakai group-hover di ikon.",
-    "example": "<div className=\"group p-6 bg-white hover:bg-zinc-900 rounded-xl\">\n  <h3 className=\"text-zinc-900 group-hover:text-white\">Judul Kartu</h3>\n  <span className=\"opacity-0 group-hover:opacity-100 transition-opacity\">→</span>\n</div>",
-    "result": "Saat kartu disentuh mouse, teks otomatis memutih dan panah muncul halus tanpa event listener JS.",
-    "why": "Tailwind memanfaatkan selector CSS tingkat lanjut seperti .group:hover .group-hover:text-white.",
-    "howTo": [
-      "Tambahkan class group pada container induk",
-      "Gunakan modifier group-hover: atau group-focus: pada elemen anak yang ingin bereaksi",
-      "Gunakan modifier peer pada elemen input/checkbox untuk styling elemen saudara (sibling)"
-    ],
-    "usage": "Membuat micro-interactions, tooltip, dan efek kartu interaktif yang sangat responsif.",
-    "codeWalkthrough": [
-      "`group` menandai induk yang kondisi hover-nya bisa dipakai oleh elemen di dalamnya.",
-      "Judul berubah warna ketika induknya sedang di-hover.",
-      "Panah awalnya transparan. Class `group-hover` membuatnya terlihat saat induk di-hover.",
-      "Tag penutup mengakhiri kartu."
-    ]
-  },
-  {
-    "category": "tailwind",
-    "title": "Kenapa penggunaan @apply berlebihan dianggap anti-pattern di Tailwind",
-    "body": "Makin banyak class yang dipindah ke @apply, makin sering kamu harus buka file CSS buat tahu tampilan komponennya.",
-    "example": "/* ❌ Hindari: Kembali ke masalah penamaan class lama */\n.btn-primary {\n  @apply px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700;\n}\n\n/* ✔ Disarankan: Buat komponen React/Vue yang reusable */",
-    "result": "Ukuran bundle CSS membengkak dan kamu kehilangan kecepatan 'colocation' styling di markup.",
-    "why": "@apply menduplikasi aturan CSS di stylesheet dan memaksa developer memikirkan nama class baru untuk setiap variasi.",
-    "howTo": [
-      "Gunakan komponen framework (React/Vue/Blade/Svelte) untuk enkapsulasi UI berulang",
-      "Batasi @apply hanya untuk style global dasar elemen HTML di index.css (seperti tag body atau heading)",
-      "Pertahankan class utility di markup agar mudah dibaca sekilas oleh tim"
-    ],
-    "usage": "Menjaga arsitektur frontend tetap bersih, modular, dan meminimalisir ukuran file CSS production.",
-    "codeWalkthrough": [
-      "Komentar menandai contoh penggunaan `@apply` yang ingin dibahas.",
-      "Selector `.btn-primary` mulai mendefinisikan satu class tombol.",
-      "`@apply` memasukkan kumpulan utility class Tailwind ke class tersebut.",
-      "Kurung kurawal menutup aturan CSS.",
-      "Komentar terakhir menyarankan komponen yang bisa dipakai ulang sebagai opsi penataan."
-    ]
-  },
-  {
     "category": "publicspeaking",
     "title": "Dapat tugas baru saat lagi penuh? Coba tanya prioritasnya",
     "body": "Sebutkan apa yang lagi kamu kerjakan, kapan tenggatnya, lalu tanya mana yang perlu didahulukan.",
@@ -1377,60 +1197,6 @@
       "Buat daftar berisi dua harga.",
       "`map` membuat array baru dengan mengalikan setiap harga dengan dua. `join` merapikan tampilannya.",
       "Baris terakhir membaca daftar awal untuk melihat apakah isinya masih sama."
-    ]
-  },
-  {
-    "category": "htmlcss",
-    "title": "margin-inline mengatur jarak di kedua sisi sebaris",
-    "body": "Mau kasih jarak di kiri dan kanan sekaligus? Pada tulisan horizontal, margin-inline bisa mengatur keduanya dalam satu baris CSS.",
-    "example": ".kartu { margin-inline: 1rem; }",
-    "result": "Kartu memiliki margin 1rem di kiri dan kanan pada tulisan horizontal.",
-    "why": "margin-inline mengikuti arah tulisan. Di halaman dengan teks horizontal, sisi awal dan akhirnya ada di kiri dan kanan.",
-    "howTo": [
-      "Pilih elemen yang butuh jarak.",
-      "Tambahkan margin-inline.",
-      "Uji dalam arah teks yang digunakan halaman."
-    ],
-    "usage": "Membuat komponen yang dipakai di beberapa bahasa.",
-    "codeWalkthrough": [
-      "Selector `.kartu` memilih elemen dengan class kartu. `margin-inline` memberi jarak di kedua sisi sesuai arah tulisan."
-    ]
-  },
-  {
-    "category": "htmlcss",
-    "title": "Tombol HTML bisa dipakai lewat keyboard",
-    "body": "Kalau pakai button, orang bisa sampai ke tombol dengan Tab dan menekannya pakai Spasi atau Enter.",
-    "example": "<button type=\"button\">Tampilkan jawaban</button>",
-    "result": "Tekan Tab untuk memindahkan fokus ke tombol. Spasi atau Enter mengaktifkannya.",
-    "why": "Browser menyediakan fokus dan perilaku aktivasi untuk elemen button.",
-    "howTo": [
-      "Pakai button untuk tindakan di halaman.",
-      "Beri teks yang menjelaskan tindakannya.",
-      "Uji fokus dan aktivasi tanpa mouse."
-    ],
-    "usage": "Membuat tombol tampilan jawaban yang mudah diakses.",
-    "codeWalkthrough": [
-      "Tag `button` membuat tombol yang bisa difokuskan dengan keyboard. `type=\"button\"` memilih perilaku tombol biasa."
-    ]
-  },
-  {
-    "category": "htmlcss",
-    "title": "gap memberi jarak di antara item flex",
-    "body": "Kalau kamu mau bikin jarak di antara tombol, pasang gap di wadah flex-nya. Untuk jarak di bagian tepi, pakai padding.",
-    "example": ".baris {\n  display: flex;\n  gap: 12px;\n}",
-    "result": "Ada jarak 12px di antara item yang bersebelahan.",
-    "why": "gap berlaku pada hubungan antaritem dalam kontainer.",
-    "howTo": [
-      "Atur display: flex pada induk.",
-      "Tambahkan gap sesuai jarak yang diinginkan.",
-      "Gunakan padding jika tepi kontainer juga perlu ruang."
-    ],
-    "usage": "Meratakan jarak tombol dalam satu baris.",
-    "codeWalkthrough": [
-      "Selector `.baris` memilih elemen yang memakai class baris.",
-      "`display: flex` membuat elemen anak mengikuti tata letak flex.",
-      "`gap` memberi jarak 12 piksel di antara elemen anak.",
-      "Kurung kurawal ini menutup aturan CSS."
     ]
   },
   {
@@ -2248,5 +2014,566 @@
       "Ganti last year dengan waktu yang cocok dengan pengalamanmu sendiri."
     ],
     "usage": "Pakai untuk membuka cerita pengalaman dengan satu detail yang gampang diingat."
+  },
+  {
+    "category": "fastapi",
+    "title": "Balas URL dengan JSON",
+    "body": "Satu fungsi Python bisa membalas permintaan lewat sebuah URL.",
+    "example": "from fastapi import FastAPI\napp = FastAPI()\n@app.get(\"/jadwal\")\ndef jadwal():\n    return {\"hari\": \"Selasa\"}",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil kelas pembuat aplikasi dari FastAPI.",
+      "Buat aplikasi tempat kamu mendaftarkan URL.",
+      "Hubungkan permintaan GET ke URL /jadwal.",
+      "Fungsi ini berjalan ketika URL tadi dibuka.",
+      "Kembalikan data yang akan dikirim sebagai JSON."
+    ],
+    "result": "/jadwal → {\"hari\":\"Selasa\"}",
+    "why": "Dekorator menghubungkan alamat dengan fungsi yang mengirim jawabannya.",
+    "howTo": [
+      "Ganti Selasa jadi Jumat lalu buka /jadwal lagi."
+    ],
+    "usage": "Di app.py, jalankan `fastapi dev app.py` dengan CLI FastAPI sudah terpasang."
+  },
+  {
+    "category": "fastapi",
+    "title": "Ambil nama dari alamat URL",
+    "body": "Tanda kurung kurawal di alamat menyiapkan bagian yang bisa berubah.",
+    "example": "from fastapi import FastAPI\napp = FastAPI()\n@app.get(\"/anggota/{nama}\")\ndef anggota(nama: str):\n    return {\"nama\": nama}",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil kelas pembuat aplikasi dari FastAPI.",
+      "Buat aplikasi tempat kamu mendaftarkan URL.",
+      "Bagian {nama} mengambil satu potongan dari alamat.",
+      "Fungsi menerima bagian itu sebagai teks.",
+      "Kirim kembali nama yang tadi diterima."
+    ],
+    "result": "/anggota/Tari → {\"nama\":\"Tari\"}",
+    "why": "Nama di dalam kurung kurawal cocok dengan nama parameter fungsi.",
+    "howTo": [
+      "Ubah Tari di alamat menjadi Raka."
+    ],
+    "usage": "Di app.py, jalankan `fastapi dev app.py` dengan CLI FastAPI sudah terpasang."
+  },
+  {
+    "category": "fastapi",
+    "title": "Beri nilai bawaan untuk query",
+    "body": "Parameter bisa punya nilai bawaan saat alamat dibuka tanpa tanda tanya.",
+    "example": "from fastapi import FastAPI\napp = FastAPI()\n@app.get(\"/batas\")\ndef batas(jumlah: int = 3):\n    return {\"jumlah\": jumlah}",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil kelas pembuat aplikasi dari FastAPI.",
+      "Buat aplikasi tempat kamu mendaftarkan URL.",
+      "Daftarkan URL /batas.",
+      "Ambil jumlah dari query sebagai angka. Jika kosong dari URL, pakai 3.",
+      "Kirim nilai jumlah sebagai JSON."
+    ],
+    "result": "/batas → {\"jumlah\":3}\n/batas?jumlah=5 → {\"jumlah\":5}",
+    "why": "Bagian setelah tanda tanya pada URL bisa mengganti nilai bawaan.",
+    "howTo": [
+      "Coba buka /batas?jumlah=2."
+    ],
+    "usage": "Di app.py, jalankan `fastapi dev app.py` dengan CLI FastAPI sudah terpasang."
+  },
+  {
+    "category": "flask",
+    "title": "Buka halaman teks dari Flask",
+    "body": "Satu route menghubungkan alamat browser dengan fungsi Python.",
+    "example": "from flask import Flask\napp = Flask(__name__)\n@app.get(\"/menu\")\ndef menu():\n    return \"Menu hari ini: sup\"",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil Flask untuk membuat aplikasi.",
+      "Buat aplikasi Flask untuk file ini.",
+      "Hubungkan permintaan GET di /menu ke fungsi berikutnya.",
+      "Fungsi ini menyiapkan jawaban untuk /menu.",
+      "Kembalikan satu baris teks ke browser."
+    ],
+    "result": "/menu → Menu hari ini: sup",
+    "why": "Browser mendapat string yang dikembalikan fungsi.",
+    "howTo": [
+      "Ganti sup dengan menu lain."
+    ],
+    "usage": "Simpan sebagai app.py, lalu jalankan `flask --app app run`."
+  },
+  {
+    "category": "flask",
+    "title": "Ambil nama dari jalur Flask",
+    "body": "Bagian URL di dalam <...> bisa diterima sebagai masukan fungsi.",
+    "example": "from flask import Flask\napp = Flask(__name__)\n@app.get(\"/salam/<nama>\")\ndef salam(nama):\n    return f\"Pagi, {nama}!\"",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil Flask untuk membuat aplikasi.",
+      "Buat aplikasi Flask untuk file ini.",
+      "Tangkap bagian terakhir alamat sebagai nama.",
+      "Terima nama dari alamat.",
+      "Masukkan nama ke dalam sapaan."
+    ],
+    "result": "/salam/Tari → Pagi, Tari!",
+    "why": "Nama bagian URL dan nama parameter fungsi harus cocok.",
+    "howTo": [
+      "Ubah Tari di URL dan lihat sapaannya berubah."
+    ],
+    "usage": "Simpan sebagai app.py, lalu jalankan `flask --app app run`."
+  },
+  {
+    "category": "flask",
+    "title": "Baca pilihan setelah tanda tanya",
+    "body": "Pilih minuman lewat tambahan kecil di URL.",
+    "example": "from flask import Flask, request\napp = Flask(__name__)\n@app.get(\"/minuman\")\ndef minuman():\n    pilihan = request.args.get(\"pilihan\", \"teh\")\n    return pilihan",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil Flask dan objek untuk membaca permintaan browser.",
+      "Buat aplikasi Flask untuk file ini.",
+      "Daftarkan URL /minuman.",
+      "Siapkan balasan untuk alamat itu.",
+      "Baca pilihan dari query. Pakai teh jika tidak ada pilihan.",
+      "Kirim nama minumannya sebagai teks."
+    ],
+    "result": "/minuman?pilihan=kopi → kopi",
+    "why": "`request.args` berisi nilai setelah tanda tanya di URL.",
+    "howTo": [
+      "Buka /minuman tanpa query dan lihat nilai bawaannya."
+    ],
+    "usage": "Simpan sebagai app.py, lalu jalankan `flask --app app run`."
+  },
+  {
+    "category": "gradio",
+    "title": "Bikin kotak teks dari fungsi Python",
+    "body": "Hubungkan teks yang diketik ke satu fungsi sederhana.",
+    "example": "import gradio as gr\ndef huruf_besar(teks):\n    return teks.upper()\ndemo = gr.Interface(huruf_besar, inputs=\"text\", outputs=\"text\")\ndemo.launch()",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Pakai nama singkat gr untuk Gradio.",
+      "Buat fungsi yang menerima satu teks.",
+      "Ubah huruf dalam teks jadi kapital.",
+      "Hubungkan fungsi ke kotak teks masukan dan keluaran.",
+      "Buka demo lokal."
+    ],
+    "result": "Masukkan halo lalu kirim. Keluaran: HALO.",
+    "why": "Gradio mengirim isi kotak masukan ke fungsi, lalu menampilkan teks yang dikembalikan.",
+    "howTo": [
+      "Coba masukkan kata lain."
+    ],
+    "usage": "Simpan sebagai app.py dan jalankan `python app.py` setelah Gradio terpasang."
+  },
+  {
+    "category": "gradio",
+    "title": "Tampilkan hasil hitungan di Gradio",
+    "body": "Komponen angka bisa mengirim nilai ke fungsi untuk dihitung.",
+    "example": "import gradio as gr\ndef kali_dua(angka):\n    return angka * 2\ndemo = gr.Interface(kali_dua, inputs=\"number\", outputs=\"number\")\ndemo.launch()",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Pakai nama singkat gr untuk Gradio.",
+      "Terima satu nilai angka.",
+      "Hitung dua kali nilai masukan.",
+      "Buat kotak angka untuk masukan dan hasil.",
+      "Mulai demo lokal."
+    ],
+    "result": "Masukkan 4 lalu kirim. Keluaran: 8.",
+    "why": "Jenis komponennya menentukan bentuk masukan dan hasil yang tampak.",
+    "howTo": [
+      "Ubah pengalinya dari 2 jadi 3."
+    ],
+    "usage": "Simpan sebagai app.py dan jalankan `python app.py` setelah Gradio terpasang."
+  },
+  {
+    "category": "gradio",
+    "title": "Siapkan contoh masukan yang tinggal diklik",
+    "body": "Contoh di bawah kotak masukan bikin pengguna tahu apa yang bisa dicoba.",
+    "example": "import gradio as gr\ndef hitung_huruf(teks):\n    return len(teks)\ndemo = gr.Interface(hitung_huruf, \"text\", \"number\", examples=[\"apel\", \"jeruk\"])\ndemo.launch()",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Pakai nama singkat gr untuk Gradio.",
+      "Terima teks untuk dihitung.",
+      "Hitung jumlah karakter di dalamnya.",
+      "Buat demo dan siapkan dua contoh masukan.",
+      "Jalankan demo lokal."
+    ],
+    "result": "Pilih apel lalu kirim. Keluaran: 4.",
+    "why": "Contoh masukan mengisi kotak teks dengan pilihan yang sudah kamu siapkan.",
+    "howTo": [
+      "Ganti satu contoh dengan kata yang kamu pilih."
+    ],
+    "usage": "Simpan sebagai app.py dan jalankan `python app.py` setelah Gradio terpasang."
+  },
+  {
+    "category": "streamlit",
+    "title": "Tampilkan judul dan satu kalimat",
+    "body": "Pakai satu perintah untuk judul dan satu untuk isi halaman.",
+    "example": "import streamlit as st\nst.title(\"Catatan Belajar\")\nst.write(\"Hari ini belajar Python.\")",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Pakai nama singkat st untuk Streamlit.",
+      "Tampilkan judul utama di halaman.",
+      "Tampilkan satu kalimat di bawah judul."
+    ],
+    "result": "Halaman menampilkan judul Catatan Belajar dan satu kalimat di bawahnya.",
+    "why": "Streamlit menggambar elemen sesuai urutan baris program.",
+    "howTo": [
+      "Ganti judulnya dengan nama catatanmu."
+    ],
+    "usage": "Simpan sebagai app.py, lalu jalankan `streamlit run app.py`."
+  },
+  {
+    "category": "streamlit",
+    "title": "Pakai nama dari kotak input",
+    "body": "Nilai yang diketik bisa kamu simpan sebagai variabel Python.",
+    "example": "import streamlit as st\nnama = st.text_input(\"Nama\")\nif nama:\n    st.write(f\"Hai, {nama}!\")",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Pakai nama singkat st untuk Streamlit.",
+      "Buat kotak teks dan simpan isinya sebagai nama.",
+      "Lanjut hanya jika ada teks.",
+      "Tampilkan sapaan dengan nama yang dimasukkan."
+    ],
+    "result": "Masukkan Ari lalu tekan Enter. Halaman menampilkan Hai, Ari!",
+    "why": "Saat nilai kotak teks berubah dan dikirim, Streamlit menjalankan skrip lagi dengan nilai tadi.",
+    "howTo": [
+      "Coba ketik namamu."
+    ],
+    "usage": "Simpan sebagai app.py, lalu jalankan `streamlit run app.py`."
+  },
+  {
+    "category": "streamlit",
+    "title": "Baca angka yang dipilih di slider",
+    "body": "Slider bikin kamu bisa memilih satu angka langsung dari halaman.",
+    "example": "import streamlit as st\njumlah = st.slider(\"Jumlah latihan\", 1, 5, 2)\nst.write(\"Kartu:\", jumlah)",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Pakai nama singkat st untuk Streamlit.",
+      "Buat slider dari 1 sampai 5, dengan nilai awal 2.",
+      "Tampilkan angka yang sedang dipilih."
+    ],
+    "result": "Saat slider dipilih ke 4, halaman menampilkan Kartu: 4.",
+    "why": "Variabel jumlah mengikuti nilai pada slider.",
+    "howTo": [
+      "Coba ubah nilai awal dari 2 jadi 1."
+    ],
+    "usage": "Simpan sebagai app.py, lalu jalankan `streamlit run app.py`."
+  },
+  {
+    "category": "chainlit",
+    "title": "Sapa pengguna saat chat dibuka",
+    "body": "Chainlit bisa mengirim pesan pertama begitu sesi chat dimulai.",
+    "example": "import chainlit as cl\n@cl.on_chat_start\nasync def sambut():\n    await cl.Message(content=\"Hai, siap mulai?\").send()",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Pakai nama singkat cl untuk Chainlit.",
+      "Tandai fungsi yang akan jalan saat chat dibuka.",
+      "Siapkan fungsi yang bisa menunggu pengiriman pesan.",
+      "Kirim teks sapaan ke tampilan chat."
+    ],
+    "result": "Saat chat dibuka, muncul Hai, siap mulai?",
+    "why": "Fungsi ini terhubung ke awal sesi chat.",
+    "howTo": [
+      "Ganti isi sapaan dengan kalimatmu."
+    ],
+    "usage": "Simpan sebagai app.py, lalu jalankan `chainlit run app.py`."
+  },
+  {
+    "category": "chainlit",
+    "title": "Baca pesan yang diketik pengguna",
+    "body": "Satu handler bisa menerima pesan dan memakai isinya untuk membalas.",
+    "example": "import chainlit as cl\n@cl.on_message\nasync def balas(pesan):\n    await cl.Message(content=f\"Kamu menulis {pesan.content}\").send()",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Pakai nama singkat cl untuk Chainlit.",
+      "Jalankan fungsi di bawah saat ada pesan baru.",
+      "Terima objek yang berisi pesan pengguna.",
+      "Ambil isi teks pesan dan kirim balasan ke chat."
+    ],
+    "result": "Ketik pagi. Balasannya Kamu menulis pagi.",
+    "why": "`pesan.content` adalah teks dari kotak chat.",
+    "howTo": [
+      "Ganti awalan balasannya."
+    ],
+    "usage": "Simpan sebagai app.py, lalu jalankan `chainlit run app.py`."
+  },
+  {
+    "category": "chainlit",
+    "title": "Tampilkan satu langkah di dalam chat",
+    "body": "Step bisa memberi nama ke satu bagian pekerjaan yang dilakukan aplikasi.",
+    "example": "import chainlit as cl\n@cl.on_message\nasync def periksa(pesan):\n    async with cl.Step(name=\"Hitung karakter\") as langkah:\n        langkah.output = str(len(pesan.content))\n    await cl.Message(content=\"Selesai dihitung.\").send()",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Pakai nama singkat cl untuk Chainlit.",
+      "Jalankan kode saat pengguna mengirim pesan.",
+      "Terima pesan untuk diperiksa.",
+      "Buka satu langkah kerja dengan nama yang jelas.",
+      "Simpan jumlah karakter sebagai teks hasil langkah.",
+      "Kirim pesan setelah langkahnya selesai."
+    ],
+    "result": "Ketik apel. Langkah Hitung karakter berisi 4, lalu chat menampilkan Selesai dihitung.",
+    "why": "Step memberi tempat untuk melihat hasil dari bagian kerja yang spesifik.",
+    "howTo": [
+      "Ganti nama step atau coba kirim kata lain."
+    ],
+    "usage": "Simpan sebagai app.py, lalu jalankan `chainlit run app.py`."
+  },
+  {
+    "category": "nicegui",
+    "title": "Tampilkan teks dengan label",
+    "body": "Dengan `ui.label`, satu string Python bisa tampil di halaman.",
+    "example": "from nicegui import ui\nui.label(\"Halo dari halaman belajar\")\nui.run()",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil ui untuk membuat tampilan dari Python.",
+      "Tambahkan satu label teks di halaman.",
+      "Jalankan halaman NiceGUI."
+    ],
+    "result": "Halaman menampilkan Halo dari halaman belajar.",
+    "why": "NiceGUI membuat elemen teks dari string yang kamu kirim.",
+    "howTo": [
+      "Ganti tulisan labelnya."
+    ],
+    "usage": "Simpan sebagai app.py dan jalankan `python app.py` setelah NiceGUI terpasang."
+  },
+  {
+    "category": "nicegui",
+    "title": "Jalankan fungsi saat tombol diklik",
+    "body": "Tombol bisa memanggil fungsi Python setelah diklik.",
+    "example": "from nicegui import ui\ndef selesai():\n    ui.notify(\"Satu langkah beres!\")\nui.button(\"Tandai selesai\", on_click=selesai)\nui.run()",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil ui untuk membuat tampilan dari Python.",
+      "Siapkan fungsi untuk dijalankan nanti.",
+      "Tampilkan pemberitahuan singkat.",
+      "Hubungkan klik tombol ke fungsi selesai.",
+      "Jalankan halaman NiceGUI."
+    ],
+    "result": "Klik Tandai selesai. Pemberitahuan Satu langkah beres! muncul.",
+    "why": "`on_click` menerima nama fungsi yang harus dipanggil saat tombol ditekan.",
+    "howTo": [
+      "Ganti isi pemberitahuannya."
+    ],
+    "usage": "Simpan sebagai app.py dan jalankan `python app.py` setelah NiceGUI terpasang."
+  },
+  {
+    "category": "nicegui",
+    "title": "Ambil teks dari input saat klik",
+    "body": "Nilai input bisa dibaca saat pengguna menekan tombol.",
+    "example": "from nicegui import ui\nnama = ui.input(\"Nama\")\ndef sapa():\n    ui.notify(f\"Hai, {nama.value}!\")\nui.button(\"Sapa\", on_click=sapa)\nui.run()",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil ui untuk membuat tampilan dari Python.",
+      "Buat kotak Nama dan simpan komponen itu.",
+      "Siapkan tindakan tombol.",
+      "Ambil nilai kotak lewat nama.value lalu tampilkan sapaan.",
+      "Panggil fungsi sapa saat tombol diklik.",
+      "Jalankan halaman NiceGUI."
+    ],
+    "result": "Ketik Ari, lalu klik Sapa. Muncul Hai, Ari!",
+    "why": "`nama` menunjuk ke kotaknya. `nama.value` mengambil teks yang ada di dalamnya.",
+    "howTo": [
+      "Masukkan nama berbeda sebelum klik lagi."
+    ],
+    "usage": "Simpan sebagai app.py dan jalankan `python app.py` setelah NiceGUI terpasang."
+  },
+  {
+    "category": "django",
+    "title": "Balas dengan teks dari view Django",
+    "body": "Di proyek Django yang sudah ada, view menerima permintaan dan mengirim respons.",
+    "example": "from django.http import HttpResponse\ndef jadwal(request):\n    return HttpResponse(\"Kelas hari Kamis\")",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil jenis respons untuk mengirim teks.",
+      "Buat view yang menerima permintaan browser.",
+      "Bungkus teks sebagai respons."
+    ],
+    "result": "Saat URL terhubung ke view ini, browser menampilkan Kelas hari Kamis.",
+    "why": "Django memanggil view yang cocok dengan URL lalu mengirim responsnya.",
+    "howTo": [
+      "Ganti nama harinya."
+    ],
+    "usage": "Taruh cuplikan ini di views.py, lalu hubungkan view ke satu URL."
+  },
+  {
+    "category": "django",
+    "title": "Hubungkan alamat ke view",
+    "body": "Di `urls.py`, `path` menentukan fungsi yang dipanggil untuk satu alamat.",
+    "example": "from django.urls import path\nfrom .views import jadwal\nurlpatterns = [path(\"jadwal/\", jadwal)]",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil fungsi yang membuat aturan URL.",
+      "Ambil view jadwal dari views.py di folder yang sama.",
+      "Pasangkan /jadwal/ dengan view jadwal."
+    ],
+    "result": "Membuka /jadwal/ memanggil fungsi jadwal.",
+    "why": "Django mencocokkan bagian alamat dengan daftar urlpatterns.",
+    "howTo": [
+      "Ubah jalurnya menjadi agenda/ lalu buka alamat barunya."
+    ],
+    "usage": "Taruh cuplikan ini di urls.py yang dipakai proyek dan pastikan view jadwal sudah ada."
+  },
+  {
+    "category": "django",
+    "title": "Kirim satu objek JSON dari Django",
+    "body": "Pakai `JsonResponse` kalau responsnya berupa data dengan nama dan nilai.",
+    "example": "from django.http import JsonResponse\ndef status(request):\n    return JsonResponse({\"siap\": True})",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil jenis respons yang mengirim data JSON.",
+      "Siapkan view status untuk satu permintaan.",
+      "Ubah data Python ini ke dalam respons JSON."
+    ],
+    "result": "Jika view terhubung ke URL, browser menerima {\"siap\": true}.",
+    "why": "`JsonResponse` mengubah nilai True di Python ke true dalam JSON.",
+    "howTo": [
+      "Ganti True dengan False dan lihat responsnya."
+    ],
+    "usage": "Taruh cuplikan di views.py pada proyek Django, lalu pasang view ini ke URL."
+  },
+  {
+    "category": "programminglogic",
+    "title": "Stok berubah dari atas ke bawah",
+    "body": "Mulai dari stok 3. Kalau ditambah 2 lalu dipakai 1, berapa yang tersisa?",
+    "example": "stok = 3\nstok = stok + 2\nstok = stok - 1\nprint(stok)",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Simpan stok awal.",
+      "Baca stok lama, tambahkan dua, lalu simpan hasilnya.",
+      "Kurangi hasil tadi dengan satu.",
+      "Tampilkan nilai yang tersimpan sekarang."
+    ],
+    "result": "4",
+    "why": "Stok berubah dari 3 ke 5, lalu dari 5 ke 4.",
+    "howTo": [
+      "Ubah stok awal jadi 4 dan coba ikuti lagi."
+    ],
+    "usage": "Pakai saat satu nilai berubah beberapa kali."
+  },
+  {
+    "category": "programminglogic",
+    "title": "Nilai tepat di batas ikut lolos",
+    "body": "Syarat lulusnya 70 atau lebih. Kalau nilainya pas 70, apa yang tampil?",
+    "example": "nilai = 70\nif nilai >= 70:\n    print(\"Lulus\")\nelse:\n    print(\"Belum lulus\")",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Simpan nilai yang mau dicek.",
+      "Cek apakah nilai lebih besar dari atau sama dengan 70.",
+      "Tampilkan pesan ini saat syaratnya terpenuhi.",
+      "Gunakan pilihan kedua kalau syarat pertama gagal.",
+      "Tampilkan pesan ini saat masuk ke bagian else."
+    ],
+    "result": "Lulus",
+    "why": "Tanda >= menyertakan nilai yang pas di batas, yaitu 70.",
+    "howTo": [
+      "Ganti nilai 70 jadi 69 dan lihat hasilnya."
+    ],
+    "usage": "Pakai saat suatu aturan punya batas minimum."
+  },
+  {
+    "category": "programminglogic",
+    "title": "Dua syarat harus terpenuhi",
+    "body": "Kamu punya tiket, tapi ruangannya belum buka. Apakah kamu boleh masuk?",
+    "example": "punya_tiket = True\nsudah_buka = False\nboleh_masuk = punya_tiket and sudah_buka\nprint(boleh_masuk)",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Catat bahwa tiketnya ada.",
+      "Catat bahwa ruangannya belum buka.",
+      "Gabungkan dua syarat yang sama-sama harus benar.",
+      "Tampilkan hasil pengecekannya."
+    ],
+    "result": "False",
+    "why": "Nilai sebelah kanan and masih False, jadi dua syaratnya belum terpenuhi.",
+    "howTo": [
+      "Ganti sudah_buka jadi True."
+    ],
+    "usage": "Pakai saat keputusan perlu dua syarat sekaligus."
+  },
+  {
+    "category": "programminglogic",
+    "title": "Satu pilihan yang tersedia sudah cukup",
+    "body": "Kasir menerima uang tunai atau kartu. Kalau kamu cuma bawa kartu, apakah bisa bayar?",
+    "example": "ada_tunai = False\nada_kartu = True\nbisa_bayar = ada_tunai or ada_kartu\nprint(bisa_bayar)",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Catat bahwa uang tunai tidak ada.",
+      "Catat bahwa kartunya ada.",
+      "Cek apakah setidaknya satu cara bayar tersedia.",
+      "Tampilkan hasil pengecekannya."
+    ],
+    "result": "True",
+    "why": "Nilai ada_kartu sudah True, jadi syarat dengan or terpenuhi.",
+    "howTo": [
+      "Ganti ada_kartu jadi False dan bandingkan hasilnya."
+    ],
+    "usage": "Pakai saat ada lebih dari satu cara untuk memenuhi syarat."
+  },
+  {
+    "category": "programminglogic",
+    "title": "Pakai pilihan pertama yang cocok",
+    "body": "Poinnya 90. Kalau ada dua batas yang cocok, label mana yang muncul?",
+    "example": "poin = 90\nif poin >= 90:\n    print(\"Emas\")\nelif poin >= 70:\n    print(\"Perak\")",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Siapkan nilai yang mau dikelompokkan.",
+      "Cek batas pertama dulu.",
+      "Tampilkan label ini kalau batas pertama tercapai.",
+      "Cek batas kedua kalau syarat pertama gagal.",
+      "Tampilkan label ini kalau masuk ke pilihan kedua."
+    ],
+    "result": "Emas",
+    "why": "Syarat pertama sudah benar. Python selesai memilih dan melewati bagian elif.",
+    "howTo": [
+      "Coba ubah poin menjadi 80."
+    ],
+    "usage": "Pakai saat satu nilai harus masuk ke satu kelompok saja."
+  },
+  {
+    "category": "programminglogic",
+    "title": "Angka terakhir di range ikut dicetak?",
+    "body": "Loop mulai dari 1 dan punya batas 4. Coba tebak angka terakhir yang muncul.",
+    "example": "for angka in range(1, 4):\n    print(angka)",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Ambil satu angka setiap putaran. Mulai dari 1 dan berhenti sebelum 4.",
+      "Tampilkan angka untuk putaran yang sedang berjalan."
+    ],
+    "result": "1\n2\n3",
+    "why": "Python memakai batas akhir sebagai titik berhenti, jadi loop terakhir berjalan saat angka bernilai 3.",
+    "howTo": [
+      "Ubah batas akhir jadi 5."
+    ],
+    "usage": "Pakai saat perlu mengulang langkah dalam rentang angka."
+  },
+  {
+    "category": "programminglogic",
+    "title": "Hitung item yang memenuhi syarat",
+    "body": "Ada tiga nilai. Berapa yang mencapai batas 70?",
+    "example": "lulus = 0\nfor nilai in [68, 70, 85]:\n    if nilai >= 70:\n        lulus = lulus + 1\nprint(lulus)",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Mulai hitungan sebelum ada nilai yang diperiksa.",
+      "Ambil satu nilai setiap putaran.",
+      "Cek apakah nilai saat ini memenuhi batas lulus.",
+      "Tambah hitungan hanya kalau syaratnya terpenuhi.",
+      "Tampilkan jumlahnya setelah semua nilai dicek."
+    ],
+    "result": "2",
+    "why": "Nilai 68 dilewati. Nilai 70 dan 85 masing-masing menambah hitungan satu kali.",
+    "howTo": [
+      "Ganti 68 jadi 75 dan lihat jumlahnya."
+    ],
+    "usage": "Pakai saat mau menghitung berapa item yang lolos satu aturan."
+  },
+  {
+    "category": "programminglogic",
+    "title": "Jumlahkan isi daftar satu per satu",
+    "body": "Ada tiga harga kecil. Coba ikuti nilai total setiap putaran.",
+    "example": "total = 0\nfor harga in [2, 4, 3]:\n    total = total + harga\nprint(total)",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Mulai dari jumlah nol.",
+      "Ambil satu harga setiap putaran.",
+      "Tambahkan harga sekarang ke jumlah yang sudah tersimpan.",
+      "Tampilkan jumlah setelah loop selesai."
+    ],
+    "result": "9",
+    "why": "Totalnya naik dari 0 ke 2, lalu ke 6, lalu ke 9.",
+    "howTo": [
+      "Ganti harga terakhir jadi 1."
+    ],
+    "usage": "Pakai saat mau menghitung total dari beberapa nilai."
   }
 ]

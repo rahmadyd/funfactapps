@@ -5,7 +5,7 @@ import TopicDropdown from "@/components/TopicDropdown";
 import FactCard, { FactCardSkeleton } from "@/components/FactCard";
 import SessionComplete from "@/components/SessionComplete";
 import Favorites from "@/components/Favorites";
-import { FACT_REQUEST_TIMEOUT_MS, FactSchema, type Category, type Fact } from "@/lib/schema";
+import { CategorySchema, FACT_REQUEST_TIMEOUT_MS, FactSchema, type Category, type Fact } from "@/lib/schema";
 import { pickSeedFact } from "@/lib/seed-facts";
 import {
   getFavorites,
@@ -36,6 +36,7 @@ export default function HomePage() {
   const [source, setSource] = useState<Source>("ai");
   const [isLoading, setIsLoading] = useState(true);
   const [favorites, setFavorites] = useState<Fact[]>([]);
+  const [archivedCard, setArchivedCard] = useState<{ fact: Fact; revealed: boolean } | null>(null);
   const [isClient, setIsClient] = useState(false);
   const [cooldown, setCooldown] = useState(false);
   const [isRevealed, setIsRevealed] = useState(false);
@@ -75,7 +76,7 @@ export default function HomePage() {
       const val = localStorage.getItem("ff-recent-topics");
       const topics = val ? JSON.parse(val) : [];
       return Array.isArray(topics)
-        ? topics.filter((topic) => FactSchema.shape.category.safeParse(topic).success)
+        ? topics.filter((topic) => CategorySchema.safeParse(topic).success)
         : [];
     } catch {
       return [];
@@ -164,7 +165,7 @@ export default function HomePage() {
     setIsClient(true);
     setFavorites(getFavorites());
 
-    const savedTopic = FactSchema.shape.category.safeParse(getLastTopic());
+    const savedTopic = CategorySchema.safeParse(getLastTopic());
     const initialTopic = savedTopic.success ? savedTopic.data : "python";
     setSelectedCategory(initialTopic);
     setSessionSizeState(getSessionSize());
@@ -238,7 +239,7 @@ export default function HomePage() {
 
   // Keyboard shortcuts
   useEffect(() => {
-    if (!showAll) return;
+    if (!showAll || archivedCard) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.repeat || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (e.target instanceof Element && e.target.closest(
@@ -259,11 +260,12 @@ export default function HomePage() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentFact, isReading, isLoading, showAll, handleNextFact, toggleReveal]);
+  }, [archivedCard, currentFact, isReading, isLoading, showAll, handleNextFact, toggleReveal]);
 
   const handleCategorySelect = (topic: string) => {
-    const parsed = FactSchema.shape.category.safeParse(topic);
+    const parsed = CategorySchema.safeParse(topic);
     if (!parsed.success) return;
+    setArchivedCard(null);
     const category = parsed.data;
     if (category === selectedCategory && currentFact && isReading && !isLoading) return;
     setSelectedCategory(category);
@@ -276,8 +278,13 @@ export default function HomePage() {
   };
 
   const handleFavoriteClick = (fact: Fact) => {
-    const category = FactSchema.shape.category.safeParse(fact.category);
-    if (!category.success) return;
+    const category = CategorySchema.safeParse(fact.category);
+    if (!category.success) {
+      setArchivedCard({ fact, revealed: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    setArchivedCard(null);
     activeRequest.current?.abort();
     activeRequest.current = null;
     setIsLoading(false);
@@ -470,7 +477,21 @@ export default function HomePage() {
         />
 
         {/* Session Complete Screen */}
-        {!isReading ? (
+        {archivedCard ? (
+          <main aria-label="Kartu tersimpan">
+            <button onClick={() => setArchivedCard(null)} className="mb-4 px-3 py-2 text-sm font-semibold hover:underline">
+              Kembali ke sesi belajar
+            </button>
+            <FactCard
+              key={archivedCard.fact.title}
+              fact={archivedCard.fact}
+              source="seed"
+              isRevealed={archivedCard.revealed}
+              onToggleReveal={() => setArchivedCard({ ...archivedCard, revealed: !archivedCard.revealed })}
+              onSaveToggle={handleSaveToggle}
+            />
+          </main>
+        ) : !isReading ? (
           <>
             <SessionComplete
               factsSeen={sessionCount}
