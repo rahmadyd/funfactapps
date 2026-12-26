@@ -80,6 +80,8 @@ const topicGroups: TopicGroup[] = [
       { id: "ieltssentences", label: "Kalimat IELTS", icon: "✍️" },
       { id: "japanese", label: "Bahasa Jepang", icon: "🌸" },
       { id: "design", label: "Ilustrasi Digital", icon: "🎨" },
+      { id: "clipstudiopaint", label: "Clip Studio Paint", icon: "🖌️" },
+      { id: "pentablet", label: "Pentab Pemula", icon: "✍️" },
     ],
   },
   {

@@ -2593,5 +2593,187 @@
       "Ganti 68 jadi 75 dan lihat jumlahnya."
     ],
     "usage": "Pakai saat mau menghitung berapa item yang lolos satu aturan."
+  },
+  {
+    "category": "clipstudiopaint",
+    "title": "Buka kanvas kosong",
+    "body": "Kanvas itu tempat kamu menggambar. Buat satu dulu buat latihan.",
+    "example": "Di Clip Studio Paint desktop, pilih File → New. Pilih jenis Illustration, lalu tekan OK.",
+    "exampleFormat": "text",
+    "result": "Kanvas kosong terbuka dan siap dipakai buat coretan pertama.",
+    "why": "Kanvas yang dibuat khusus latihan bisa kamu pakai untuk mencoba alat apa saja.",
+    "howTo": [
+      "Coba buka satu kanvas kosong."
+    ],
+    "usage": "Pakai saat mau mulai gambar baru di Clip Studio Paint."
+  },
+  {
+    "category": "clipstudiopaint",
+    "title": "Coba bikin satu garis dengan Pen",
+    "body": "Mulai dari satu goresan supaya kamu tahu kuasnya sudah meninggalkan jejak.",
+    "example": "Pilih alat Pen, pakai warna gelap, lalu tarik satu garis pendek di kanvas.",
+    "exampleFormat": "text",
+    "result": "Satu garis kelihatan di tempat yang kamu lewati dengan pena.",
+    "why": "Warna gelap memudahkan kamu melihat jejak pena di kanvas terang.",
+    "howTo": [
+      "Coba ulangi garisnya sekali lagi di samping garis pertama."
+    ],
+    "usage": "Pakai setelah membuka kanvas dan ingin cek alat gambar."
+  },
+  {
+    "category": "clipstudiopaint",
+    "title": "Batalkan satu coretan",
+    "body": "Pakai Undo saat mau kembali satu langkah dari tindakan terakhir.",
+    "example": "Buat dua coretan di kanvas desktop, lalu pilih Edit → Undo satu kali.",
+    "exampleFormat": "text",
+    "result": "Coretan kedua hilang, dan coretan pertama masih terlihat.",
+    "why": "Undo membatalkan tindakan paling baru dalam urutan edit.",
+    "howTo": [
+      "Coba gambar satu coretan baru lalu batalkan sekali."
+    ],
+    "usage": "Pakai saat mau memperbaiki satu langkah sambil menggambar."
+  },
+  {
+    "category": "clipstudiopaint",
+    "title": "Tambahkan layer buat garis bersih",
+    "body": "Pisahkan sketsa dan garis bersih supaya gampang dibenahi.",
+    "example": "Di Clip Studio Paint desktop, pilih New Raster Layer di panel Layer. Buat satu garis di layer baru, lalu sembunyikan layer sketsa.",
+    "exampleFormat": "text",
+    "result": "Garis dari layer baru tetap terlihat dan sketsanya tersembunyi.",
+    "why": "Layer baru menyimpan goresannya sendiri di atas sketsa.",
+    "howTo": [
+      "Coba nyalakan lagi ikon mata di layer sketsa."
+    ],
+    "usage": "Pakai saat mulai merapikan sketsa."
+  },
+  {
+    "category": "clipstudiopaint",
+    "title": "Bikin sketsa lebih samar",
+    "body": "Opacity mengatur seberapa jelas gambar di satu layer.",
+    "example": "Pilih layer sketsa di panel Layer, lalu turunkan opacity-nya, misalnya ke sekitar 40%.",
+    "exampleFormat": "text",
+    "result": "Sketsa terlihat lebih samar, jadi garis baru di layer atas lebih mudah dilihat.",
+    "why": "Opacity yang lebih rendah membuat goresan di layer itu lebih transparan.",
+    "howTo": [
+      "Geser opacity sedikit demi sedikit sampai sketsa masih enak diikuti."
+    ],
+    "usage": "Pakai saat sketsa terlalu gelap buat dijiplak garis bersihnya."
+  },
+  {
+    "category": "clipstudiopaint",
+    "title": "Simpan gambar sebagai file .clip",
+    "body": "File .clip menyimpan layer supaya kamu bisa buka dan edit lagi nanti.",
+    "example": "Di desktop, pilih File → Save lalu simpan kanvas latihan dalam format Clip Studio (.clip).",
+    "exampleFormat": "text",
+    "result": "Kamu punya satu file proyek yang masih menyimpan layer-nya.",
+    "why": "Format .clip menyimpan bagian proyek yang kamu perlukan untuk melanjutkan gambar.",
+    "howTo": [
+      "Beri nama file yang gampang dicari, misalnya latihan-garis.clip."
+    ],
+    "usage": "Pakai saat mau menyimpan gambar untuk dilanjutkan."
+  },
+  {
+    "category": "clipstudiopaint",
+    "title": "Ekspor salinan PNG",
+    "body": "PNG bisa kamu pakai untuk melihat atau membagikan gambar yang sudah jadi.",
+    "example": "Di desktop, pilih File → Export (Single Layer), lalu pilih PNG untuk menyimpan salinan gambar.",
+    "exampleFormat": "text",
+    "result": "Terbuat satu file PNG dengan tampilan gambar dari layer yang terlihat.",
+    "why": "Ekspor menggabungkan tampilan layer untuk membuat satu gambar yang mudah dibuka.",
+    "howTo": [
+      "Coba buka file PNG yang baru diekspor."
+    ],
+    "usage": "Pakai saat mau mengirim atau mengunggah salinan gambar."
+  },
+  {
+    "category": "pentablet",
+    "title": "Cek apakah penanya terdeteksi",
+    "body": "Tes penanya dulu dengan melihat apakah kursor ikut bergerak.",
+    "example": "Sambungkan pentab sesuai petunjuk modelmu. Dekatkan pena ke area gambar dan geser sedikit sambil lihat kursor.",
+    "exampleFormat": "text",
+    "result": "Kalau pena terbaca, kursor ikut bergerak.",
+    "why": "Cek sederhana ini membantu kamu tahu apakah komputer menerima gerakan pena.",
+    "howTo": [
+      "Kalau kursor diam, cek deteksi perangkat di aplikasi pengaturan merek pentabmu."
+    ],
+    "usage": "Pakai saat pertama kali menyambungkan pentab."
+  },
+  {
+    "category": "pentablet",
+    "title": "Geser kursor sebelum menyentuh",
+    "body": "Hover itu menggerakkan pena sedikit di atas permukaan pentab.",
+    "example": "Arahkan kursor ke satu sudut kanvas dengan pena terangkat sedikit. Sentuhkan ujungnya sekali saat sudah sampai.",
+    "exampleFormat": "text",
+    "result": "Kursor berpindah saat pena melayang, lalu muncul satu titik saat alat gambar aktif dan pena menyentuh.",
+    "why": "Gerakan di atas permukaan membantu kamu menentukan posisi sebelum mulai menggambar.",
+    "howTo": [
+      "Coba pindah ke sudut lain dan bikin satu titik lagi."
+    ],
+    "usage": "Pakai saat kamu mau menaruh goresan tepat di tempat yang dipilih."
+  },
+  {
+    "category": "pentablet",
+    "title": "Cocokkan area pentab dengan layar gambar",
+    "body": "Mapping mengatur bagian layar mana yang mengikuti area pentab.",
+    "example": "Kalau pakai dua monitor, cari pengaturan pemetaan atau area kerja di driver pentab. Pilih monitor tempat kanvas dibuka.",
+    "exampleFormat": "text",
+    "result": "Gerakan pena diarahkan ke monitor yang kamu pilih.",
+    "why": "Pemetaan menentukan hubungan posisi pena di pentab dengan posisi kursor di layar.",
+    "howTo": [
+      "Gerakkan pena ke satu sudut area aktif dan lihat ke mana kursor pergi."
+    ],
+    "usage": "Pakai kalau kursor sering masuk ke monitor sebelah saat menggambar."
+  },
+  {
+    "category": "pentablet",
+    "title": "Bikin dua titik di tempat yang kamu pilih",
+    "body": "Latih arah tangan dulu sebelum mencoba gambar yang rumit.",
+    "example": "Pilih satu kuas. Arahkan kursor ke kiri kanvas dan ketuk sekali, lalu cari tempat di kanan dan ketuk lagi.",
+    "exampleFormat": "text",
+    "result": "Dua titik muncul sesuai dua lokasi yang kamu pilih.",
+    "why": "Memberi tanda satu per satu membantu kamu mencocokkan gerakan tangan dengan posisi kursor.",
+    "howTo": [
+      "Lihat layarnya dan coba beri satu titik di tengah kedua titik tadi."
+    ],
+    "usage": "Pakai buat membiasakan diri dengan pentab tanpa layar."
+  },
+  {
+    "category": "pentablet",
+    "title": "Coba tekanan ringan dan sedang",
+    "body": "Pakai satu kuas yang peka terhadap tekanan supaya perbedaannya bisa kelihatan.",
+    "example": "Tarik satu garis dengan sentuhan ringan, lalu satu garis lagi dengan tekanan sedikit lebih kuat. Pakai kuas yang sama.",
+    "exampleFormat": "text",
+    "result": "Kalau kuas merespons tekanan, garis kedua bisa terlihat lebih tebal atau lebih gelap.",
+    "why": "Pengaturan kuas menentukan apakah tekanan memengaruhi ketebalan, warna, atau keduanya.",
+    "howTo": [
+      "Coba satu garis yang dimulai ringan lalu agak ditekan di tengah."
+    ],
+    "usage": "Pakai untuk mengenali respons pena dan kuas yang sedang dipakai."
+  },
+  {
+    "category": "pentablet",
+    "title": "Hubungkan dua titik dengan satu garis pendek",
+    "body": "Dua titik bisa jadi pegangan untuk awal dan akhir gerakanmu.",
+    "example": "Buat dua titik yang berdekatan, lalu tarik satu garis dari titik pertama ke titik kedua.",
+    "exampleFormat": "text",
+    "result": "Garis menghubungkan dua titik, dan kamu bisa lihat di mana ujungnya berhenti.",
+    "why": "Titik awal dan akhir membuat tujuan gerakan tangan lebih jelas.",
+    "howTo": [
+      "Gambar sepasang titik baru dan coba sekali lagi."
+    ],
+    "usage": "Pakai saat ingin melatih arah goresan tanpa perlu gambar panjang."
+  },
+  {
+    "category": "pentablet",
+    "title": "Coba satu lengkung seperti huruf C",
+    "body": "Latih satu bentuk pendek supaya bisa fokus ke gerakan penanya.",
+    "example": "Bikin satu garis melengkung seperti huruf C di kanvas latihan. Ulangi sekali di sebelahnya.",
+    "exampleFormat": "text",
+    "result": "Kamu bisa lihat dua lengkung dan membandingkan lebar bukaannya.",
+    "why": "Mengulang satu bentuk memudahkan kamu memperhatikan satu hal, seperti seberapa lebar lengkungnya.",
+    "howTo": [
+      "Coba bikin satu C lain yang sedikit lebih besar."
+    ],
+    "usage": "Pakai sebelum berlatih garis luar daun, rambut, atau bentuk bulat."
   }
 ]

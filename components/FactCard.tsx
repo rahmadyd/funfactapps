@@ -15,6 +15,16 @@ interface FactCardProps {
 }
 
 const categoryMeta: Record<string, { name: string; tagClass: string; dotClass: string }> = {
+  clipstudiopaint: {
+    name: "Clip Studio Paint",
+    tagClass: "bg-teal-50 text-teal-800 border-teal-200/60",
+    dotClass: "bg-teal-500",
+  },
+  pentablet: {
+    name: "Pentab Pemula",
+    tagClass: "bg-sky-50 text-sky-800 border-sky-200/60",
+    dotClass: "bg-sky-500",
+  },
   programminglogic: {
     name: "Logika Pemrograman",
     tagClass: "bg-violet-50 text-violet-800 border-violet-200/60",
@@ -585,6 +595,7 @@ export default function FactCard({
       case "javascript": return "Kode JavaScript / TypeScript";
       case "htmlcss": return "Markup HTML & CSS";
       case "dsa": return "Pseudocode / Algoritma";
+      case "clipstudiopaint": case "pentablet": return "Coba di kanvas";
       case "networking": return "Contoh Request / Protokol";
       case "restapi": return "Endpoint & Konfigurasi API";
       case "testing": return "Kode Test / Assertion";

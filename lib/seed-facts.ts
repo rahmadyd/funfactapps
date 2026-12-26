@@ -9,6 +9,8 @@ const seedFacts = seed.flatMap((entry) => {
 const courses: Partial<Record<Category, Fact[]>> = {
   python: seedFacts.filter((fact) => fact.category === "python"),
   programminglogic: seedFacts.filter((fact) => fact.category === "programminglogic"),
+  clipstudiopaint: seedFacts.filter((fact) => fact.category === "clipstudiopaint"),
+  pentablet: seedFacts.filter((fact) => fact.category === "pentablet"),
 };
 
 export function getCourseLessons(category: Category): Fact[] | undefined {

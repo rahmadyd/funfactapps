@@ -292,6 +292,9 @@ const programmingLogicSubtopics = [
   "menjumlahkan nilai sedikit demi sedikit di dalam loop",
 ];
 
+const clipStudioSubtopics = ["buka kanvas baru", "bikin garis pertama dengan Pen", "batalkan satu goresan", "buat layer raster", "redupkan sketsa", "simpan file .clip", "ekspor salinan PNG"];
+const penTabletSubtopics = ["cek pentab terdeteksi", "gerakkan kursor tanpa menyentuh", "cocokkan area pentab dengan layar", "sentuh dua titik", "coba tekanan ringan dan sedang", "latihan garis pendek", "latihan lengkung sederhana"];
+
 export const dsaSubtopics = [
   "Big-O Notation (time \u0026 space complexity)",
   "Array vs Linked List (trade-offs)",
@@ -441,6 +444,10 @@ export function getRandomSubtopic(category: Category): string {
       return dsaSubtopics[Math.floor(Math.random() * dsaSubtopics.length)];
     case "programminglogic":
       return programmingLogicSubtopics[Math.floor(Math.random() * programmingLogicSubtopics.length)];
+    case "clipstudiopaint":
+      return clipStudioSubtopics[Math.floor(Math.random() * clipStudioSubtopics.length)];
+    case "pentablet":
+      return penTabletSubtopics[Math.floor(Math.random() * penTabletSubtopics.length)];
     case "networking":
       return networkingSubtopics[Math.floor(Math.random() * networkingSubtopics.length)];
     case "restapi":
@@ -524,6 +531,8 @@ ${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris 
     javascript: "Fokus pada perilaku bahasa JavaScript atau sistem tipe TypeScript. Beri kode dan keluaran yang cocok. Untuk pemeriksaan tipe, sebut hasil kompilasi atau diagnosis dan bedakan dari perilaku runtime. Jadikan fitur bahasa sebagai fokus, bukan framework atau API khusus Node.js.",
     dsa: "Fokus pada operasi struktur data atau langkah algoritma. Beri masukan kecil dan pseudocode atau simulasi singkat, lalu tunjukkan keluaran atau urutan langkah. Jika menyebut kompleksitas, jelaskan asumsi dan kasusnya.",
     programminglogic: "Latih cara menelusuri satu keputusan, perubahan nilai, atau pengulangan. Pakai exampleFormat code dan 2-6 baris Python 3 yang bisa langsung jalan tanpa impor atau input ketik. Pakai nilai kecil dan situasi sehari-hari. Di body, ajak pembaca menebak satu hal sebelum membuka hasil. Di codeWalkthrough, bantu ikuti urutan baris dengan satu kalimat per baris. Simpan keluaran persis di result. Di why, jelaskan langkah yang menentukan hasil dengan kalimat singkat. Di howTo, beri satu perubahan kecil yang bisa dicoba. Hindari framework, struktur data lanjutan, dan teori kompleksitas.",
+    clipstudiopaint: "Buat satu latihan kecil Clip Studio Paint untuk pemula dengan exampleFormat text. Sebut nama alat atau menu yang dibutuhkan dan apa yang terlihat setelah satu aksi. Jika menyebut jalur menu, sebut konteks desktop atau tablet dan mode yang sesuai. Pakai contoh coretan atau bentuk sederhana dan beri satu langkah yang bisa langsung dicoba.",
+    pentablet: "Buat satu latihan pendek memakai pentab untuk pemula dengan exampleFormat text. Fokus pada menggerakkan kursor, memberi tanda di titik yang diinginkan, tekanan pena, atau garis sederhana sesuai subtopik. Jika pengaturan bergantung model atau driver, jelaskan fungsinya dengan nama umum tanpa menjanjikan letak menu. Beri satu perubahan kecil dan hasil yang bisa dilihat tanpa timer atau penilaian.",
     networking: "Ikuti jalur request di browser, jaringan, atau perantara. Beri jejak singkat koneksi, pesan, atau header, lalu jelaskan apa yang dilakukan komponen tertentu. Untuk CORS, jelaskan perilaku browser atau preflight. Untuk cache, jelaskan peran browser atau CDN. Kontrak resource, desain endpoint, token, dan izin akses masuk REST API & Auth.",
     restapi: "Fokus pada kontrak resource, bentuk respons, validasi, atau keputusan autentikasi dan otorisasi. Beri contoh request ke endpoint fiktif dengan data uji. Result menunjukkan respons atau keputusan akses dan alasannya. Bahas metode dan status sebagai keputusan dalam kontrak API. DNS, koneksi, cache browser, dan CORS preflight masuk Networking & HTTP.",
     testing: "Fokus pada cara sebuah tes memberi bukti atas satu perilaku. Beri masukan, aksi, dan assertion, atau skenario singkat jika membandingkan jenis tes. Result menjelaskan apa yang lulus atau gagal dan mengapa. Pengaturan job dan gerbang rilis masuk CI/CD.",

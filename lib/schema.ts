@@ -24,6 +24,8 @@ export const CATEGORIES = [
   "everydayenglish",
   "toefl",
   "design",
+  "clipstudiopaint",
+  "pentablet",
   "japanese",
   "machinelearning",
   "sql",
