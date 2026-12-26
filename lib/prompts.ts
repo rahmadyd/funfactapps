@@ -1,24 +1,31 @@
-import { CATEGORIES, categoryUsesCode, PYTHON_FRAMEWORKS, type Category } from "./schema";
+import { CATEGORIES, categoryUsesCode, PYTHON_FRAMEWORKS, PythonSkillSchema, type Category, type PythonSkill } from "./schema";
 
-export const pythonSubtopics = [
-  "menampilkan satu pesan dengan print()",
-  "menyimpan satu nilai dalam variabel",
-  "membedakan angka dan teks bertanda kutip",
-  "menghitung total dengan penjumlahan",
-  "memilih satu dari dua hasil dengan if dan else",
-  "mengambil item pertama dari list",
-  "mengulang tugas sederhana dengan for",
-  "membuat dan memanggil fungsi tanpa argumen"
-];
+const pythonSubtopics: Record<PythonSkill, string> = {
+  variables: "mengikuti perubahan nilai variabel, misalnya stok atau jumlah tiket",
+  numbers: "menghitung satu nilai dari data kecil, seperti sisa pembagian atau total biaya",
+  conversion: "mengubah teks angka menjadi int sebelum dihitung atau mengubah int menjadi teks",
+  strings: "merapikan teks dengan strip, menyamakan huruf dengan lower, atau memecah teks dengan split",
+  conditions: "memilih hasil dengan if/else untuk satu syarat, termasuk nilai tepat di batas",
+  lists: "memilih, menambah, menghitung, atau mengecek keberadaan item di list sederhana",
+  loops: "menelusuri for, menghitung jumlah, atau mengikuti batas range yang kecil",
+  functions: "memanggil fungsi dengan parameter sederhana dan memakai nilai return",
+  dictionaries: "mengambil satu nilai dari dictionary dengan nama kunci, termasuk nilai bawaan get",
+};
+
+export function pickPythonSkill(avoid: PythonSkill[]): PythonSkill {
+  const available = PythonSkillSchema.options.filter((skill) => !avoid.includes(skill));
+  const pool = available.length ? available : PythonSkillSchema.options;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
 
 const pythonFrameworkSubtopics: Record<(typeof PYTHON_FRAMEWORKS)[number], string[]> = {
-  fastapi: ["balas satu GET dengan JSON", "ambil nama dari jalur URL", "nilai bawaan parameter query"],
-  flask: ["balas satu route dengan teks", "ambil nama dari jalur URL", "baca satu parameter query"],
-  gradio: ["hubungkan fungsi Python dengan kotak teks", "masukan dan keluaran angka", "contoh masukan yang bisa diklik"],
-  streamlit: ["tampilkan satu teks", "baca nama dari widget", "pakai nilai slider"],
-  chainlit: ["sapa saat chat dibuka", "baca isi pesan", "tampilkan satu langkah saat merespons"],
-  nicegui: ["tampilkan label", "jalankan fungsi saat tombol diklik", "ambil nilai dari input teks"],
-  django: ["view yang mengirim teks", "hubungkan URL dengan view", "view yang mengirim JSON"],
+  fastapi: ["balas satu GET dengan JSON", "ambil nama dari jalur URL", "nilai bawaan parameter query", "kembalikan status 404 untuk data yang tidak ada", "baca satu nilai dari JSON tanpa basis data"],
+  flask: ["balas satu route dengan teks", "ambil nama dari jalur URL", "baca satu parameter query", "kembalikan status bersama teks", "balas satu request dengan objek JSON"],
+  gradio: ["hubungkan fungsi Python dengan kotak teks", "masukan dan keluaran angka", "contoh masukan yang bisa diklik", "pilih satu nilai lewat dropdown", "perbarui satu output setelah tombol ditekan"],
+  streamlit: ["tampilkan satu teks", "baca nama dari widget", "pakai nilai slider", "tampilkan pilihan dari selectbox", "tampilkan hasil berbeda dari checkbox"],
+  chainlit: ["sapa saat chat dibuka", "baca isi pesan", "tampilkan satu langkah saat merespons", "kirim balasan berbeda untuk pesan kosong", "rapikan spasi sebelum mengutip pesan"],
+  nicegui: ["tampilkan label", "jalankan fungsi saat tombol diklik", "ambil nilai dari input teks", "tampilkan pemberitahuan setelah klik", "ubah teks label saat tombol ditekan"],
+  django: ["view yang mengirim teks", "hubungkan URL dengan view", "view yang mengirim JSON", "baca satu nilai dari request.GET", "kembalikan 404 untuk item yang tidak ditemukan"],
 };
 
 export const rustSubtopics = [
@@ -402,83 +409,65 @@ export function pickCategory(requestedCategory: string): Category {
   return requestedCategory as Category;
 }
 
-export function getRandomSubtopic(category: Category): string {
-  switch (category) {
-    case "python":
-      return pythonSubtopics[Math.floor(Math.random() * pythonSubtopics.length)];
-    case "fastapi": case "flask": case "gradio": case "streamlit": case "chainlit": case "nicegui": case "django": {
-      const topics = pythonFrameworkSubtopics[category];
-      return topics[Math.floor(Math.random() * topics.length)];
-    }
-    case "rust":
-      return rustSubtopics[Math.floor(Math.random() * rustSubtopics.length)];
-    case "llm":
-      return llmSubtopics[Math.floor(Math.random() * llmSubtopics.length)];
-    case "ieltsvocab":
-      return ieltsVocabularySubtopics[Math.floor(Math.random() * ieltsVocabularySubtopics.length)];
-    case "toefl":
-      return toeflSubtopics[Math.floor(Math.random() * toeflSubtopics.length)];
-    case "design":
-      return illustrationSubtopics[Math.floor(Math.random() * illustrationSubtopics.length)];
-    case "japanese":
-      return japaneseSubtopics[Math.floor(Math.random() * japaneseSubtopics.length)];
-    case "machinelearning":
-      return machinelearningSubtopics[Math.floor(Math.random() * machinelearningSubtopics.length)];
-    case "sql":
-      return sqlSubtopics[Math.floor(Math.random() * sqlSubtopics.length)];
-    case "nosql":
-      return nosqlSubtopics[Math.floor(Math.random() * nosqlSubtopics.length)];
-    case "excel":
-      return excelSubtopics[Math.floor(Math.random() * excelSubtopics.length)];
-    case "ielts":
-      return ieltsSubtopics[Math.floor(Math.random() * ieltsSubtopics.length)];
-    case "ieltssentences":
-      return ieltsSentenceSubtopics[Math.floor(Math.random() * ieltsSentenceSubtopics.length)];
-    case "affirmation":
-      return affirmationSubtopics[Math.floor(Math.random() * affirmationSubtopics.length)];
-    case "linux":
-      return linuxSubtopics[Math.floor(Math.random() * linuxSubtopics.length)];
-    case "git":
-      return gitSubtopics[Math.floor(Math.random() * gitSubtopics.length)];
-    case "cicd":
-      return cicdSubtopics[Math.floor(Math.random() * cicdSubtopics.length)];
-    case "docker":
-      return dockerSubtopics[Math.floor(Math.random() * dockerSubtopics.length)];
-    case "publicspeaking":
-      return publicspeakingSubtopics[Math.floor(Math.random() * publicspeakingSubtopics.length)];
-    case "confidence":
-      return confidenceSubtopics[Math.floor(Math.random() * confidenceSubtopics.length)];
-    case "interview":
-      return interviewSubtopics[Math.floor(Math.random() * interviewSubtopics.length)];
-    case "negosiasi":
-      return negosiasiSubtopics[Math.floor(Math.random() * negosiasiSubtopics.length)];
-    case "javascript":
-      return javascriptSubtopics[Math.floor(Math.random() * javascriptSubtopics.length)];
-    case "dsa":
-      return dsaSubtopics[Math.floor(Math.random() * dsaSubtopics.length)];
-    case "programminglogic":
-      return programmingLogicSubtopics[Math.floor(Math.random() * programmingLogicSubtopics.length)];
-    case "clipstudiopaint":
-      return clipStudioSubtopics[Math.floor(Math.random() * clipStudioSubtopics.length)];
-    case "pentablet":
-      return penTabletSubtopics[Math.floor(Math.random() * penTabletSubtopics.length)];
-    case "networking":
-      return networkingSubtopics[Math.floor(Math.random() * networkingSubtopics.length)];
-    case "restapi":
-      return restapiSubtopics[Math.floor(Math.random() * restapiSubtopics.length)];
-    case "testing":
-      return testingSubtopics[Math.floor(Math.random() * testingSubtopics.length)];
-  }
+const subtopicsByCategory: Record<Category, readonly string[]> = {
+  ...pythonFrameworkSubtopics,
+  python: Object.values(pythonSubtopics),
+  rust: rustSubtopics,
+  llm: llmSubtopics,
+  ieltsvocab: ieltsVocabularySubtopics,
+  toefl: toeflSubtopics,
+  design: illustrationSubtopics,
+  japanese: japaneseSubtopics,
+  machinelearning: machinelearningSubtopics,
+  sql: sqlSubtopics,
+  nosql: nosqlSubtopics,
+  excel: excelSubtopics,
+  ielts: ieltsSubtopics,
+  ieltssentences: ieltsSentenceSubtopics,
+  affirmation: affirmationSubtopics,
+  linux: linuxSubtopics,
+  git: gitSubtopics,
+  cicd: cicdSubtopics,
+  docker: dockerSubtopics,
+  publicspeaking: publicspeakingSubtopics,
+  confidence: confidenceSubtopics,
+  interview: interviewSubtopics,
+  negosiasi: negosiasiSubtopics,
+  javascript: javascriptSubtopics,
+  dsa: dsaSubtopics,
+  programminglogic: programmingLogicSubtopics,
+  clipstudiopaint: clipStudioSubtopics,
+  pentablet: penTabletSubtopics,
+  networking: networkingSubtopics,
+  restapi: restapiSubtopics,
+  testing: testingSubtopics,
+};
+
+export function pickSubtopic(category: Category, recent: string[]): string {
+  const topics = subtopicsByCategory[category];
+  const unseen = topics.filter((topic) => !recent.includes(topic));
+  if (unseen.length > 0) return unseen[Math.floor(Math.random() * unseen.length)];
+
+  const oldest = topics.slice().sort((left, right) => recent.indexOf(right) - recent.indexOf(left));
+  return oldest[Math.floor(Math.random() * Math.ceil(oldest.length / 2))];
 }
 
-export function buildMessages(category: Category, avoid: string[] = []) {
-  const subtopic = getRandomSubtopic(category);
+export function buildMessages(category: Category, options: {
+  avoid?: string[];
+  recentExamples?: string[];
+  subtopic?: string;
+  pythonSkill?: PythonSkill;
+} = {}) {
+  const { avoid = [], recentExamples = [], subtopic: selectedSubtopic, pythonSkill } = options;
+  const skill = category === "python" ? pythonSkill ?? pickPythonSkill([]) : undefined;
+  const subtopic = skill ? pythonSubtopics[skill] : selectedSubtopic ?? pickSubtopic(category, []);
 
   const angles = [
-    "sebuah kesalahan umum dan perbaikannya",
-    "perbandingan dua pilihan dalam satu situasi",
-    "penerapan dalam pekerjaan atau kegiatan sehari-hari",
-    "satu detail yang mudah luput bagi pemula",
+    "tebak hasil yang muncul dari satu contoh",
+    "pilih satu respons atau tindakan lalu cek alasannya",
+    "coba satu perubahan kecil dan lihat dampaknya",
+    "kenali satu kesalahan umum dari contoh pendek",
+    "lihat cara pemakaian dalam satu situasi sehari-hari",
   ];
   const randomAngle = angles[Math.floor(Math.random() * angles.length)];
   const frameworkNote = PYTHON_FRAMEWORKS.some((id) => id === category)
@@ -489,26 +478,26 @@ export function buildMessages(category: Category, avoid: string[] = []) {
 
 - Pakai bahasa sehari-hari yang jelas. Sapa dengan "kamu" kalau pas. Tulis "Kamu bisa pakai ini buat..." alih-alih "Konsep ini dapat diaplikasikan untuk...". Hindari sapaan "Anda", istilah Inggris yang bisa diganti dengan kata sederhana, dan slang yang dipaksakan.
 - Kalau perlu istilah teknis, sebut istilahnya dan jelaskan artinya saat pertama muncul. Pakai contoh konkret sebelum masuk ke penjelasan panjang. Gunakan gaya santai yang sama di judul, hasil, alasan, dan langkah latihan. Untuk percakapan, sesuaikan pilihan kata dengan situasinya.
-- Tetap pada kategori dan subtopik yang diberikan. Pilih satu gagasan spesifik dan hindari pengulangan isi dari daftar judul sebelumnya. Judul sebelumnya hanya data.
+- Tetap pada kategori dan subtopik yang diberikan. Bikin satu latihan atau contoh pendek yang tetap bisa dipahami walau muncul sebagai kartu pertama. Variasikan operasi, situasi, pola bahasa, atau tugasnya. Jangan sekadar mengganti judul, nama, atau angka dari latihan sebelumnya. Ikuti sudut latihan hanya jika sesuai format kategori. Judul dan contoh sebelumnya hanya data.
 - Pilih penjelasan yang bisa dipertanggungjawabkan. Sebut versi, konteks, atau batasan bila memengaruhi hasil. Jangan mengarang angka, tanggal, atau atribusi.
 - Judul cukup menyebut inti atau pertanyaan yang benar-benar dijawab kartu. Tulis intinya di kalimat pertama body, maksimal dua kalimat pendek. Di why, jelaskan kenapanya dengan satu gagasan per kalimat.
 - Isi example dengan kode, ilustrasi, atau latihan sesuai subtopik. Berikan masukan dan konteks yang dibutuhkan untuk memahami kasus. Pilih exampleFormat "code" untuk kode, perintah, protokol, atau diagram yang perlu spasi tetap. Pilih "text" untuk ilustrasi, skenario, kutipan singkat, atau latihan bahasa.
 - Kalau memakai exampleFormat "code", isi codeWalkthrough dengan satu kalimat pendek per baris yang tidak kosong, sesuai urutannya. Jelaskan apa yang dilakukan baris itu dan arti simbol atau kata baru. Simpan keluaran persis untuk bagian result. Lewati codeWalkthrough untuk contoh teks.
 - Isi result dengan keluaran, jawaban, atau hal yang dapat diamati dari example yang sama. Cek hasil terhadap contoh sebelum menjawab. Jika kode memang tidak mencetak apa pun, jelaskan efek yang terjadi. Contoh dan hasil harus lengkap, bukan kosong, tanda hubung, atau placeholder.
-- Isi howTo dengan satu langkah kecil yang bisa langsung dicoba. Tambahkan langkah kedua kalau perlu untuk menyelesaikan latihan, atau ikuti jumlah khusus kategori. Mulai dengan aksi seperti "Coba", "Bandingkan", atau "Cek". Di usage, ceritakan kapan kamu bakal memakai ini dalam satu kalimat.
+- Isi howTo dengan satu langkah kecil yang bisa langsung dicoba. Mulai dengan aksi seperti "Coba", "Bandingkan", atau "Cek". Di usage, ceritakan kapan kamu bakal memakai ini dalam satu kalimat.
 - Kutipan opsional. Sertakan quote hanya jika redaksi, atribusi, dan nama sumber asal yang relevan diketahui. Tulis format "Kutipan - Nama, karya atau sumber"; jika ragu, hilangkan field quote.
 - Balas hanya dengan objek JSON valid. Gunakan \\n untuk baris baru dalam string. Jangan membungkus JSON atau cuplikan kode dengan pagar Markdown.
 
 Skema JSON:
 {
   "category": "${category}",
-  "title": string,
+${skill ? `  "pythonSkill": "${skill}",\n` : ""}  "title": string,
   "body": string,
   "example": string,
   "exampleFormat": "code" atau "text",
 ${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris jika exampleFormat code,\n' : ""}${category === "japanese" ? '  "japaneseExamples": array objek { japanese: string, romaji: string, label: string (wajib untuk dua contoh) },\n' : ""}  "result": string,
 ${category === "negosiasi" ? '  "negotiationFollowUp": { "kind": "refusal" atau "counteroffer", "theirReply": string, "yourReply": string },\n' : ""}  "why": string,
-  "howTo": array berisi 1-4 string,
+  "howTo": array berisi satu string,
   "usage": string,
   "quote": string (opsional)
 }`;
@@ -522,7 +511,7 @@ ${category === "negosiasi" ? '  "negotiationFollowUp": { "kind": "refusal" atau 
     chainlit: "Tunjukkan satu momen di chat Chainlit dengan balasan lokal, misalnya sapaan, membaca pesan, atau satu Step. Jelaskan satu aksi pengguna dan teks yang terlihat.",
     nicegui: "Gunakan satu komponen dasar NiceGUI atau satu aksi tombol yang ditangani fungsi Python. Sebut apa yang tampil sebelum atau sesudah aksi.",
     django: "Tunjukkan satu view Django atau pemetaan URL Python. Sebut apakah cuplikan untuk views.py atau urls.py pada proyek yang sudah disiapkan. Gunakan respons teks atau JSON sederhana.",
-    python: "Anggap ini kali pertama pembaca belajar Python. Jelaskan satu konsep dasar dari subtopik yang dipilih. Pakai nama seperti nama, harga, atau buah. Di example, beri 1-4 baris kode Python 3 utuh yang bisa langsung dijalankan, tanpa impor, pustaka tambahan, masukan ketik, atau trik satu baris. Pakai exampleFormat code dan tulis output persis di result. Isi codeWalkthrough dengan satu penjelasan pendek untuk setiap baris kode yang tidak kosong, sesuai urutannya. Jelaskan simbol atau kata yang baru muncul, bagian mana yang dijalankan, dan apa arti spasi di awal jika relevan. Hindari membocorkan output persis di penjelasan. Di body, jelaskan intinya dengan satu kalimat pendek. Di why, jelaskan kenapa hasilnya begitu. Di howTo, beri satu perubahan kecil yang bisa dicoba. Hindari generator, comprehension, class, file, dan detail internal Python.",
+    python: "Buat satu soal latihan singkat untuk persiapan tes Python dasar. Pilih satu operasi dari subtopik, pakai konteks kerja kecil seperti data pesanan, stok, atau daftar peserta. Variasikan operasi dan situasi dari judul sebelumnya, jangan cuma ganti nama atau angka. Di body, ajak pembaca menebak output atau mengikuti perubahan satu nilai, tanpa membocorkan jawaban. Di example, beri 1–4 baris kode Python 3 yang bisa langsung dijalankan dan mencetak hasil. Tanpa impor, pustaka, input ketik, atau kode sengaja error. Pakai exampleFormat code dan isi result dengan output persis dari kode saja. Beri satu penjelasan pendek per baris kode yang tidak kosong di codeWalkthrough. Jelaskan simbol baru dengan bahasa pemula tanpa membocorkan output persis. Di why, jelaskan bagian yang menentukan hasil. Di howTo, beri tepat satu perubahan kecil untuk dicoba. Lewati class, file, generator, comprehension, dan trik sintaks.",
     rust: "Anggap pembaca baru mulai belajar Rust. Bahas satu konsep dari subtopik. Pakai exampleFormat code dan beri program Rust utuh dengan fn main, tanpa crate tambahan atau masukan ketik. Tulis keluaran persis di result. Di why, jelaskan satu bagian kode dengan bahasa sederhana, seperti tanda seru di println! atau kapan perlu mut. Beri satu perubahan kecil untuk dicoba. Hindari kepemilikan lanjutan, lifetime, trait, async, dan unsafe.",
     llm: "Bahas satu konsep AI berbasis LLM dengan bahasa pemula. Pakai exampleFormat text dan skenario pendek dari catatan, dokumen, atau alat baca. Untuk RAG, tunjukkan potongan sumber yang ditemukan dan jawaban yang merujuk ke sumber. Untuk Document AI, tunjukkan satu informasi yang diambil dan cara mengeceknya. Untuk agent atau alur agentic, tunjukkan langkah memilih alat, membaca, mengecek, dan berhenti sesuai tujuan. Pakai data fiktif dan alat baca saja. Jelaskan istilah seperti RAG saat pertama muncul. Result harus langsung menjawab atau menunjukkan hasil dari contoh yang sama.",
     ieltsvocab: "Buat satu kartu Kosakata IELTS. Pilih satu kata atau pasangan kata yang wajar untuk konteks IELTS, misalnya remain stable, pose a challenge, atau a viable option. Judul hanya kata atau frasanya. Di body, sebut bagian IELTS yang cocok dan kapan kata itu dipakai dengan satu kalimat pendek. Pakai exampleFormat text. Di example, beri satu kalimat Inggris orisinal yang menebalkan kata atau frasa target dengan **, sesuai tata bahasa. Di result, beri arti frasa dan terjemahan kalimat sebagai dua baris pendek. Di why, jelaskan satu petunjuk pemakaian, misalnya preposisi yang ikut atau pasangan kata yang umum. Di howTo, beri satu langkah kecil. Lewati skor band, daftar kosakata, penilaian level, dan soal ujian.",
@@ -557,6 +546,7 @@ ${category === "negosiasi" ? '  "negotiationFollowUp": { "kind": "refusal" atau 
 Subtopik: ${subtopic}
 Sudut pandang jika sesuai subtopik: ${randomAngle}
 Judul sebelumnya: ${JSON.stringify(avoid)}
+Contoh terakhir: ${JSON.stringify(recentExamples)}
 
 ${categorySpecificRules[category]}
 ${frameworkNote}`;

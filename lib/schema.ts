@@ -53,6 +53,14 @@ export const CATEGORIES = [
 export const CategorySchema = z.enum(CATEGORIES);
 export type Category = z.infer<typeof CategorySchema>;
 
+export const PythonSkillSchema = z.enum([
+  "variables", "numbers", "conversion", "strings", "conditions", "lists", "loops", "functions", "dictionaries",
+]);
+export type PythonSkill = z.infer<typeof PythonSkillSchema>;
+export function usesIllustratedDeck(category: Category): boolean {
+  return category === "clipstudiopaint" || category === "pentablet";
+}
+
 const nonEmptyText = z.string().trim().min(1);
 const workedContent = z.string().refine((value) => {
   const content = value
@@ -68,6 +76,8 @@ const spokenLine = workedContent.pipe(nonEmptyText.max(150).refine((text) => !/[
 
 export const FactSchema = z.object({
   category: z.enum([...CATEGORIES, ...archivedCategories]),
+  pythonSkill: PythonSkillSchema.optional(),
+  subtopic: nonEmptyText.max(240).optional(),
   title: nonEmptyText.max(250),
   body: nonEmptyText,
   example: workedContent,
@@ -128,6 +138,10 @@ export const PracticeFactSchema = FactSchema
   ), {
     path: ["exampleFormat"],
     message: "Contoh Python harus berupa kode.",
+  })
+  .refine((fact) => fact.category !== "python" || (fact.pythonSkill && fact.howTo.length === 1), {
+    path: ["pythonSkill"],
+    message: "Pilih satu konsep dasar Python dan beri satu langkah latihan.",
   })
   .refine((fact) => {
     if (!hasCodeExample(fact)) return true;

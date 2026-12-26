@@ -13,7 +13,8 @@
     "usage": "Pakai `print()` untuk lihat apa yang sedang dikerjakan program.",
     "codeWalkthrough": [
       "`print(...)` meminta Python menampilkan sesuatu. Tanda kutip bilang bahwa isi kurungnya adalah teks."
-    ]
+    ],
+    "pythonSkill": "variables"
   },
   {
     "category": "python",
@@ -30,7 +31,8 @@
     "codeWalkthrough": [
       "`nama` adalah tempat menyimpan nilai. Tanda `=` menyimpan teks di sebelah kanan ke nama di sebelah kiri.",
       "`print(nama)` mengambil nilai yang disimpan di `nama`. Tanpa tanda kutip, Python membaca `nama` sebagai variabel."
-    ]
+    ],
+    "pythonSkill": "variables"
   },
   {
     "category": "python",
@@ -47,7 +49,8 @@
     "codeWalkthrough": [
       "Angkanya ditulis tanpa tanda kutip. Python menghitung penjumlahannya dulu, baru menampilkan hasilnya.",
       "Tanda kutip membuat kedua nilai jadi teks. Kali ini `+` menyambung kedua teks."
-    ]
+    ],
+    "pythonSkill": "conversion"
   },
   {
     "category": "python",
@@ -65,7 +68,8 @@
       "Simpan harga roti dengan nama `harga_roti`. Garis bawah menggantikan spasi di nama variabel.",
       "Simpan harga susu di variabel lain supaya kedua harga bisa dipakai lagi.",
       "Ambil kedua harga, jumlahkan dengan `+`, lalu tampilkan totalnya dengan `print()`."
-    ]
+    ],
+    "pythonSkill": "numbers"
   },
   {
     "category": "python",
@@ -84,7 +88,8 @@
       "Empat spasi di depan `print()` menunjukkan bahwa baris ini milik `if`. Baris ini berjalan kalau syaratnya benar.",
       "`else` berarti “kalau selain itu”. Bagian ini dipakai kalau syarat tadi salah.",
       "Spasi di depan menandai bahwa `print()` ini milik `else`. Python melewati baris ini kalau sudah menjalankan bagian `if`."
-    ]
+    ],
+    "pythonSkill": "conditions"
   },
   {
     "category": "python",
@@ -101,7 +106,8 @@
     "codeWalkthrough": [
       "Kurung siku membuat sebuah daftar. Koma memisahkan setiap item di dalamnya.",
       "`[0]` memilih item pertama dari `buah`. `print()` menampilkan item yang dipilih."
-    ]
+    ],
+    "pythonSkill": "lists"
   },
   {
     "category": "python",
@@ -118,7 +124,8 @@
     "codeWalkthrough": [
       "`for` mengambil item satu per satu dari daftar. Tiap giliran, item itu disimpan sementara dengan nama `buah`.",
       "Spasi di depan menandakan bahwa `print()` bagian dari `for`, jadi baris ini jalan di setiap giliran."
-    ]
+    ],
+    "pythonSkill": "loops"
   },
   {
     "category": "python",
@@ -136,6 +143,308 @@
       "`def` memberi nama `sapa` ke sekumpulan perintah. Kurung kosong berarti fungsi ini tidak butuh nilai masukan.",
       "Spasi di awal menempatkan `print()` di dalam fungsi. Python menyimpan perintah ini untuk dijalankan nanti.",
       "`sapa()` memanggil fungsi. Baru di sini Python menjalankan perintah yang ada di dalamnya."
+    ],
+    "pythonSkill": "functions"
+  },
+  {
+    "category": "python",
+    "pythonSkill": "variables",
+    "title": "Stok setelah dua pesanan",
+    "body": "Tebak stok yang ditampilkan setelah dua pengurangan.",
+    "example": "stok = 12\nstok = stok - 3\nstok = stok - 2\nprint(stok)",
+    "exampleFormat": "code",
+    "result": "7",
+    "why": "Setiap baris pengurangan memakai stok yang tersimpan saat itu.",
+    "howTo": [
+      "Ganti pesanan kedua dari 2 jadi 4."
+    ],
+    "usage": "Pakai saat soal tes meminta kamu mengikuti nilai yang berubah.",
+    "codeWalkthrough": [
+      "Simpan stok awal sebanyak 12.",
+      "Ambil stok lama, kurangi 3, lalu simpan lagi.",
+      "Kurangi stok yang baru dengan 2.",
+      "Tampilkan stok setelah kedua pengurangan."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "numbers",
+    "title": "Sisa barang di luar paket penuh",
+    "body": "Tebak berapa barang yang tersisa kalau 14 barang dipaketkan per 4.",
+    "example": "barang = 14\nsisa = barang % 4\nprint(sisa)",
+    "exampleFormat": "code",
+    "result": "2",
+    "why": "Tiga paket penuh memakai 12 barang. Tanda % mengambil sisanya.",
+    "howTo": [
+      "Ganti 14 dengan 16."
+    ],
+    "usage": "Pakai untuk mencari sisa saat barang dibagi rata.",
+    "codeWalkthrough": [
+      "Simpan jumlah barang.",
+      "Tanda % mengambil sisa bagi 4.",
+      "Tampilkan sisa itu."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "numbers",
+    "title": "Berapa paket yang bisa diisi penuh?",
+    "body": "Tebak jumlah paket penuh jika ada 19 barang dan tiap paket muat 6.",
+    "example": "barang = 19\nprint(barang // 6)",
+    "exampleFormat": "code",
+    "result": "3",
+    "why": "Untuk angka positif di sini, // mengambil hasil pembagian bulat ke bawah.",
+    "howTo": [
+      "Ubah jumlah barang jadi 24."
+    ],
+    "usage": "Pakai saat hanya paket penuh yang dihitung.",
+    "codeWalkthrough": [
+      "Simpan jumlah barang yang tersedia.",
+      "Tanda // menghitung jumlah bagian penuh."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "conversion",
+    "title": "Tambahkan angka dari formulir",
+    "body": "Jumlah dari formulir masih berupa teks. Tebak hasil perhitungannya.",
+    "example": "jumlah = \"12\"\ntotal = int(jumlah) + 3\nprint(total)",
+    "exampleFormat": "code",
+    "result": "15",
+    "why": "int() mengubah teks angka jadi bilangan bulat supaya bisa dijumlahkan.",
+    "howTo": [
+      "Ubah isi jumlah menjadi \"20\"."
+    ],
+    "usage": "Pakai saat angka dari formulir perlu dihitung.",
+    "codeWalkthrough": [
+      "Tanda kutip membuat nilai 12 dibaca sebagai teks.",
+      "Ubah teks jadi angka dengan int(), lalu tambah 3.",
+      "Tampilkan hasil penjumlahan."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "conversion",
+    "title": "Gabungkan nomor pesanan dengan awalan",
+    "body": "Tebak bagaimana angka 27 ditampilkan bersama teks pesanan.",
+    "example": "nomor = 27\nkode = \"ORD-\" + str(nomor)\nprint(kode)",
+    "exampleFormat": "code",
+    "result": "ORD-27",
+    "why": "Setelah str() mengubah nomor jadi teks, tanda + menyambung dua teks.",
+    "howTo": [
+      "Ganti awalan menjadi \"INV-\"."
+    ],
+    "usage": "Pakai saat membuat label dari nomor dan teks.",
+    "codeWalkthrough": [
+      "Simpan nomor pesanan sebagai angka.",
+      "Ubah nomor jadi teks dengan str(), lalu sambungkan ke awalan.",
+      "Tampilkan kode pesanan."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "strings",
+    "title": "Rapikan nama akun sebelum dicek",
+    "body": "Tebak teks yang muncul setelah spasi di tepi dan huruf besar dirapikan.",
+    "example": "nama = \"  RANI  \"\nnama = nama.strip()\nprint(nama.lower())",
+    "exampleFormat": "code",
+    "result": "rani",
+    "why": "strip() melepas spasi di dua ujung. lower() membuat huruf jadi kecil.",
+    "howTo": [
+      "Ubah nama awal menjadi \"  Budi  \"."
+    ],
+    "usage": "Pakai sebelum membandingkan atau menampilkan nama akun.",
+    "codeWalkthrough": [
+      "Simpan nama yang punya spasi di kedua ujung.",
+      "strip() menghapus spasi di ujung, lalu hasilnya disimpan lagi.",
+      "lower() membuat huruf jadi kecil sebelum ditampilkan."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "strings",
+    "title": "Pisahkan data yang dipisah koma",
+    "body": "Tebak kota yang diambil setelah satu baris data dipecah.",
+    "example": "data = \"Rina,Bandung\"\nbagian = data.split(\",\")\nprint(bagian[1])",
+    "exampleFormat": "code",
+    "result": "Bandung",
+    "why": "split() membuat daftar dari potongan teks. Posisi 1 mengambil potongan kedua.",
+    "howTo": [
+      "Ubah kota di data jadi \"Solo\"."
+    ],
+    "usage": "Pakai saat satu baris teks berisi beberapa informasi terpisah.",
+    "codeWalkthrough": [
+      "Simpan satu baris teks yang berisi nama dan kota.",
+      "split(\",\") memecah teks di setiap koma.",
+      "Nomor posisi mulai dari 0, jadi [1] mengambil potongan kedua."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "conditions",
+    "title": "Nilai tepat di batas lulus",
+    "body": "Tebak pesan yang muncul saat nilai sama persis dengan batas lulus.",
+    "example": "nilai = 75\nif nilai >= 75:\n    print(\"Lulus\")",
+    "exampleFormat": "code",
+    "result": "Lulus",
+    "why": "Tanda >= mencakup angka yang sama dengan batasnya.",
+    "howTo": [
+      "Ubah >= menjadi > dan cek apakah ada pesan."
+    ],
+    "usage": "Pakai saat membaca aturan dengan batas angka.",
+    "codeWalkthrough": [
+      "Simpan nilai peserta.",
+      "Cek apakah nilai lebih besar atau sama dengan 75.",
+      "Spasi di awal berarti pesan ini hanya tampil kalau syaratnya benar."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "conditions",
+    "title": "Kapan pesanan siap diproses?",
+    "body": "Cek dua status ini dan tebak apakah pesanan siap.",
+    "example": "sudah_bayar = True\nalamat_lengkap = False\nprint(sudah_bayar and alamat_lengkap)",
+    "exampleFormat": "code",
+    "result": "False",
+    "why": "and hanya menghasilkan True ketika kedua bagian bernilai True.",
+    "howTo": [
+      "Ganti alamat_lengkap menjadi True."
+    ],
+    "usage": "Pakai saat sebuah tindakan bergantung pada dua syarat.",
+    "codeWalkthrough": [
+      "True berarti pembayaran sudah diterima.",
+      "False berarti alamatnya belum lengkap.",
+      "and memeriksa apakah kedua status benar."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "lists",
+    "title": "Tambah satu tugas ke antrean",
+    "body": "Tebak jumlah tugas setelah satu tugas masuk.",
+    "example": "tugas = [\"cek stok\", \"balas email\"]\ntugas.append(\"kirim laporan\")\nprint(len(tugas))",
+    "exampleFormat": "code",
+    "result": "3",
+    "why": "append() menambah satu item. len() menghitung isi daftar setelah penambahan.",
+    "howTo": [
+      "Coba tambah satu tugas lagi sebelum print()."
+    ],
+    "usage": "Pakai saat mengecek jumlah item di antrean.",
+    "codeWalkthrough": [
+      "Buat daftar dengan dua tugas.",
+      "append() menaruh tugas baru di ujung daftar.",
+      "len() menghitung jumlah semua item."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "lists",
+    "title": "Cek tiket yang masih terbuka",
+    "body": "Tebak jawaban Python saat mencari satu nomor tiket di daftar.",
+    "example": "tiket = [101, 104, 108]\nprint(102 in tiket)",
+    "exampleFormat": "code",
+    "result": "False",
+    "why": "in memeriksa apakah nilai yang sama persis ada di daftar.",
+    "howTo": [
+      "Ganti nomor yang dicari dari 102 jadi 104."
+    ],
+    "usage": "Pakai untuk mengecek apakah data sudah tercatat.",
+    "codeWalkthrough": [
+      "Buat daftar nomor tiket yang masih terbuka.",
+      "in mengecek keberadaan 102, lalu print() menampilkan jawabannya."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "loops",
+    "title": "Jumlahkan tiga pesanan",
+    "body": "Ikuti perubahan total setiap kali sebuah pesanan dibaca.",
+    "example": "total = 0\nfor jumlah in [2, 4, 3]:\n    total += jumlah\nprint(total)",
+    "exampleFormat": "code",
+    "result": "9",
+    "why": "Baris di dalam loop menambah 2, lalu 4, lalu 3. Total dicetak setelah loop selesai.",
+    "howTo": [
+      "Ubah angka 4 di daftar menjadi 5."
+    ],
+    "usage": "Pakai saat menjumlahkan data tanpa kehilangan hasil sementara.",
+    "codeWalkthrough": [
+      "Mulai dari total nol.",
+      "for mengambil satu jumlah pesanan setiap giliran.",
+      "Tanda += menambah jumlah ke total yang sudah ada.",
+      "Baris ini di luar loop, jadi total baru muncul sekali di akhir."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "loops",
+    "title": "Nomor terakhir yang ikut di range",
+    "body": "Tebak nomor label mana saja yang akan tercetak.",
+    "example": "for nomor in range(2, 5):\n    print(nomor)",
+    "exampleFormat": "code",
+    "result": "2\n3\n4",
+    "why": "range mulai dari 2 dan berhenti sebelum 5.",
+    "howTo": [
+      "Ubah batas akhir jadi 6."
+    ],
+    "usage": "Pakai saat membaca loop yang memberi nomor pada data.",
+    "codeWalkthrough": [
+      "range(2, 5) menyiapkan angka mulai dari 2 sampai sebelum 5.",
+      "Spasi di depan membuat print() berjalan tiap giliran."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "functions",
+    "title": "Pakai hasil hitung ongkir",
+    "body": "Tebak ongkir untuk tiga kilogram saat fungsi menerima angka 3.",
+    "example": "def ongkir(berat):\n    return berat * 5000\nprint(ongkir(3))",
+    "exampleFormat": "code",
+    "result": "15000",
+    "why": "Angka 3 masuk sebagai berat. return mengirim hasil perkalian ke pemanggil fungsi.",
+    "howTo": [
+      "Panggil ongkir dengan angka 2."
+    ],
+    "usage": "Pakai saat soal meminta kamu mengikuti nilai yang dikembalikan fungsi.",
+    "codeWalkthrough": [
+      "def membuat fungsi dengan berat sebagai nilai masukan.",
+      "return mengirim hasil berat kali 5000 keluar dari fungsi.",
+      "Panggil fungsi dengan berat 3, lalu tampilkan nilai yang kembali."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "dictionaries",
+    "title": "Ambil status pesanan dari data",
+    "body": "Tebak nilai apa yang diambil lewat kunci status.",
+    "example": "pesanan = {\"id\": 31, \"status\": \"siap\"}\nprint(pesanan[\"status\"])",
+    "exampleFormat": "code",
+    "result": "siap",
+    "why": "Dictionary menyimpan pasangan kunci dan nilai. Kunci status menunjuk ke teks siap.",
+    "howTo": [
+      "Ubah kunci yang dibaca menjadi \"id\"."
+    ],
+    "usage": "Pakai saat mengambil satu kolom dari data pesanan.",
+    "codeWalkthrough": [
+      "Kurung kurawal membuat dictionary. Tanda titik dua memasangkan kunci dan nilai.",
+      "Tulis kunci dalam kurung siku untuk mengambil nilainya."
+    ]
+  },
+  {
+    "category": "python",
+    "pythonSkill": "dictionaries",
+    "title": "Kalau nama barang belum tercatat",
+    "body": "Tebak stok yang muncul waktu kuncinya tidak ada.",
+    "example": "stok = {\"pensil\": 8}\nprint(stok.get(\"pulpen\", 0))",
+    "exampleFormat": "code",
+    "result": "0",
+    "why": "get() mencari pulpen. Kalau kuncinya tidak ada, angka kedua dipakai sebagai nilai bawaan.",
+    "howTo": [
+      "Ganti \"pulpen\" menjadi \"pensil\"."
+    ],
+    "usage": "Pakai saat sebagian data belum tercatat dan perlu nilai bawaan.",
+    "codeWalkthrough": [
+      "Simpan pensil dengan jumlah 8.",
+      "get() mengambil stok pulpen, atau memakai 0 kalau pulpen belum tercatat."
     ]
   },
   {
@@ -3105,5 +3414,646 @@
       "src": "/practice/pentab-curve.webp",
       "alt": "Garis lengkung seperti huruf C dengan titik mulai dan panah di ujungnya."
     }
+  },
+  {
+    "category": "toefl",
+    "title": "Referensi kata they",
+    "body": "Cari siapa yang dimaksud kata they.",
+    "example": "The volunteers arrived early. They prepared the room before the talk.",
+    "exampleFormat": "text",
+    "result": "They merujuk pada the volunteers.",
+    "why": "Kalimat kedua meneruskan cerita tentang para relawan.",
+    "howTo": [
+      "Ganti the volunteers dengan the students dan baca lagi."
+    ],
+    "usage": "Pakai saat soal Reading menanyakan rujukan kata."
+  },
+  {
+    "category": "design",
+    "title": "Ubah bentuk daun dengan satu titik vektor",
+    "body": "Geser satu titik untuk melihat bagian bentuk yang berubah.",
+    "example": "Buat bentuk daun sederhana dari empat titik, lalu geser titik paling atas sedikit ke kanan.",
+    "exampleFormat": "text",
+    "result": "Ujung daun ikut bergeser, sementara posisi tiga titik lain tetap.",
+    "why": "Bentuk vektor dibentuk oleh titik dan garis yang menghubungkannya.",
+    "howTo": [
+      "Geser titik atas ke arah sebaliknya dan bandingkan siluetnya."
+    ],
+    "usage": "Pakai saat memperbaiki siluet gambar vektor."
+  },
+  {
+    "category": "machinelearning",
+    "title": "Akurasi tinggi saat kelasnya timpang",
+    "body": "Tebak berapa kasus penting yang ditemukan model.",
+    "example": "Dari 100 pesan, 5 adalah spam. Model menandai semua pesan sebagai bukan spam.",
+    "exampleFormat": "text",
+    "result": "Akurasi 95%, tetapi 0 dari 5 pesan spam terdeteksi.",
+    "why": "Pesan biasa mendominasi hitungan benar, sehingga akurasi bisa menutupi kesalahan pada kelas kecil.",
+    "howTo": [
+      "Coba hitung jumlah spam yang ditemukan jika satu saja ditandai dengan benar."
+    ],
+    "usage": "Pakai saat menilai model pada data yang satu kelasnya jauh lebih sedikit."
+  },
+  {
+    "category": "nosql",
+    "title": "Kapan menyimpan alamat di dokumen pesanan?",
+    "body": "Pilih tempat untuk alamat yang harus tetap sesuai saat pesanan dibuat.",
+    "example": "Rani mengganti alamat profil setelah pesanan lama dikirim.",
+    "exampleFormat": "text",
+    "result": "Simpan salinan alamat pengiriman di dokumen pesanan.",
+    "why": "Pesanan lama tetap menunjukkan alamat yang benar-benar dipakai saat itu.",
+    "howTo": [
+      "Sebut satu detail transaksi lain yang perlu disimpan sebagai salinan."
+    ],
+    "usage": "Pakai saat menyimpan riwayat yang tidak boleh berubah mengikuti profil."
+  },
+  {
+    "category": "ielts",
+    "title": "True atau Not Given tentang jam buka",
+    "body": "Cari apakah teks menyebut hari Sabtu.",
+    "example": "Teks: The library opens at 8 a.m. on weekdays.\nPernyataan: The library opens at 8 a.m. on Saturdays.",
+    "exampleFormat": "text",
+    "result": "Not Given. Teks tidak memberi jam buka hari Sabtu.",
+    "why": "Informasi hari kerja tidak cukup untuk menyimpulkan jadwal di akhir pekan.",
+    "howTo": [
+      "Ganti Saturdays dengan Mondays dan cek lagi jawabannya."
+    ],
+    "usage": "Pakai saat latihan Reading membedakan informasi yang disebut dan yang belum diketahui."
+  },
+  {
+    "category": "affirmation",
+    "title": "Saat tugas terasa terlalu besar",
+    "body": "Pilih awal yang kecil dan bisa dilakukan sekarang.",
+    "example": "Kamu buka daftar tugas lalu bingung harus mulai dari mana.",
+    "exampleFormat": "text",
+    "result": "Aku bisa mulai dari satu langkah yang sudah kelihatan.",
+    "why": "Langkah yang konkret membantu kamu menentukan tindakan berikutnya.",
+    "howTo": [
+      "Tulis satu hal kecil yang bisa kamu lakukan sekarang."
+    ],
+    "usage": "Pakai saat kamu masih memilih tempat mulai."
+  },
+  {
+    "category": "publicspeaking",
+    "title": "Buka update dengan keputusan yang dibutuhkan",
+    "body": "Letakkan permintaanmu di awal supaya pendengar tahu mau menanggapi apa.",
+    "example": "Kamu punya satu menit untuk memberi update dan perlu persetujuan perpanjangan waktu.",
+    "exampleFormat": "text",
+    "result": "Saya perlu tambahan satu hari untuk cek data, jadi boleh kita geser kirimannya ke Selasa?",
+    "why": "Kalimat pertama memberi keputusan yang dibutuhkan dan langsung menyertakan alasannya.",
+    "howTo": [
+      "Coba sebut satu keputusan yang ingin kamu dapat dari rapat berikutnya."
+    ],
+    "usage": "Pakai saat memberi update singkat yang membutuhkan jawaban."
+  },
+  {
+    "category": "confidence",
+    "title": "Balik ngomong setelah sempat terpotong",
+    "body": "Pakai satu kalimat pendek untuk mengambil giliran kembali.",
+    "example": "Waktu menyampaikan ide, pembicaraan sempat pindah ke orang lain.",
+    "exampleFormat": "text",
+    "result": "Boleh aku lanjut satu kalimat lagi? Ada satu poin yang belum sempat aku tutup.",
+    "why": "Permintaan singkat membuat giliran yang kamu butuhkan jelas.",
+    "howTo": [
+      "Ucapkan kalimat itu sekali dengan pilihan kata yang nyaman buatmu."
+    ],
+    "usage": "Pakai saat kamu ingin menyelesaikan poin yang sempat terpotong."
+  },
+  {
+    "category": "networking",
+    "title": "Di mana GET kedua dijawab?",
+    "body": "Bedakan balasan dari cache browser dan balasan dari server.",
+    "example": "Browser menerima gambar dengan Cache-Control: max-age=600. Satu menit kemudian gambar yang sama diminta lagi tanpa memaksa muat ulang.",
+    "exampleFormat": "text",
+    "result": "Browser bisa memakai gambar yang masih segar dari cache lokal, tanpa menghubungi server lagi.",
+    "why": "Umur salinan masih jauh di bawah batas 600 detik.",
+    "howTo": [
+      "Tebak apa yang berubah jika salinan sudah berumur 700 detik."
+    ],
+    "usage": "Pakai saat menelusuri kenapa request yang sama kadang tidak sampai ke server."
+  },
+  {
+    "category": "restapi",
+    "title": "Pilih respons saat data sudah dihapus",
+    "body": "Bayangkan apa yang masih bisa dikirim setelah operasi selesai.",
+    "example": "Aplikasi meminta DELETE /drafts/42 dan server berhasil menghapus draf tanpa mengirim isi balasan.",
+    "exampleFormat": "text",
+    "result": "204 No Content cocok untuk respons sukses tanpa isi.",
+    "why": "Statusnya sendiri menyampaikan bahwa penghapusan berhasil.",
+    "howTo": [
+      "Coba tulis nomor status yang kamu harapkan di tes API ini."
+    ],
+    "usage": "Pakai saat merancang kontrak DELETE tanpa isi respons."
+  },
+  {
+    "category": "interview",
+    "title": "Menjawab ketika pengalamanmu baru proyek belajar",
+    "body": "Ceritakan satu keputusan nyata yang bisa kamu jelaskan.",
+    "example": "Pewawancara bertanya kenapa kamu memilih fitur tertentu untuk proyek kecilmu.",
+    "exampleFormat": "text",
+    "result": "Saya mulai dari fitur pencarian karena itu bagian yang paling sering saya butuhkan.\nSetelah dicoba, saya catat pertanyaan yang belum ketemu jawabannya.",
+    "why": "Kamu menyebut satu keputusan dan alasan yang bisa ditanya lebih lanjut.",
+    "howTo": [
+      "Coba sebut satu keputusan kecil dari proyekmu dan kenapa kamu memilihnya."
+    ],
+    "usage": "Pakai saat pewawancara ingin tahu cara kamu mengambil keputusan."
+  },
+  {
+    "category": "llm",
+    "title": "Jawab atau mengaku dokumennya belum lengkap",
+    "body": "Cek apakah potongan dokumen benar-benar menjawab pertanyaan.",
+    "example": "Catatan toko hanya memuat ongkir Jakarta. Pengguna bertanya berapa ongkir ke Solo.",
+    "exampleFormat": "text",
+    "result": "Ongkir ke Solo belum tercantum di catatan yang tersedia.",
+    "why": "Potongan yang ditemukan membahas kota lain, sehingga tidak mendukung jawaban angka untuk Solo.",
+    "howTo": [
+      "Tulis satu hal yang perlu dicari untuk menjawab pertanyaan itu."
+    ],
+    "usage": "Pakai saat latihan RAG dan sumber yang ditemukan kurang tepat."
+  },
+  {
+    "category": "ieltssentences",
+    "title": "Satu kemiripan sebelum membahas perbedaan",
+    "body": "Writing Task 1. Pakai saat kedua kelompok punya perubahan yang sama.",
+    "example": "Both groups **showed an increase** in April.",
+    "exampleFormat": "text",
+    "result": "Kedua kelompok mengalami peningkatan pada bulan April.",
+    "why": "Both groups merujuk pada dua kelompok sekaligus.",
+    "howTo": [
+      "Ganti April dengan satu periode lain."
+    ],
+    "usage": "Pakai saat mengawali perbandingan dua garis grafik."
+  },
+  {
+    "category": "ieltsvocab",
+    "title": "steady",
+    "body": "Writing Task 1. Pakai untuk perubahan yang lajunya kurang lebih sama.",
+    "example": "The chart shows a **steady** rise in sales.",
+    "exampleFormat": "text",
+    "result": "**Kosakata** · konsisten\n**Kalimat** · Grafik menunjukkan kenaikan penjualan yang konsisten.",
+    "why": "Steady menjelaskan cara kenaikan terjadi. Angkanya tetap bergerak naik.",
+    "howTo": [
+      "Ganti sales dengan hal lain yang naik secara konsisten."
+    ],
+    "usage": "Pakai buat mendeskripsikan tren yang bergerak dengan laju mirip."
+  },
+  {
+    "category": "japanese",
+    "title": "Menyebut ikan yang kamu suka dengan がすき",
+    "body": "Taruh benda yang kamu suka di depan がすきです.",
+    "example": "魚{さかな}がすきです。\nsakana ga suki desu",
+    "exampleFormat": "text",
+    "japaneseExamples": [
+      {
+        "japanese": "魚{さかな}がすきです。",
+        "romaji": "sakana ga suki desu"
+      }
+    ],
+    "result": "Saya suka ikan.",
+    "why": "Partikel ga muncul setelah hal yang disukai.",
+    "howTo": [
+      "Ganti sakana dengan nama makanan yang kamu suka."
+    ],
+    "usage": "Pakai saat ngobrol tentang kesukaan."
+  },
+  {
+    "category": "negosiasi",
+    "title": "Cari jalan tengah saat dua orang butuh satu ruangan",
+    "body": "Sebut jam yang paling kamu butuhkan dan bagian waktu yang masih bisa dibagi.",
+    "example": "Kamu perlu ruang rapat jam dua selama setengah jam. Rekanmu juga butuh ruangan siang itu.",
+    "exampleFormat": "text",
+    "result": "Aku perlu ruangnya jam dua sampai setengah tiga, boleh kamu pakai setelahnya?",
+    "negotiationFollowUp": {
+      "kind": "counteroffer",
+      "theirReply": "Aku butuh mulai jam dua lewat lima belas, bisa selesai sebelum itu?",
+      "yourReply": "Aku masih butuh setengah jam penuh, tapi bisa cek apakah ada ruangan lain buat salah satu dari kita."
+    },
+    "why": "Jam dan durasinya jelas, jadi kalian tahu bagian yang benar-benar bentrok.",
+    "howTo": [
+      "Ganti jamnya dengan waktu yang paling kamu butuhkan."
+    ],
+    "usage": "Pakai saat satu fasilitas dibutuhkan dua orang."
+  },
+  {
+    "category": "sql",
+    "title": "Hitung pesanan untuk pelanggan yang sama",
+    "body": "Tebak hasil hitung saat ada dua baris dengan pelanggan Rani.\nData contoh: kolom pelanggan berisi Rani, Dito, dan Rani.",
+    "example": "SELECT COUNT(*) FROM pesanan\nWHERE pelanggan = 'Rani';",
+    "exampleFormat": "code",
+    "result": "2",
+    "why": "Dengan data contoh pelanggan Rani, Dito, dan Rani, hanya dua baris memenuhi filter.",
+    "howTo": [
+      "Ganti nama Rani dengan Dito."
+    ],
+    "usage": "Pakai untuk menghitung baris yang memenuhi satu syarat.",
+    "codeWalkthrough": [
+      "COUNT(*) menghitung baris yang lolos syarat.",
+      "WHERE memilih baris dengan pelanggan Rani."
+    ]
+  },
+  {
+    "category": "excel",
+    "title": "Hitung berapa sel yang berisi Siap",
+    "body": "Tebak jumlah status yang cocok pada tiga baris.\nContoh: B2 = Siap, B3 = Tunggu, B4 = Siap. Pakai koma atau titik koma sesuai pengaturan Excel.",
+    "example": "=COUNTIF(B2:B4,\"Siap\")",
+    "exampleFormat": "code",
+    "result": "2",
+    "why": "Dengan B2 dan B4 berisi Siap, dua sel memenuhi kriterianya.",
+    "howTo": [
+      "Ubah satu status Siap menjadi Tunggu."
+    ],
+    "usage": "Pakai saat menghitung hasil dari satu kategori status.",
+    "codeWalkthrough": [
+      "B2:B4 menentukan tiga sel yang dicek. \"Siap\" adalah satu-satunya status yang dihitung."
+    ]
+  },
+  {
+    "category": "linux",
+    "title": "Cek jumlah baris log kecil",
+    "body": "Cek apa yang dihitung wc ketika sudah ada file log kecil.\nContoh: latihan.log punya tiga baris dan semuanya diakhiri baris baru.",
+    "example": "wc -l < latihan.log",
+    "exampleFormat": "code",
+    "result": "3",
+    "why": "Dengan tiga baris yang masing-masing diakhiri baris baru, wc -l menghitung tiga.",
+    "howTo": [
+      "Tambah satu baris lengkap ke contoh file lokal."
+    ],
+    "usage": "Pakai untuk menghitung baris pada file teks.",
+    "codeWalkthrough": [
+      "Tanda < memberi isi file ke wc. Opsi -l menghitung pemisah baris."
+    ]
+  },
+  {
+    "category": "git",
+    "title": "Lihat nama file yang berubah di commit terakhir",
+    "body": "Coba baca catatan commit terakhir tanpa mengubah riwayat.",
+    "example": "git show --name-only --format= HEAD",
+    "exampleFormat": "code",
+    "result": "Contoh: catatan.md",
+    "why": "Jika commit terakhir hanya mengubah catatan.md, perintah hanya menampilkan nama file itu.",
+    "howTo": [
+      "Pilih satu commit lokal yang kamu kenal dan bandingkan daftar filenya."
+    ],
+    "usage": "Pakai saat ingin tahu file yang tersentuh oleh sebuah commit.",
+    "codeWalkthrough": [
+      "HEAD menunjuk commit aktif. --name-only menampilkan jalur file dan --format= menyembunyikan judul commit."
+    ]
+  },
+  {
+    "category": "cicd",
+    "title": "Langkah periksa versi Python di pipeline",
+    "body": "Lihat satu hal yang bisa muncul sebelum tes jalan.",
+    "example": "steps:\n  - run: python --version",
+    "exampleFormat": "code",
+    "result": "Log menampilkan versi Python yang terpasang pada runner.",
+    "why": "Perintah ini hanya membaca versi yang dipakai runner.",
+    "howTo": [
+      "Tambahkan pemeriksaan itu pada job latihan yang sudah punya Python."
+    ],
+    "usage": "Pakai saat mencari perbedaan versi antara komputer dan runner.",
+    "codeWalkthrough": [
+      "steps berisi daftar tindakan dalam job GitHub Actions.",
+      "run menjalankan satu perintah dan menulis outputnya di log."
+    ]
+  },
+  {
+    "category": "docker",
+    "title": "Cek folder kerja pada image dasar",
+    "body": "Tebak di mana perintah berikutnya akan berjalan.",
+    "example": "FROM python:3.12-slim\nWORKDIR /app",
+    "exampleFormat": "code",
+    "result": "Perintah berikutnya di Dockerfile memakai /app sebagai folder kerja.",
+    "why": "WORKDIR menetapkan lokasi untuk perintah setelahnya.",
+    "howTo": [
+      "Ganti /app dengan /latihan dan baca lagi maksudnya."
+    ],
+    "usage": "Pakai saat menyiapkan jalur relatif di dalam image.",
+    "codeWalkthrough": [
+      "FROM memilih image dasar.",
+      "WORKDIR mengatur folder kerja di dalam image."
+    ]
+  },
+  {
+    "category": "javascript",
+    "title": "Ambil jumlah dari teks angka",
+    "body": "Tebak hasil setelah sebuah nilai formulir diubah jadi angka.",
+    "example": "const jumlah = \"7\";\nconsole.log(Number(jumlah) + 2);",
+    "exampleFormat": "code",
+    "result": "9",
+    "why": "Number() membuat 7 menjadi angka, sehingga + menjumlahkan.",
+    "howTo": [
+      "Ganti \"7\" menjadi \"10\"."
+    ],
+    "usage": "Pakai saat formulir mengirim data dalam bentuk teks.",
+    "codeWalkthrough": [
+      "Tanda kutip membuat 7 berbentuk teks.",
+      "Number() mengubah teks menjadi angka sebelum ditambah dan ditampilkan."
+    ]
+  },
+  {
+    "category": "dsa",
+    "title": "Kapan pencarian linear berhenti?",
+    "body": "Tebak berapa item yang dicek sebelum 8 ditemukan.",
+    "example": "for nilai in [4, 8, 9]:\n    print(nilai)\n    if nilai == 8:\n        break",
+    "exampleFormat": "code",
+    "result": "4\n8",
+    "why": "Pencarian memeriksa 4 lalu 8. break menghentikan loop sebelum 9.",
+    "howTo": [
+      "Ubah nilai yang dicari menjadi 9."
+    ],
+    "usage": "Pakai saat membaca cara pencarian memeriksa daftar satu per satu.",
+    "codeWalkthrough": [
+      "Ambil satu nilai dari daftar.",
+      "Tampilkan nilai yang sedang diperiksa.",
+      "Cek apakah nilai itu sama dengan target.",
+      "Jika cocok, keluar dari loop."
+    ]
+  },
+  {
+    "category": "testing",
+    "title": "Tes jumlah saat daftar kosong",
+    "body": "Cek hasil wajar untuk masukan kosong.",
+    "example": "pesanan = []\nassert sum(pesanan) == 0",
+    "exampleFormat": "code",
+    "result": "Tes lolos tanpa output.",
+    "why": "Daftar kosong tidak menyumbang nilai dan sum() menghasilkan nol.",
+    "howTo": [
+      "Isi daftar dengan satu angka dan lihat apakah pemeriksaan yang sama masih lolos."
+    ],
+    "usage": "Pakai saat menguji batas paling kecil dari masukan.",
+    "codeWalkthrough": [
+      "Siapkan daftar kosong sebagai masukan tes.",
+      "assert memastikan hasil sama dengan angka yang diharapkan."
+    ]
+  },
+  {
+    "category": "rust",
+    "title": "Hitung jumlah barang dari dua angka tetap",
+    "body": "Tebak hasil yang dicetak dari dua jumlah barang.",
+    "example": "fn main() {\n    let kotak = 3;\n    println!(\"{}\", kotak * 4);\n}",
+    "exampleFormat": "code",
+    "result": "12",
+    "why": "Perkalian dilakukan sebelum hasilnya mengisi tempat yang ditandai {}.",
+    "howTo": [
+      "Ganti jumlah kotak dari 3 menjadi 5."
+    ],
+    "usage": "Pakai saat latihan membaca variabel dan ekspresi Rust.",
+    "codeWalkthrough": [
+      "main adalah titik mulai program.",
+      "let menyimpan jumlah kotak.",
+      "println! mencetak nilai hasil perkalian.",
+      "Kurung kurawal menutup blok main."
+    ]
+  },
+  {
+    "category": "programminglogic",
+    "title": "Total berubah hanya saat giliran tertentu",
+    "body": "Ikuti nilai total dan tebak angka akhirnya.",
+    "example": "total = 0\nfor angka in [2, 3, 4]:\n    if angka > 2:\n        total += angka\nprint(total)",
+    "exampleFormat": "code",
+    "result": "7",
+    "why": "Angka 2 tidak memenuhi syarat. Total dijumlahkan dengan 3 dan 4.",
+    "howTo": [
+      "Ganti syarat > menjadi >= dan ikuti kembali totalnya."
+    ],
+    "usage": "Pakai saat latihan membaca loop yang punya syarat.",
+    "codeWalkthrough": [
+      "Siapkan nilai awal total.",
+      "Ambil satu angka tiap giliran.",
+      "Cek apakah angka lebih dari 2.",
+      "Tambahkan hanya ketika syaratnya benar.",
+      "Tampilkan total setelah loop."
+    ]
+  },
+  {
+    "category": "fastapi",
+    "title": "Balas 404 untuk pesanan yang belum ada",
+    "body": "Tebak status HTTP saat rute ini dipanggil.\nContoh ditempatkan pada aplikasi yang sudah punya app = FastAPI().",
+    "example": "from fastapi import HTTPException\n@app.get(\"/pesanan/{nomor}\")\ndef cari(nomor: int):\n    raise HTTPException(status_code=404, detail=\"Belum ada\")",
+    "exampleFormat": "code",
+    "result": "GET /pesanan/12 menghasilkan status 404 dan pesan Belum ada.",
+    "why": "HTTPException mengakhiri pemrosesan rute dengan status yang ditentukan.",
+    "howTo": [
+      "Ganti detail menjadi pesan pendek versimu."
+    ],
+    "usage": "Pakai saat sebuah rute perlu menandai data yang tidak ditemukan.",
+    "codeWalkthrough": [
+      "Impor tipe kesalahan untuk respons HTTP.",
+      "Daftarkan rute GET pada app FastAPI yang sudah ada.",
+      "Terima nomor dari jalur URL sebagai bilangan bulat.",
+      "Kirim respons 404 dengan satu pesan."
+    ]
+  },
+  {
+    "category": "flask",
+    "title": "Kirim status tes bersama isi balasan",
+    "body": "Baca dua bagian balasan Flask ini.",
+    "example": "@app.get(\"/status\")\ndef status():\n    return \"Siap\", 200",
+    "exampleFormat": "code",
+    "result": "GET /status membalas Siap dengan kode HTTP 200.",
+    "why": "Flask memakai nilai pertama sebagai isi respons dan nilai kedua sebagai status.",
+    "howTo": [
+      "Ganti isi teks menjadi \"Aktif\"."
+    ],
+    "usage": "Pakai saat menyatakan status endpoint dengan jelas.",
+    "codeWalkthrough": [
+      "Daftarkan jalur GET pada app Flask yang sudah dibuat.",
+      "Buat fungsi yang berjalan saat jalur diakses.",
+      "Kembalikan teks dan status HTTP dalam satu tuple."
+    ]
+  },
+  {
+    "category": "gradio",
+    "title": "Pilih ukuran lewat dropdown",
+    "body": "Tebak teks yang muncul ketika pengguna memilih L.",
+    "example": "import gradio as gr\npilihan = gr.Dropdown([\"S\", \"M\", \"L\"])\ngr.Interface(lambda ukuran: ukuran, pilihan, \"text\").launch()",
+    "exampleFormat": "code",
+    "result": "Setelah pilih L dan kirim, keluaran menampilkan L.",
+    "why": "Fungsi mengembalikan pilihan yang diterimanya.",
+    "howTo": [
+      "Ganti pilihan daftar dengan warna yang kamu kenal."
+    ],
+    "usage": "Pakai saat masukan perlu dibatasi pada opsi tertentu.",
+    "codeWalkthrough": [
+      "Impor Gradio.",
+      "Buat pilihan dari tiga ukuran.",
+      "Hubungkan pilihan ke fungsi yang mengembalikan nilainya."
+    ]
+  },
+  {
+    "category": "streamlit",
+    "title": "Tampilkan pesan hanya saat pilihan aktif",
+    "body": "Cari kapan teksnya muncul.",
+    "example": "import streamlit as st\nif st.checkbox(\"Tampilkan pesan\"):\n    st.write(\"Siap\")",
+    "exampleFormat": "code",
+    "result": "Saat kotak dicentang, halaman menampilkan Siap.",
+    "why": "Checkbox menghasilkan True jika aktif.",
+    "howTo": [
+      "Ganti pesan Siap dengan satu kata lain."
+    ],
+    "usage": "Pakai saat pengguna boleh memilih apakah detail perlu dibuka.",
+    "codeWalkthrough": [
+      "Impor Streamlit.",
+      "Buat kotak centang dan cek apakah sedang dipilih.",
+      "Tampilkan teks hanya ketika syaratnya benar."
+    ]
+  },
+  {
+    "category": "chainlit",
+    "title": "Balas panjang pesan di chat",
+    "body": "Tebak balasan saat pengguna mengirim \"Halo\".",
+    "example": "import chainlit as cl\n@cl.on_message\nasync def balas(pesan: cl.Message):\n    await cl.Message(content=str(len(pesan.content))).send()",
+    "exampleFormat": "code",
+    "result": "Chat menampilkan 4.",
+    "why": "len() menghitung empat karakter dan str() mengubah hasilnya menjadi teks untuk balasan.",
+    "howTo": [
+      "Coba kirim \"Hai\" dan tebak angka yang tampil."
+    ],
+    "usage": "Pakai saat ingin mengambil satu detail dari pesan masuk.",
+    "codeWalkthrough": [
+      "Impor Chainlit.",
+      "Jalankan fungsi saat ada pesan masuk.",
+      "Terima pesan yang dikirim pengguna.",
+      "Hitung panjang teks dan kirim angkanya sebagai balasan."
+    ]
+  },
+  {
+    "category": "nicegui",
+    "title": "Munculkan pesan setelah klik",
+    "body": "Tebak kapan pemberitahuan Siap ditampilkan.",
+    "example": "from nicegui import ui\nui.button(\"Cek\", on_click=lambda: ui.notify(\"Siap\"))\nui.run()",
+    "exampleFormat": "code",
+    "result": "Menekan Cek memunculkan notifikasi Siap.",
+    "why": "Fungsi pendek setelah on_click baru dipanggil ketika tombol ditekan.",
+    "howTo": [
+      "Ubah isi notifikasi menjadi \"Sudah dicek\"."
+    ],
+    "usage": "Pakai saat tombol perlu memberi umpan balik.",
+    "codeWalkthrough": [
+      "Impor bagian UI NiceGUI.",
+      "Buat tombol dengan tindakan yang menampilkan notifikasi.",
+      "Jalankan aplikasi."
+    ]
+  },
+  {
+    "category": "django",
+    "title": "Baca nama dari query string",
+    "body": "Tebak teks untuk URL yang mengirim nama Rani.",
+    "example": "from django.http import HttpResponse\ndef sapa(request):\n    nama = request.GET.get(\"nama\", \"teman\")\n    return HttpResponse(f\"Halo, {nama}\")",
+    "exampleFormat": "code",
+    "result": "Jika view ini dipasang di /sapa/, GET /sapa/?nama=Rani membalas Halo, Rani.",
+    "why": "request.GET membaca parameter URL. Nilai teman dipakai jika nama tidak dikirim.",
+    "howTo": [
+      "Coba URL tanpa nama dan tebak teks balasannya."
+    ],
+    "usage": "Pakai saat sebuah view menerima masukan pendek dari URL.",
+    "codeWalkthrough": [
+      "Impor kelas balasan HTTP.",
+      "Buat fungsi yang menerima request.",
+      "Ambil parameter nama dengan nilai bawaan.",
+      "Kirim teks sapaan sebagai respons."
+    ]
+  },
+  {
+    "category": "clipstudiopaint",
+    "title": "Sembunyikan layer sketsa sebentar",
+    "body": "Cek apakah garis bersih sudah bisa berdiri sendiri.",
+    "example": "Dengan sketsa dan garis bersih di layer terpisah, klik ikon mata di baris Sketsa pada palet Layer.",
+    "exampleFormat": "text",
+    "illustration": {
+      "src": "/practice/clip-visibility.webp",
+      "alt": "Diagram palet Layer dengan panah ke ikon mata di baris Sketsa."
+    },
+    "result": "Sketsa tidak terlihat di kanvas. Garis bersih masih terlihat.",
+    "why": "Ikon mata mengatur tampilan layer tanpa menghapus isinya.",
+    "howTo": [
+      "Klik ikon mata di baris Sketsa sekali."
+    ],
+    "usage": "Pakai saat ingin mengecek garis bersih."
+  },
+  {
+    "category": "clipstudiopaint",
+    "title": "Gandakan layer sebelum coba perubahan",
+    "body": "Buat satu salinan untuk mencoba edit pada garis yang sama.",
+    "example": "Di Clip Studio Paint desktop, pilih layer gambar, lalu klik Layer → Duplicate layer.",
+    "exampleFormat": "text",
+    "illustration": {
+      "src": "/practice/clip-duplicate.webp",
+      "alt": "Diagram menu Layer yang mengarah ke perintah Duplicate layer."
+    },
+    "result": "Satu layer salinan muncul di palet Layer.",
+    "why": "Salinan memberi tempat untuk bereksperimen sambil menyimpan gambar asli.",
+    "howTo": [
+      "Pilih satu layer latihan dan jalankan Duplicate layer."
+    ],
+    "usage": "Pakai sebelum mencoba perubahan besar pada satu layer."
+  },
+  {
+    "category": "clipstudiopaint",
+    "title": "Hapus sedikit di ujung garis",
+    "body": "Latih menghapus bagian kecil dari satu coretan.",
+    "example": "Dengan satu garis di layer raster aktif, pilih Eraser dan sapu pendek di ujung garis.",
+    "exampleFormat": "text",
+    "illustration": {
+      "src": "/practice/clip-eraser.webp",
+      "alt": "Diagram garis sebelum dan sesudah ujungnya dihapus dengan Eraser."
+    },
+    "result": "Bagian ujung hilang. Sisa garis masih terlihat.",
+    "why": "Eraser bekerja pada bagian yang disentuh saat kamu menyapunya.",
+    "howTo": [
+      "Sapu satu kali di ujung coretan latihan."
+    ],
+    "usage": "Pakai saat cuma satu bagian garis yang perlu dibersihkan."
+  },
+  {
+    "category": "pentablet",
+    "title": "Tarik satu garis vertikal",
+    "body": "Dua titik bisa membantu tanganmu fokus ke satu arah.",
+    "example": "Dengan dua titik yang disusun atas-bawah, tarik satu garis dari titik atas ke titik bawah.",
+    "exampleFormat": "text",
+    "illustration": {
+      "src": "/practice/pentab-vertical.webp",
+      "alt": "Dua titik vertikal dan panah yang menunjukkan arah goresan ke bawah."
+    },
+    "result": "Satu garis menghubungkan titik atas dan bawah.",
+    "why": "Memilih titik akhir sebelum mulai membantu kamu mengikuti arah yang diinginkan.",
+    "howTo": [
+      "Tarik satu garis dari titik atas ke bawah."
+    ],
+    "usage": "Pakai untuk berlatih menggerakkan pena lurus ke bawah."
+  },
+  {
+    "category": "pentablet",
+    "title": "Tutup satu lingkaran dengan pena",
+    "body": "Pakai satu titik kecil sebagai awal dan akhir goresan.",
+    "example": "Mulai dari titik di atas, buat satu lingkaran, lalu berhenti di titik awal.",
+    "exampleFormat": "text",
+    "illustration": {
+      "src": "/practice/pentab-circle.webp",
+      "alt": "Diagram lingkaran dengan titik awal di atas dan panah arah goresan."
+    },
+    "result": "Ujung goresan kembali mendekati titik awal.",
+    "why": "Titik awal memberi sasaran yang jelas saat tangan kembali menutup bentuk.",
+    "howTo": [
+      "Buat satu lingkaran ukuran yang nyaman."
+    ],
+    "usage": "Pakai saat berlatih menutup bentuk bulat."
+  },
+  {
+    "category": "pentablet",
+    "title": "Belokkan satu goresan di tengah",
+    "body": "Latih satu perubahan arah tanpa mengangkat pena.",
+    "example": "Mulai di titik kiri, sentuh titik tengah di bawah, lalu lanjut ke titik kanan tanpa putus.",
+    "exampleFormat": "text",
+    "illustration": {
+      "src": "/practice/pentab-angle.webp",
+      "alt": "Tiga titik yang terhubung seperti V, dengan dua panah dari kiri ke kanan."
+    },
+    "result": "Satu goresan membentuk sudut seperti huruf V.",
+    "why": "Titik tengah memberi tanda kapan arah gerakan perlu berubah.",
+    "howTo": [
+      "Coba hubungkan tiga titik dengan satu goresan berbentuk V."
+    ],
+    "usage": "Pakai untuk berlatih belokan pada garis tajam."
   }
 ]

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { buildMessages, pickCategory } from "@/lib/prompts";
-import { PracticeFactSchema, CATEGORIES, FACT_REQUEST_TIMEOUT_MS } from "@/lib/schema";
-import { getCuratedCards, pickSeedFact } from "@/lib/seed-facts";
+import { buildMessages, pickCategory, pickPythonSkill, pickSubtopic } from "@/lib/prompts";
+import { PracticeFactSchema, CATEGORIES, FACT_REQUEST_TIMEOUT_MS, PythonSkillSchema, usesIllustratedDeck } from "@/lib/schema";
+import { normalizeCardText, pickSeedFact } from "@/lib/seed-facts";
 import seed from "@/data/seed-facts.json";
 
 export const maxDuration = 30;
@@ -39,6 +39,8 @@ function cleanModel(raw?: string): string {
 const ReqSchema = z.object({
   category: z.enum([...CATEGORIES, "mixed"]).default("mixed"),
   avoid: z.array(z.string()).default([]),
+  recentSubtopics: z.array(z.string().max(240)).max(3).default([]),
+  recentExamples: z.array(z.string().max(600)).max(4).default([]),
 });
 
 /**
@@ -136,7 +138,7 @@ export async function POST(req: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: "Permintaan fakta tidak valid." }, { status: 400 });
   }
-  const { category, avoid } = parsed.data;
+  const { category, avoid, recentSubtopics, recentExamples } = parsed.data;
   const cat = pickCategory(category);
 
   const apiKey = cleanApiKey(process.env.GROQ_API_KEY);
@@ -147,7 +149,7 @@ export async function POST(req: Request) {
 
   // ── AI Generation (Groq) dengan retry + fallback model ──────────────
   const timeLeft = Math.floor(deadline - performance.now());
-  if (!getCuratedCards(cat) && isKeyValid && timeLeft > 0 && !req.signal.aborted) {
+  if (!usesIllustratedDeck(cat) && isKeyValid && timeLeft > 0 && !req.signal.aborted) {
     const primaryModel = cleanModel(process.env.GROQ_MODEL);
     // Buat daftar model: primary dulu, lalu fallback yang belum ada
     const modelsToTry = [
@@ -157,14 +159,26 @@ export async function POST(req: Request) {
 
     const signal = AbortSignal.any([req.signal, AbortSignal.timeout(timeLeft)]);
     const errors: string[] = [];
+    const usedSubtopics = [...recentSubtopics];
+    const usedPythonSkills = PythonSkillSchema.options.filter((skill) => recentSubtopics.includes(skill));
+    const recentTitles = new Set(avoid.map(normalizeCardText));
+    const examples = new Set(recentExamples.map(normalizeCardText));
 
     for (let attempt = 0; attempt < modelsToTry.length; attempt++) {
       if (signal.aborted || performance.now() >= deadline) break;
       const model = modelsToTry[attempt];
 
       try {
-        // Setiap attempt menggunakan subtopik random baru (karena buildMessages panggil getRandomSubtopic)
-        const messages = buildMessages(cat, avoid);
+        const pythonSkill = cat === "python" ? pickPythonSkill(usedPythonSkills) : undefined;
+        if (pythonSkill) usedPythonSkills.push(pythonSkill);
+        const subtopic = pythonSkill ?? pickSubtopic(cat, usedSubtopics);
+        usedSubtopics.unshift(subtopic);
+        const messages = buildMessages(cat, {
+          avoid: avoid.slice(0, 15),
+          recentExamples: recentExamples.slice(0, 2).map((example) => example.slice(0, 280)),
+          subtopic,
+          pythonSkill,
+        });
 
         const res = await fetch(
           "https://api.groq.com/openai/v1/chat/completions",
@@ -227,10 +241,18 @@ export async function POST(req: Request) {
           errors.push(`[attempt ${attempt + 1}] Unexpected category: ${validated.data.category}`);
           continue;
         }
+        if (pythonSkill && validated.data.pythonSkill !== pythonSkill) {
+          errors.push(`[attempt ${attempt + 1}] Unexpected Python skill.`);
+          continue;
+        }
+        if (recentTitles.has(normalizeCardText(validated.data.title)) || examples.has(normalizeCardText(validated.data.example))) {
+          errors.push(`[attempt ${attempt + 1}] Repeated title or example.`);
+          continue;
+        }
 
         if (signal.aborted || performance.now() >= deadline) break;
         return NextResponse.json({
-          fact: validated.data,
+          fact: { ...validated.data, subtopic },
           source: "ai" as const,
           _model: model,
         });
@@ -251,7 +273,7 @@ export async function POST(req: Request) {
     }
   }
 
-  const fact = pickSeedFact(cat, avoid);
+  const fact = pickSeedFact(cat, avoid, recentSubtopics, recentExamples);
   if (!fact) {
     return NextResponse.json({ error: "Fakta untuk topik ini belum tersedia." }, { status: 503 });
   }

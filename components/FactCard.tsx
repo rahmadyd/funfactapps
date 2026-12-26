@@ -605,7 +605,7 @@ export default function FactCard({
   const isNegotiation = fact.category === "negosiasi";
   const isConversationPractice = isInterview || isNegotiation;
   const isProgrammingLogic = fact.category === "programminglogic";
-  const explainsResultInline = isProgrammingLogic;
+  const explainsResultInline = isProgrammingLogic || fact.category === "python";
   const isEnglishPhrase = fact.category === "everydayenglish" || fact.category === "ieltssentences" || fact.category === "ieltsvocab";
   const codeLines = isCodeExample ? getCodeLines(fact.example) : [];
   const codeStepCount = Math.min(codeLines.length, fact.codeWalkthrough?.length ?? 0);
@@ -655,7 +655,7 @@ export default function FactCard({
       case "affirmation": return "Langkah kecil berikutnya";
       case "publicspeaking": return "Apa bedanya?";
       case "confidence": return "Coba perhatikan";
-      case "programminglogic": return "Yang muncul di layar";
+      case "python": case "programminglogic": return "Yang muncul di layar";
       default: return "Hasilnya";
     }
   };
@@ -927,7 +927,7 @@ export default function FactCard({
           >
             <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm">
               <span className="text-base group-hover:scale-110 transition-transform">👁️</span>
-              <span>{isNegotiation ? "Lihat contoh kalimat" : isInterview ? "Lihat contoh jawaban" : isEnglishPhrase ? "Lihat artinya" : isProgrammingLogic ? "Lihat hasil dan alasannya" : "Lihat hasilnya"}</span>
+              <span>{isNegotiation ? "Lihat contoh kalimat" : isInterview ? "Lihat contoh jawaban" : isEnglishPhrase ? "Lihat artinya" : explainsResultInline ? "Lihat hasil dan alasannya" : "Lihat hasilnya"}</span>
             </div>
           </button>
         )}

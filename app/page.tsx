@@ -5,12 +5,12 @@ import TopicDropdown from "@/components/TopicDropdown";
 import FactCard, { FactCardSkeleton } from "@/components/FactCard";
 import SessionComplete from "@/components/SessionComplete";
 import Favorites from "@/components/Favorites";
-import { CategorySchema, FACT_REQUEST_TIMEOUT_MS, FactSchema, type Category, type Fact } from "@/lib/schema";
-import { getCuratedCards, pickSeedFact } from "@/lib/seed-facts";
+import { CategorySchema, FACT_REQUEST_TIMEOUT_MS, FactSchema, usesIllustratedDeck, type Category, type Fact } from "@/lib/schema";
+import { pickSeedFact } from "@/lib/seed-facts";
 import {
   getFavorites,
   addToRecent,
-  getRecent,
+  getRecentPractice,
   getLastTopic,
   setLastTopic,
   getSessionSize,
@@ -117,21 +117,21 @@ export default function HomePage() {
     setIsRevealed(false);
     setCurrentFact(null);
 
-    const recentTitles = getRecent().slice(0, 15);
+    const recent = getRecentPractice(category);
     const finish = (candidate?: Fact, factSource: Source = "seed") => {
       if (activeRequest.current !== controller) return;
       activeRequest.current = null;
-      const fact = candidate ?? pickSeedFact(category, recentTitles);
+      const fact = candidate ?? pickSeedFact(category, recent.avoid, recent.recentSubtopics, recent.recentExamples);
       if (fact) {
         setCurrentFact(fact);
         setSource(factSource);
-        addToRecent(fact.title);
+        addToRecent(fact);
         setSessionCount((prev) => prev + 1);
       }
       setIsLoading(false);
     };
 
-    if (getCuratedCards(category)) {
+    if (usesIllustratedDeck(category)) {
       finish();
       return;
     }
@@ -145,7 +145,7 @@ export default function HomePage() {
       const response = await fetch("/api/fact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ category, avoid: recentTitles }),
+        body: JSON.stringify({ category, ...recent }),
         signal: controller.signal,
       });
 
@@ -189,12 +189,10 @@ export default function HomePage() {
     setQuickNoteState(getQuickNote());
     setRecentTopics(getRecentTopics());
     const savedSession = getStudySession();
-    const curated = getCuratedCards(initialTopic);
-    const savedCard = curated?.find((fact) => fact.title === savedSession?.fact.title);
-    if (savedSession?.fact.category === initialTopic && (!curated || savedCard)) {
-      const fact = savedCard ?? savedSession.fact;
+    if (savedSession?.fact.category === initialTopic && (!usesIllustratedDeck(initialTopic) || savedSession.fact.illustration)) {
+      const fact = savedSession.fact;
       setCurrentFact(fact);
-      addToRecent(fact.title);
+      addToRecent(fact);
       setSource(savedSession.source);
       setSessionCount(savedSession.count);
       setIsRevealed(savedSession.revealed);
@@ -234,7 +232,7 @@ export default function HomePage() {
     return () => window.clearTimeout(timeout);
   }, [isLoading, cooldown]);
 
-  const isCuratedTopic = Boolean(getCuratedCards(selectedCategory));
+  const isIllustratedTopic = usesIllustratedDeck(selectedCategory);
   const isLastFact = Boolean(currentFact) && sessionCount >= sessionSize;
 
   const handleNextFact = useCallback(() => {
@@ -281,7 +279,7 @@ export default function HomePage() {
     if (!parsed.success) return;
     setArchivedCard(null);
     const category = parsed.data;
-    if (category === selectedCategory && currentFact && (isReading || isCuratedTopic) && !isLoading) return;
+    if (category === selectedCategory && currentFact && (isReading || isIllustratedTopic) && !isLoading) return;
     setSelectedCategory(category);
     setLastTopic(category);
     addRecentTopic(category);
@@ -293,7 +291,7 @@ export default function HomePage() {
 
   const handleFavoriteClick = (fact: Fact) => {
     const category = CategorySchema.safeParse(fact.category);
-    if (!category.success || getCuratedCards(category.data)) {
+    if (!category.success || usesIllustratedDeck(category.data)) {
       setArchivedCard({ fact, revealed: true });
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
@@ -359,7 +357,7 @@ export default function HomePage() {
   };
 
   const isInterview = selectedCategory === "interview";
-  const isPractice = isInterview || selectedCategory === "negosiasi" || isCuratedTopic;
+  const isPractice = isInterview || isIllustratedTopic || ["negosiasi", "python", "programminglogic", "ieltsvocab"].includes(selectedCategory);
   const progressLabel = isPractice ? "Latihan" : "Fakta";
   const progressCount = Math.min(sessionCount, sessionSize);
 

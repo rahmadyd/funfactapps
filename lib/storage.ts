@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { FactSchema, type Category, type Fact } from "./schema";
+import { CATEGORIES, CategorySchema, FactSchema, type Category, type Fact } from "./schema";
 
 const FAVORITES_KEY = "ff-favs";
 const RECENT_KEY = "ff-recent";
-const MAX_RECENT = 30;
+const MAX_RECENT = 48;
 const LAST_TOPIC_KEY = "ff-last-topic";
 const SESSION_SIZE_KEY = "ff-session-size";
 const THEME_KEY = "ff-theme";
@@ -79,30 +79,50 @@ export function removeFavorite(title: string): void {
   }
 }
 
-export function addToRecent(title: string): void {
-  try {
-    if (typeof window === "undefined") return;
-    const recent = getRecent();
-    const filtered = recent.filter(t => t !== title);
-    filtered.unshift(title);
-    if (filtered.length > MAX_RECENT) {
-      filtered.length = MAX_RECENT;
-    }
-    localStorage.setItem(RECENT_KEY, JSON.stringify(filtered));
-  } catch {
-    // Silently fail
-  }
-}
+const RecentCardSchema = z.array(z.object({ title: z.string(), subtopic: z.string().optional(), example: z.string().optional() }));
 
-export function getRecent(): string[] {
+function readRecentCards(category: Category): z.infer<typeof RecentCardSchema> {
   try {
-    if (typeof window === "undefined") return [];
-    const data = localStorage.getItem(RECENT_KEY);
-    const recent = data ? JSON.parse(data) : [];
-    return Array.isArray(recent) ? recent.filter((title) => typeof title === "string") : [];
+    const stored = localStorage.getItem(`${RECENT_KEY}-${category}`);
+    const parsed = RecentCardSchema.safeParse(stored ? JSON.parse(stored) : []);
+    return parsed.success ? parsed.data.slice(0, MAX_RECENT) : [];
   } catch {
     return [];
   }
+}
+
+export function addToRecent(fact: Fact): void {
+  const category = CategorySchema.safeParse(fact.category);
+  if (!category.success) return;
+  try {
+    const priorCards = readRecentCards(category.data).filter((card) => card.title !== fact.title);
+    const recentCard = {
+      title: fact.title,
+      subtopic: category.data === "python" ? fact.pythonSkill : fact.subtopic,
+      example: fact.example.length <= 600 ? fact.example : undefined,
+    };
+    localStorage.setItem(`${RECENT_KEY}-${category.data}`, JSON.stringify([recentCard, ...priorCards].slice(0, MAX_RECENT)));
+  } catch {
+    // Learning can continue with browser storage disabled.
+  }
+}
+
+function getLegacyRecentTitles(): string[] {
+  try {
+    const parsed = z.array(z.string()).safeParse(JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]"));
+    return parsed.success ? parsed.data : [];
+  } catch {
+    return [];
+  }
+}
+
+export function getRecentPractice(category: Category) {
+  const cards = readRecentCards(category);
+  return {
+    avoid: Array.from(new Set([...cards.map((card) => card.title), ...getLegacyRecentTitles()])).slice(0, MAX_RECENT),
+    recentSubtopics: Array.from(new Set(cards.flatMap((card) => card.subtopic ? [card.subtopic] : []))).slice(0, 3),
+    recentExamples: cards.flatMap((card) => card.example ? [card.example] : []).slice(0, 4),
+  };
 }
 
 export function clearStorage(): void {
@@ -110,6 +130,7 @@ export function clearStorage(): void {
     if (typeof window === "undefined") return;
     localStorage.removeItem(FAVORITES_KEY);
     localStorage.removeItem(RECENT_KEY);
+    for (const category of CATEGORIES) localStorage.removeItem(`${RECENT_KEY}-${category}`);
   } catch {
     // Silently fail
   }
