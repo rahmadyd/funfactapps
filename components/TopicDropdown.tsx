@@ -20,10 +20,20 @@ interface TopicGroup {
   items: TopicItem[];
 }
 
+const frameworkIcons: Record<(typeof PYTHON_FRAMEWORKS)[number], string> = {
+  fastapi: "⚡",
+  flask: "🧪",
+  gradio: "🎛️",
+  streamlit: "📊",
+  chainlit: "💬",
+  nicegui: "🖥️",
+  django: "🧱",
+};
+
 const topicGroups: TopicGroup[] = [
   {
     name: "Framework Python",
-    items: PYTHON_FRAMEWORKS.map((id) => ({ id, label: PYTHON_FRAMEWORK_LABELS[id], icon: "🐍" })),
+    items: PYTHON_FRAMEWORKS.map((id) => ({ id, label: PYTHON_FRAMEWORK_LABELS[id], icon: frameworkIcons[id] })),
   },
   {
     name: "Pemrograman",

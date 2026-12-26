@@ -270,17 +270,8 @@ function formatScannableStep(step: string): React.ReactNode {
 function renderFormattedExample(
   example: string,
   category: string,
-  isCodeExample: boolean,
   japaneseExamples?: Fact["japaneseExamples"]
 ): React.ReactNode {
-  if (isCodeExample) {
-    return (
-      <pre className="font-mono text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 overflow-x-auto whitespace-pre-wrap leading-relaxed">
-        {example}
-      </pre>
-    );
-  }
-
   // Japanese with furigana/romaji
   if (category === "japanese") {
     const pairs = japaneseExamples ?? readLegacyJapaneseExamples(example);
@@ -511,6 +502,7 @@ export default function FactCard({
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedFact, setCopiedFact] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+  const [codeStep, setCodeStep] = useState(0);
   const [bodyExpanded, setBodyExpanded] = useState(false);
   const [showMoreActions, setShowMoreActions] = useState(false);
 
@@ -519,6 +511,7 @@ export default function FactCard({
     setShowDetails(false);
     setBodyExpanded(false);
     setShowMoreActions(false);
+    setCodeStep(0);
   }, [fact.title]);
 
   useEffect(() => {
@@ -563,6 +556,8 @@ export default function FactCard({
   const explainsResultInline = isInterview || isProgrammingLogic;
   const isEnglishPhrase = fact.category === "everydayenglish" || fact.category === "ieltssentences";
   const codeLines = isCodeExample ? getCodeLines(fact.example) : [];
+  const codeStepCount = Math.min(codeLines.length, fact.codeWalkthrough?.length ?? 0);
+  const activeCodeLine = codeStep < codeStepCount ? codeLines[codeStep] : undefined;
 
   const getExampleHeader = () => {
     if (categoryUsesCode(fact.category) && !isCodeExample) return "Contoh";
@@ -751,26 +746,61 @@ export default function FactCard({
             <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{formatInlineMarkdown(fact.body)}</p>
           )}
           <div lang={isEnglishPhrase ? "en" : undefined}>
-            {renderFormattedExample(fact.example, fact.category, isCodeExample, fact.japaneseExamples)}
+            {isCodeExample ? (
+              <pre className="rounded-lg bg-white dark:bg-zinc-950/50 py-2 font-mono text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
+                <code>
+                  {fact.example.split(/\r?\n/).map((line, index) => {
+                    const number = index + 1;
+                    return (
+                      <span
+                        key={number}
+                        data-active-line={number === activeCodeLine?.number ? "true" : undefined}
+                        className={`grid grid-cols-[2rem_minmax(0,1fr)] rounded-sm py-0.5 pr-2 border-l-2 ${number === activeCodeLine?.number
+                          ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60"
+                          : "border-transparent"}`}
+                      >
+                        <span aria-hidden="true" className="pr-2 text-right tabular-nums text-zinc-500 dark:text-zinc-400">{number}</span>
+                        <span className="whitespace-pre-wrap break-words">{line || " "}</span>
+                      </span>
+                    );
+                  })}
+                </code>
+              </pre>
+            ) : renderFormattedExample(fact.example, fact.category, fact.japaneseExamples)}
           </div>
         </div>
         {isCodeExample && (
           <section className="border-t border-zinc-200/80 dark:border-zinc-700 px-4 py-4 sm:px-5">
-            <h3 className="mb-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Cara baca kode</h3>
-            {fact.codeWalkthrough ? (
-              <ol className="space-y-3">
-                {fact.codeWalkthrough.map((explanation, index) => {
-                  const line = codeLines[index];
-                  if (!line) return null;
-                  return (
-                    <li key={line.number} className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-                      <span className="block text-xs text-zinc-500 dark:text-zinc-400">Baris {line.number}</span>
-                      <code className="block whitespace-pre-wrap break-words text-xs text-zinc-900 dark:text-zinc-100">{line.code}</code>
-                      <p>{formatInlineMarkdown(explanation)}</p>
-                    </li>
-                  );
-                })}
-              </ol>
+            <h3 className="mb-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Cara baca kode</h3>
+            {activeCodeLine ? (
+              <>
+                <div aria-live="polite" aria-atomic="true" className="min-h-16">
+                  <p className="mb-1 text-xs font-semibold text-indigo-800 dark:text-indigo-200">Baris {activeCodeLine.number}</p>
+                  <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+                    {formatInlineMarkdown(fact.codeWalkthrough?.[codeStep] ?? "")}
+                  </p>
+                </div>
+                {codeStepCount > 1 && (
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setCodeStep((step) => Math.max(0, step - 1))}
+                      disabled={codeStep === 0}
+                      className="min-h-11 rounded-lg border border-zinc-300 dark:border-zinc-700 px-2 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40"
+                    >
+                      Baris sebelumnya
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCodeStep((step) => Math.min(codeStepCount - 1, step + 1))}
+                      disabled={codeStep >= codeStepCount - 1}
+                      className="min-h-11 rounded-lg border border-zinc-300 dark:border-zinc-700 px-2 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40"
+                    >
+                      Baris berikutnya
+                    </button>
+                  </div>
+                )}
+              </>
             ) : (
               <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{formatInlineMarkdown(fact.why)}</p>
             )}

@@ -6,7 +6,7 @@ import FactCard, { FactCardSkeleton } from "@/components/FactCard";
 import SessionComplete from "@/components/SessionComplete";
 import Favorites from "@/components/Favorites";
 import { CategorySchema, FACT_REQUEST_TIMEOUT_MS, FactSchema, type Category, type Fact } from "@/lib/schema";
-import { pickSeedFact } from "@/lib/seed-facts";
+import { pickSeedFact, programmingLogicLessons } from "@/lib/seed-facts";
 import {
   getFavorites,
   addToRecent,
@@ -24,6 +24,8 @@ import {
   setQuickNote,
   getStudySession,
   setStudySession,
+  getProgrammingLogicIndex,
+  setProgrammingLogicIndex,
   type StudySession,
   type ThemeOption,
 } from "@/lib/storage";
@@ -107,7 +109,7 @@ export default function HomePage() {
     }
   }
 
-  const fetchRandomFact = useCallback(async (category: Category) => {
+  const fetchRandomFact = useCallback(async (category: Category, logicIndex = getProgrammingLogicIndex()) => {
     const deadline = performance.now() + FACT_REQUEST_TIMEOUT_MS;
     activeRequest.current?.abort();
     const controller = new AbortController();
@@ -130,6 +132,13 @@ export default function HomePage() {
       }
       setIsLoading(false);
     };
+
+    if (category === "programminglogic") {
+      const lesson = programmingLogicLessons[logicIndex];
+      setProgrammingLogicIndex(lesson ? logicIndex : 0);
+      finish(lesson ?? programmingLogicLessons[0]);
+      return;
+    }
 
     const timeout = window.setTimeout(() => {
       controller.abort();
@@ -182,7 +191,10 @@ export default function HomePage() {
     setQuickNoteState(getQuickNote());
     setRecentTopics(getRecentTopics());
     const savedSession = getStudySession();
-    if (savedSession?.fact.category === initialTopic) {
+    const savedLesson = programmingLogicLessons[getProgrammingLogicIndex()];
+    if (savedSession?.fact.category === initialTopic && (
+      initialTopic !== "programminglogic" || savedSession.fact.title === savedLesson?.title
+    )) {
       setCurrentFact(savedSession.fact);
       setSource(savedSession.source);
       setSessionCount(savedSession.count);
@@ -223,15 +235,22 @@ export default function HomePage() {
     return () => window.clearTimeout(timeout);
   }, [isLoading, cooldown]);
 
+  const isProgrammingLogic = selectedCategory === "programminglogic";
+  const logicIndex = isProgrammingLogic
+    ? programmingLogicLessons.findIndex((lesson) => lesson.title === currentFact?.title)
+    : -1;
+  const isLastLesson = isProgrammingLogic && logicIndex >= 0 && logicIndex === programmingLogicLessons.length - 1;
+  const isLastFact = Boolean(currentFact) && (sessionCount >= sessionSize || isLastLesson);
+
   const handleNextFact = useCallback(() => {
     if (!isClient || !isReading || isLoading || cooldown || activeRequest.current) return;
-    if (currentFact && sessionCount >= sessionSize) {
+    if (isLastFact) {
       setSessionStatus("complete");
       return;
     }
     focusNextCard.current = true;
-    fetchRandomFact(selectedCategory);
-  }, [isClient, isReading, isLoading, cooldown, currentFact, sessionCount, sessionSize, fetchRandomFact, selectedCategory]);
+    fetchRandomFact(selectedCategory, isProgrammingLogic ? logicIndex + 1 : undefined);
+  }, [isClient, isReading, isLoading, cooldown, isLastFact, isProgrammingLogic, logicIndex, fetchRandomFact, selectedCategory]);
 
   const toggleReveal = useCallback(() => {
     setIsRevealed((prev) => !prev);
@@ -267,7 +286,7 @@ export default function HomePage() {
     if (!parsed.success) return;
     setArchivedCard(null);
     const category = parsed.data;
-    if (category === selectedCategory && currentFact && isReading && !isLoading) return;
+    if (category === selectedCategory && currentFact && (isReading || isProgrammingLogic) && !isLoading) return;
     setSelectedCategory(category);
     setLastTopic(category);
     addRecentTopic(category);
@@ -279,7 +298,7 @@ export default function HomePage() {
 
   const handleFavoriteClick = (fact: Fact) => {
     const category = CategorySchema.safeParse(fact.category);
-    if (!category.success) {
+    if (!category.success || category.data === "programminglogic") {
       setArchivedCard({ fact, revealed: true });
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
@@ -319,7 +338,7 @@ export default function HomePage() {
     setSessionStatus("reading");
     if (sessionStatus === "paused") return;
     setSessionCount(0);
-    fetchRandomFact(selectedCategory);
+    fetchRandomFact(selectedCategory, isProgrammingLogic ? (isLastLesson ? 0 : logicIndex + 1) : undefined);
   };
 
   const handleThemeChange = (t: ThemeOption) => {
@@ -345,9 +364,9 @@ export default function HomePage() {
   };
 
   const isInterview = selectedCategory === "interview";
-  const progressLabel = isInterview ? "Latihan" : "Fakta";
-  const progressCount = Math.min(sessionCount, sessionSize);
-  const isLastFact = Boolean(currentFact) && sessionCount >= sessionSize;
+  const progressLabel = isInterview || isProgrammingLogic ? "Latihan" : "Fakta";
+  const progressCount = isProgrammingLogic ? logicIndex + 1 : Math.min(sessionCount, sessionSize);
+  const progressTotal = isProgrammingLogic ? programmingLogicLessons.length : sessionSize;
 
   return (
     <div data-quiet={!showAll ? "true" : undefined} className="min-h-screen bg-page text-page selection:bg-zinc-200 dark:selection:bg-zinc-700">
@@ -357,7 +376,7 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             {/* Session Progress Pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-700 dark:text-zinc-300 shadow-sm">
-              <span>{progressLabel} <strong>{progressCount}</strong>/{sessionSize}</span>
+              <span>{progressLabel} <strong>{progressCount}</strong>/{progressTotal}</span>
             </div>
           </div>
 
@@ -495,7 +514,8 @@ export default function HomePage() {
           <>
             <SessionComplete
               factsSeen={sessionCount}
-              itemLabel={isInterview ? "latihan" : "fakta"}
+              itemLabel={isInterview || isProgrammingLogic ? "latihan" : "fakta"}
+              courseComplete={isLastLesson && sessionStatus === "complete"}
               isPaused={sessionStatus === "paused"}
               streakDays={showAll ? streakDays : 0}
               onContinue={handleSessionContinue}

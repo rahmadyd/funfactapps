@@ -6,6 +6,7 @@ interface SessionCompleteProps {
   factsSeen: number;
   itemLabel: "fakta" | "latihan";
   isPaused: boolean;
+  courseComplete?: boolean;
   streakDays: number;
   onContinue: () => void;
 }
@@ -14,6 +15,7 @@ export default function SessionComplete({
   factsSeen,
   itemLabel,
   isPaused,
+  courseComplete = false,
   streakDays,
   onContinue,
 }: SessionCompleteProps) {
@@ -26,7 +28,7 @@ export default function SessionComplete({
   return (
     <div className="animate-card-in max-w-2xl mx-auto text-center py-12 px-6">
       <h2 ref={heading} tabIndex={-1} className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3">
-        {isPaused ? "Lagi jeda" : "Sesi selesai"}
+        {isPaused ? "Lagi jeda" : courseComplete ? "Semua latihan selesai" : "Sesi selesai"}
       </h2>
 
       <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 mb-2 font-normal leading-relaxed">
@@ -45,7 +47,7 @@ export default function SessionComplete({
         onClick={onContinue}
         className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-semibold text-sm shadow-sm hover:bg-zinc-800 dark:hover:bg-zinc-100 active:scale-[0.98] transition-all min-w-[200px]"
       >
-        {isPaused ? "Lanjut dari kartu ini" : "Mulai sesi berikutnya"}
+        {isPaused ? "Lanjut dari kartu ini" : courseComplete ? "Ulangi dari awal" : "Mulai sesi berikutnya"}
       </button>
     </div>
   );

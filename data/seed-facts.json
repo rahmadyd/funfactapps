@@ -2425,6 +2425,24 @@
   },
   {
     "category": "programminglogic",
+    "title": "Nilai mana yang tersimpan terakhir?",
+    "body": "Ikuti nilai kotak dari atas ke bawah. Angka berapa yang ada saat print dipanggil?",
+    "example": "kotak = 2\nkotak = 5\nprint(kotak)",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Simpan angka 2 dengan nama kotak.",
+      "Ganti nilai di kotak dengan angka 5.",
+      "Tampilkan nilai yang tersimpan saat baris ini dijalankan."
+    ],
+    "result": "5",
+    "why": "Baris kedua mengganti nilai sebelumnya. Saat print berjalan, isinya sudah 5.",
+    "howTo": [
+      "Ganti angka di baris kedua, lalu tebak lagi."
+    ],
+    "usage": "Pakai cara ini untuk membaca variabel yang nilainya diganti."
+  },
+  {
+    "category": "programminglogic",
     "title": "Stok berubah dari atas ke bawah",
     "body": "Mulai dari stok 3. Kalau ditambah 2 lalu dipakai 1, berapa yang tersisa?",
     "example": "stok = 3\nstok = stok + 2\nstok = stok - 1\nprint(stok)",
@@ -2539,6 +2557,25 @@
   },
   {
     "category": "programminglogic",
+    "title": "Jumlahkan isi daftar satu per satu",
+    "body": "Ada tiga harga kecil. Coba ikuti nilai total setiap putaran.",
+    "example": "total = 0\nfor harga in [2, 4, 3]:\n    total = total + harga\nprint(total)",
+    "exampleFormat": "code",
+    "codeWalkthrough": [
+      "Mulai dari jumlah nol.",
+      "Ambil satu harga setiap putaran.",
+      "Tambahkan harga sekarang ke jumlah yang sudah tersimpan.",
+      "Tampilkan jumlah setelah loop selesai."
+    ],
+    "result": "9",
+    "why": "Totalnya naik dari 0 ke 2, lalu ke 6, lalu ke 9.",
+    "howTo": [
+      "Ganti harga terakhir jadi 1."
+    ],
+    "usage": "Pakai saat mau menghitung total dari beberapa nilai."
+  },
+  {
+    "category": "programminglogic",
     "title": "Hitung item yang memenuhi syarat",
     "body": "Ada tiga nilai. Berapa yang mencapai batas 70?",
     "example": "lulus = 0\nfor nilai in [68, 70, 85]:\n    if nilai >= 70:\n        lulus = lulus + 1\nprint(lulus)",
@@ -2556,24 +2593,5 @@
       "Ganti 68 jadi 75 dan lihat jumlahnya."
     ],
     "usage": "Pakai saat mau menghitung berapa item yang lolos satu aturan."
-  },
-  {
-    "category": "programminglogic",
-    "title": "Jumlahkan isi daftar satu per satu",
-    "body": "Ada tiga harga kecil. Coba ikuti nilai total setiap putaran.",
-    "example": "total = 0\nfor harga in [2, 4, 3]:\n    total = total + harga\nprint(total)",
-    "exampleFormat": "code",
-    "codeWalkthrough": [
-      "Mulai dari jumlah nol.",
-      "Ambil satu harga setiap putaran.",
-      "Tambahkan harga sekarang ke jumlah yang sudah tersimpan.",
-      "Tampilkan jumlah setelah loop selesai."
-    ],
-    "result": "9",
-    "why": "Totalnya naik dari 0 ke 2, lalu ke 6, lalu ke 9.",
-    "howTo": [
-      "Ganti harga terakhir jadi 1."
-    ],
-    "usage": "Pakai saat mau menghitung total dari beberapa nilai."
   }
 ]

@@ -147,7 +147,7 @@ export async function POST(req: Request) {
 
   // ── AI Generation (Groq) dengan retry + fallback model ──────────────
   const timeLeft = Math.floor(deadline - performance.now());
-  if (isKeyValid && timeLeft > 0 && !req.signal.aborted) {
+  if (cat !== "programminglogic" && isKeyValid && timeLeft > 0 && !req.signal.aborted) {
     const primaryModel = cleanModel(process.env.GROQ_MODEL);
     // Buat daftar model: primary dulu, lalu fallback yang belum ada
     const modelsToTry = [

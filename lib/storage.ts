@@ -12,6 +12,24 @@ const LAST_VISIT_KEY = "ff-last-visit";
 const QUICK_NOTE_KEY = "ff-quick-note";
 const SHOW_ALL_ELEMENTS_KEY = "ff-show-all";
 const STUDY_SESSION_KEY = "ff-study-session";
+const PROGRAMMING_LOGIC_KEY = "ff-programming-logic-lesson";
+
+export function getProgrammingLogicIndex(): number {
+  try {
+    const index = Number(localStorage.getItem(PROGRAMMING_LOGIC_KEY));
+    return Number.isSafeInteger(index) && index >= 0 ? index : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function setProgrammingLogicIndex(index: number): void {
+  try {
+    localStorage.setItem(PROGRAMMING_LOGIC_KEY, String(index));
+  } catch {
+    // Learning can continue with browser storage disabled.
+  }
+}
 
 const StudySessionSchema = z.object({
   fact: FactSchema,
