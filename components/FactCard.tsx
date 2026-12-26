@@ -151,6 +151,11 @@ const categoryMeta: Record<string, { name: string; tagClass: string; dotClass: s
     tagClass: "bg-rose-50 text-rose-800 border-rose-200/60",
     dotClass: "bg-rose-500",
   },
+  negosiasi: {
+    name: "Negosiasi",
+    tagClass: "bg-teal-50 text-teal-800 border-teal-200/60",
+    dotClass: "bg-teal-500",
+  },
   interview: {
     name: "Latihan Interview",
     tagClass: "bg-indigo-50 text-indigo-800 border-indigo-200/60",
@@ -505,7 +510,7 @@ export function FactCardSkeleton() {
   );
 }
 
-function InterviewAnswer({ answer }: { answer: string }) {
+function SpokenExample({ answer }: { answer: string }) {
   const speech = answer.trim().replace(/^[“"]([\s\S]+)[”"]$/, "$1");
   const lines = speech.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
   const sentences = lines.length > 1 ? lines : typeof Intl.Segmenter === "function"
@@ -591,6 +596,8 @@ export default function FactCard({
 
   const isCodeExample = hasCodeExample(fact);
   const isInterview = fact.category === "interview";
+  const isNegotiation = fact.category === "negosiasi";
+  const isConversationPractice = isInterview || isNegotiation;
   const isProgrammingLogic = fact.category === "programminglogic";
   const explainsResultInline = isProgrammingLogic;
   const isEnglishPhrase = fact.category === "everydayenglish" || fact.category === "ieltssentences" || fact.category === "ieltsvocab";
@@ -619,6 +626,7 @@ export default function FactCard({
       case "publicspeaking": return "Contoh cara ngomong";
       case "confidence": return "Latihan yang bisa kamu coba";
       case "interview": return "Pertanyaan interview";
+      case "negosiasi": return "Situasinya";
       case "ielts": case "toefl": return "Contoh atau latihan";
       case "everydayenglish": case "ieltssentences": return "Kalimat yang bisa kamu pakai";
       case "ieltsvocab": return "Contoh pemakaian";
@@ -861,12 +869,14 @@ export default function FactCard({
       {/* 3. Tebak & Lihat Hasilnya */}
       <div className="mb-5 border border-zinc-200/90 dark:border-zinc-700 rounded-xl overflow-hidden bg-white dark:bg-zinc-900">
         {isRevealed ? (
-          <div className={isInterview
+          <div className={isConversationPractice
             ? "p-4 sm:p-5 bg-zinc-50/70 dark:bg-zinc-800/50"
             : "animate-pop-in p-4 sm:p-5 bg-emerald-50/40 dark:bg-emerald-950/20 border-l-4 border-emerald-500"}>
             <div className="flex items-center justify-between mb-2">
-              {isInterview ? (
-                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Contoh jawaban</h3>
+              {isConversationPractice ? (
+                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  {isNegotiation ? "Kalimat yang bisa kamu pakai" : "Contoh jawaban"}
+                </h3>
               ) : (
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider">
                   <svg className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -880,7 +890,7 @@ export default function FactCard({
               </button>
             </div>
             <div className="mt-1">
-              {isInterview ? <InterviewAnswer key={fact.title} answer={fact.result} /> : renderFormattedResult(fact.result, isCodeExample)}
+              {isConversationPractice ? <SpokenExample key={fact.title} answer={fact.result} /> : renderFormattedResult(fact.result, isCodeExample)}
             </div>
             {explainsResultInline && (
               <p className="mt-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -896,21 +906,21 @@ export default function FactCard({
           >
             <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm">
               <span className="text-base group-hover:scale-110 transition-transform">👁️</span>
-              <span>{isInterview ? "Lihat contoh jawaban" : isEnglishPhrase ? "Lihat artinya" : isProgrammingLogic ? "Lihat hasil dan alasannya" : "Lihat hasilnya"}</span>
+              <span>{isNegotiation ? "Lihat contoh kalimat" : isInterview ? "Lihat contoh jawaban" : isEnglishPhrase ? "Lihat artinya" : isProgrammingLogic ? "Lihat hasil dan alasannya" : "Lihat hasilnya"}</span>
             </div>
           </button>
         )}
       </div>
 
       {/* 5. Bedah Logika & Langkah Praktis — collapsed by default */}
-      {isInterview && (
+      {isConversationPractice && (
         <details key={fact.title} className="rounded-xl border border-zinc-200 dark:border-zinc-700 px-4 text-sm text-zinc-700 dark:text-zinc-300">
           <summary className="cursor-pointer py-3 font-medium">Coba satu kalimat</summary>
           <p className="pb-2 leading-relaxed">{formatInlineMarkdown(fact.howTo[0])}</p>
           <p className="pb-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{formatInlineMarkdown(fact.why)}</p>
         </details>
       )}
-      {!isInterview && <div className="pt-2">
+      {!isConversationPractice && <div className="pt-2">
         <button
           onClick={() => setShowDetails(!showDetails)}
           className="w-full py-2.5 px-4 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center justify-between transition-colors shadow-sm"

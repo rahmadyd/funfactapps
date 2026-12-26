@@ -6,7 +6,7 @@ import FactCard, { FactCardSkeleton } from "@/components/FactCard";
 import SessionComplete from "@/components/SessionComplete";
 import Favorites from "@/components/Favorites";
 import { CategorySchema, FACT_REQUEST_TIMEOUT_MS, FactSchema, type Category, type Fact } from "@/lib/schema";
-import { getCourseLessons, pickSeedFact } from "@/lib/seed-facts";
+import { getCuratedCards, pickSeedFact } from "@/lib/seed-facts";
 import {
   getFavorites,
   addToRecent,
@@ -24,8 +24,6 @@ import {
   setQuickNote,
   getStudySession,
   setStudySession,
-  getCourseIndex,
-  setCourseIndex,
   type StudySession,
   type ThemeOption,
 } from "@/lib/storage";
@@ -109,7 +107,7 @@ export default function HomePage() {
     }
   }
 
-  const loadCard = useCallback(async (category: Category, lessonIndex?: number) => {
+  const loadCard = useCallback(async (category: Category) => {
     const deadline = performance.now() + FACT_REQUEST_TIMEOUT_MS;
     activeRequest.current?.abort();
     const controller = new AbortController();
@@ -133,12 +131,8 @@ export default function HomePage() {
       setIsLoading(false);
     };
 
-    const lessons = getCourseLessons(category);
-    if (lessons) {
-      const index = lessonIndex ?? getCourseIndex(category);
-      const lesson = lessons[index];
-      setCourseIndex(category, lesson ? index : 0);
-      finish(lesson ?? lessons[0]);
+    if (getCuratedCards(category)) {
+      finish();
       return;
     }
 
@@ -195,12 +189,12 @@ export default function HomePage() {
     setQuickNoteState(getQuickNote());
     setRecentTopics(getRecentTopics());
     const savedSession = getStudySession();
-    const lessons = getCourseLessons(initialTopic);
-    const savedLesson = lessons?.[getCourseIndex(initialTopic)];
-    if (savedSession?.fact.category === initialTopic && (
-      !lessons || savedSession.fact.title === savedLesson?.title
-    )) {
-      setCurrentFact(savedLesson ?? savedSession.fact);
+    const curated = getCuratedCards(initialTopic);
+    const savedCard = curated?.find((fact) => fact.title === savedSession?.fact.title);
+    if (savedSession?.fact.category === initialTopic && (!curated || savedCard)) {
+      const fact = savedCard ?? savedSession.fact;
+      setCurrentFact(fact);
+      addToRecent(fact.title);
       setSource(savedSession.source);
       setSessionCount(savedSession.count);
       setIsRevealed(savedSession.revealed);
@@ -240,10 +234,8 @@ export default function HomePage() {
     return () => window.clearTimeout(timeout);
   }, [isLoading, cooldown]);
 
-  const lessons = getCourseLessons(selectedCategory);
-  const lessonIndex = lessons?.findIndex((lesson) => lesson.title === currentFact?.title) ?? -1;
-  const isLastLesson = lessonIndex >= 0 && lessonIndex === (lessons?.length ?? 0) - 1;
-  const isLastFact = Boolean(currentFact) && (sessionCount >= sessionSize || isLastLesson);
+  const isCuratedTopic = Boolean(getCuratedCards(selectedCategory));
+  const isLastFact = Boolean(currentFact) && sessionCount >= sessionSize;
 
   const handleNextFact = useCallback(() => {
     if (!isClient || !isReading || isLoading || cooldown || activeRequest.current) return;
@@ -252,8 +244,8 @@ export default function HomePage() {
       return;
     }
     focusNextCard.current = true;
-    loadCard(selectedCategory, lessons ? lessonIndex + 1 : undefined);
-  }, [isClient, isReading, isLoading, cooldown, isLastFact, lessons, lessonIndex, loadCard, selectedCategory]);
+    loadCard(selectedCategory);
+  }, [isClient, isReading, isLoading, cooldown, isLastFact, loadCard, selectedCategory]);
 
   const toggleReveal = useCallback(() => {
     setIsRevealed((prev) => !prev);
@@ -289,7 +281,7 @@ export default function HomePage() {
     if (!parsed.success) return;
     setArchivedCard(null);
     const category = parsed.data;
-    if (category === selectedCategory && currentFact && (isReading || lessons) && !isLoading) return;
+    if (category === selectedCategory && currentFact && (isReading || isCuratedTopic) && !isLoading) return;
     setSelectedCategory(category);
     setLastTopic(category);
     addRecentTopic(category);
@@ -301,7 +293,7 @@ export default function HomePage() {
 
   const handleFavoriteClick = (fact: Fact) => {
     const category = CategorySchema.safeParse(fact.category);
-    if (!category.success || getCourseLessons(category.data)) {
+    if (!category.success || getCuratedCards(category.data)) {
       setArchivedCard({ fact, revealed: true });
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
@@ -341,8 +333,7 @@ export default function HomePage() {
     setSessionStatus("reading");
     if (sessionStatus === "paused") return;
     setSessionCount(0);
-    const nextLesson = isLastLesson ? 0 : lessonIndex + 1;
-    loadCard(selectedCategory, lessons ? nextLesson : undefined);
+    loadCard(selectedCategory);
   };
 
   const handleThemeChange = (t: ThemeOption) => {
@@ -368,9 +359,9 @@ export default function HomePage() {
   };
 
   const isInterview = selectedCategory === "interview";
-  const progressLabel = isInterview || lessons ? "Latihan" : "Fakta";
-  const progressCount = lessons ? lessonIndex + 1 : Math.min(sessionCount, sessionSize);
-  const progressTotal = lessons?.length ?? sessionSize;
+  const isPractice = isInterview || selectedCategory === "negosiasi" || isCuratedTopic;
+  const progressLabel = isPractice ? "Latihan" : "Fakta";
+  const progressCount = Math.min(sessionCount, sessionSize);
 
   return (
     <div data-quiet={!showAll ? "true" : undefined} className="min-h-screen bg-page text-page selection:bg-zinc-200 dark:selection:bg-zinc-700">
@@ -380,7 +371,7 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             {/* Session Progress Pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-700 dark:text-zinc-300 shadow-sm">
-              <span>{progressLabel} <strong>{progressCount}</strong>/{progressTotal}</span>
+              <span>{progressLabel} <strong>{progressCount}</strong>/{sessionSize}</span>
             </div>
           </div>
 
@@ -518,8 +509,7 @@ export default function HomePage() {
           <>
             <SessionComplete
               factsSeen={sessionCount}
-              itemLabel={isInterview || lessons ? "latihan" : "fakta"}
-              courseComplete={isLastLesson && sessionStatus === "complete"}
+              itemLabel={isPractice ? "latihan" : "fakta"}
               isPaused={sessionStatus === "paused"}
               streakDays={showAll ? streakDays : 0}
               onContinue={handleSessionContinue}
@@ -584,7 +574,7 @@ export default function HomePage() {
                 {isLoading ? (
                   <>
                     <span className="animate-spin rounded-full h-4 w-4 border-2 border-white dark:border-zinc-900 border-t-transparent" />
-                    <span>{isInterview ? "Memuat latihan..." : "Memuat fakta baru..."}</span>
+                    <span>{isPractice ? "Memuat latihan..." : "Memuat fakta baru..."}</span>
                   </>
                 ) : cooldown ? (
                   <span>Menyiapkan...</span>

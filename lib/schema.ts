@@ -42,6 +42,7 @@ export const CATEGORIES = [
   "publicspeaking",
   "confidence",
   "interview",
+  "negosiasi",
   // Fase 1 — Software Engineering
   "javascript",
   "dsa",
@@ -131,6 +132,15 @@ export const PracticeFactSchema = FactSchema
   }, {
     path: ["codeWalkthrough"],
     message: "Beri satu penjelasan untuk tiap baris kode yang tidak kosong.",
+  })
+  .refine((fact) => {
+    if (fact.category !== "negosiasi") return true;
+    const lines = fact.result.trim().split(/\r?\n/);
+    return fact.exampleFormat === "text" && fact.howTo.length === 1 && lines.length <= 2
+      && lines.every((line) => line.trim().length > 0 && line.trim().length <= 150);
+  }, {
+    path: ["result"],
+    message: "Beri satu atau dua kalimat singkat dan satu langkah latihan.",
   });
 
 export const FACT_REQUEST_TIMEOUT_MS = 6000;

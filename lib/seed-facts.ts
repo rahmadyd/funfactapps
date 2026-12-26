@@ -6,7 +6,7 @@ const seedFacts = seed.flatMap((entry) => {
   return parsed.success ? [parsed.data] : [];
 });
 
-const courses: Partial<Record<Category, Fact[]>> = {
+const curatedCards: Partial<Record<Category, Fact[]>> = {
   python: seedFacts.filter((fact) => fact.category === "python"),
   programminglogic: seedFacts.filter((fact) => fact.category === "programminglogic"),
   ieltsvocab: seedFacts.filter((fact) => fact.category === "ieltsvocab"),
@@ -14,15 +14,17 @@ const courses: Partial<Record<Category, Fact[]>> = {
   pentablet: seedFacts.filter((fact) => fact.category === "pentablet"),
 };
 
-export function getCourseLessons(category: Category): Fact[] | undefined {
-  return courses[category];
+export function getCuratedCards(category: Category): Fact[] | undefined {
+  return curatedCards[category];
 }
 
-export function pickSeedFact(category: Category, avoid: string[]): Fact | undefined {
-  const course = getCourseLessons(category);
-  const matching = course ?? seedFacts.filter((fact) => fact.category === category);
-  const unseen = matching.filter((fact) => !avoid.includes(fact.title));
-  if (course) return unseen[0] ?? matching[0];
-  const pool = unseen.length > 0 ? unseen : matching;
+export function pickSeedFact(category: Category, recent: string[]): Fact | undefined {
+  const matching = getCuratedCards(category) ?? seedFacts.filter((fact) => fact.category === category);
+  let pool = matching.filter((fact) => !recent.includes(fact.title));
+  if (pool.length === 0 && matching.length > 1) {
+    const lastTitle = recent.find((title) => matching.some((fact) => fact.title === title));
+    pool = matching.filter((fact) => fact.title !== lastTitle);
+  }
+  if (pool.length === 0) return matching[0];
   return pool[Math.floor(Math.random() * pool.length)];
 }

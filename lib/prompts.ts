@@ -382,6 +382,19 @@ export const interviewSubtopics = [
   "Bertanya balik tentang pekerjaan sehari-hari atau tahap berikutnya",
 ];
 
+const negosiasiSubtopics = [
+  "Menawar harga barang bekas dengan anggaran yang jelas",
+  "Menanggapi penawaran gaji dengan menyampaikan ekspektasi berdasarkan tanggung jawab",
+  "Menawarkan tenggat realistis atau mengirim bagian yang dibutuhkan lebih awal",
+  "Menyesuaikan lingkup kerja freelance saat ada permintaan tambahan",
+  "Negosiasi ulang pembagian tugas rumah atau tugas kelompok",
+  "Menawarkan pertukaran jadwal dengan rekan kerja",
+  "Membuat kesepakatan tempat atau biaya untuk rencana bareng teman",
+  "Mengajukan alternatif saat usul pertama ditolak",
+  "Meminta waktu untuk memikirkan tawaran sebelum menjawab",
+  "Menolak dengan sopan saat batas kebutuhanmu tidak terpenuhi",
+];
+
 export function pickCategory(requestedCategory: string): Category {
   if (requestedCategory === "mixed") {
     return CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
@@ -437,6 +450,8 @@ export function getRandomSubtopic(category: Category): string {
       return confidenceSubtopics[Math.floor(Math.random() * confidenceSubtopics.length)];
     case "interview":
       return interviewSubtopics[Math.floor(Math.random() * interviewSubtopics.length)];
+    case "negosiasi":
+      return negosiasiSubtopics[Math.floor(Math.random() * negosiasiSubtopics.length)];
     case "javascript":
       return javascriptSubtopics[Math.floor(Math.random() * javascriptSubtopics.length)];
     case "dsa":
@@ -499,6 +514,7 @@ ${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris 
 }`;
 
   const categorySpecificRules: Record<Category, string> = {
+    negosiasi: "Buat satu latihan negosiasi pemula untuk subtopik terpilih. Judul singkat menyebut situasi, body memberi satu cara menyikapinya, dan example memuat satu konteks konkret dengan exampleFormat text. Di result, tulis satu kalimat pendek yang bisa langsung diucapkan, maksimal 150 karakter. Tambahkan paling banyak satu kalimat pendek di baris kedua jika perlu. Pakai bahasa santai dan sopan, aku atau saya sesuai lawan bicara. Beri usul atau batas yang jelas, dengan ruang bagi lawan bicara untuk menjawab. Jika tawaran ditolak, contoh boleh berupa alternatif, minta waktu, atau berhenti dengan sopan. Di why, jelaskan satu alasan praktis dalam satu kalimat. Di howTo, tulis tepat satu latihan kecil, misalnya ganti angka atau waktu dengan versimu. Di usage, beri satu kalimat tentang kapan kalimat itu berguna. Pakai situasi fiktif dan hindari ancaman, manipulasi, jargon, kutipan, skor, serta daftar panjang.",
     fastapi: "Tunjukkan satu bagian kecil API FastAPI, misalnya menghubungkan URL GET ke fungsi atau membaca nilai query. Cantumkan URL yang dipakai dan hasil JSON-nya.",
     flask: "Tunjukkan satu route Flask dengan balasan teks, nilai di jalur URL, atau parameter query. Cantumkan contoh URL dan respons yang sesuai.",
     gradio: "Tunjukkan Gradio Interface yang menghubungkan satu fungsi Python ke masukan dan keluaran sederhana. Pakai fungsi lokal dan jelaskan aksi pengguna sebelum menyebut hasil.",

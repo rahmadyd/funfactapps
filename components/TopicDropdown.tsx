@@ -88,6 +88,7 @@ const topicGroups: TopicGroup[] = [
     name: "Pengembangan Diri",
     items: [
       { id: "interview", label: "Latihan Interview", icon: "💬" },
+      { id: "negosiasi", label: "Negosiasi", icon: "🤝" },
       { id: "publicspeaking", label: "Public Speaking", icon: "🎙️" },
       { id: "confidence", label: "Percaya Diri", icon: "🦁" },
       { id: "affirmation", label: "Afirmasi Diri", icon: "✨" },
