@@ -6,12 +6,20 @@ const seedFacts = seed.flatMap((entry) => {
   return parsed.success ? [parsed.data] : [];
 });
 
-export const programmingLogicLessons = seedFacts.filter((fact) => fact.category === "programminglogic");
+const courses: Partial<Record<Category, Fact[]>> = {
+  python: seedFacts.filter((fact) => fact.category === "python"),
+  programminglogic: seedFacts.filter((fact) => fact.category === "programminglogic"),
+};
+
+export function getCourseLessons(category: Category): Fact[] | undefined {
+  return courses[category];
+}
 
 export function pickSeedFact(category: Category, avoid: string[]): Fact | undefined {
-  const matching = seedFacts.filter((fact) => fact.category === category);
+  const course = getCourseLessons(category);
+  const matching = course ?? seedFacts.filter((fact) => fact.category === category);
   const unseen = matching.filter((fact) => !avoid.includes(fact.title));
-  if (category === "programminglogic") return unseen[0] ?? matching[0];
+  if (course) return unseen[0] ?? matching[0];
   const pool = unseen.length > 0 ? unseen : matching;
   return pool[Math.floor(Math.random() * pool.length)];
 }

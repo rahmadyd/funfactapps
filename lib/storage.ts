@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { FactSchema, type Fact } from "./schema";
+import { FactSchema, type Category, type Fact } from "./schema";
 
 const FAVORITES_KEY = "ff-favs";
 const RECENT_KEY = "ff-recent";
@@ -12,20 +12,22 @@ const LAST_VISIT_KEY = "ff-last-visit";
 const QUICK_NOTE_KEY = "ff-quick-note";
 const SHOW_ALL_ELEMENTS_KEY = "ff-show-all";
 const STUDY_SESSION_KEY = "ff-study-session";
-const PROGRAMMING_LOGIC_KEY = "ff-programming-logic-lesson";
+function courseStorageKey(category: Category): string {
+  return category === "programminglogic" ? "ff-programming-logic-lesson" : `ff-${category}-lesson`;
+}
 
-export function getProgrammingLogicIndex(): number {
+export function getCourseIndex(category: Category): number {
   try {
-    const index = Number(localStorage.getItem(PROGRAMMING_LOGIC_KEY));
+    const index = Number(localStorage.getItem(courseStorageKey(category)));
     return Number.isSafeInteger(index) && index >= 0 ? index : 0;
   } catch {
     return 0;
   }
 }
 
-export function setProgrammingLogicIndex(index: number): void {
+export function setCourseIndex(category: Category, index: number): void {
   try {
-    localStorage.setItem(PROGRAMMING_LOGIC_KEY, String(index));
+    localStorage.setItem(courseStorageKey(category), String(index));
   } catch {
     // Learning can continue with browser storage disabled.
   }

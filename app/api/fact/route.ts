@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { buildMessages, pickCategory } from "@/lib/prompts";
 import { PracticeFactSchema, CATEGORIES, FACT_REQUEST_TIMEOUT_MS } from "@/lib/schema";
-import { pickSeedFact } from "@/lib/seed-facts";
+import { getCourseLessons, pickSeedFact } from "@/lib/seed-facts";
 import seed from "@/data/seed-facts.json";
 
 export const maxDuration = 30;
@@ -147,7 +147,7 @@ export async function POST(req: Request) {
 
   // ── AI Generation (Groq) dengan retry + fallback model ──────────────
   const timeLeft = Math.floor(deadline - performance.now());
-  if (cat !== "programminglogic" && isKeyValid && timeLeft > 0 && !req.signal.aborted) {
+  if (!getCourseLessons(cat) && isKeyValid && timeLeft > 0 && !req.signal.aborted) {
     const primaryModel = cleanModel(process.env.GROQ_MODEL);
     // Buat daftar model: primary dulu, lalu fallback yang belum ada
     const modelsToTry = [
