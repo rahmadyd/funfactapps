@@ -2380,11 +2380,11 @@
   {
     "category": "ieltsvocab",
     "title": "remain stable",
-    "body": "Writing Task 1. Pakai saat angka hampir nggak berubah selama satu periode.",
-    "example": "Bus fares **remained stable** between 2020 and 2024.",
+    "body": "Writing Task 1. Pakai saat angka hampir nggak berubah dari beberapa waktu lalu sampai sekarang.",
+    "example": "The unemployment rate **has remained stable** at around 5% over the past year.",
     "exampleFormat": "text",
-    "result": "**Kosakata** · tetap stabil\n**Kalimat** · Tarif bus tetap stabil dari 2020 sampai 2024.",
-    "why": "Pakai remained stable untuk menjelaskan periode yang sudah lewat.",
+    "result": "**Kosakata** · tetap stabil\n**Kalimat** · Tingkat pengangguran tetap stabil di sekitar 5% selama setahun terakhir.",
+    "why": "Pakai has remained stable karena over the past year berarti periode yang dihitung sampai sekarang.",
     "howTo": [
       "Ganti bus fares dengan angka lain yang tetap stabil."
     ],

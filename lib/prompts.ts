@@ -542,6 +542,12 @@ ${category === "negosiasi" ? '  "negotiationFollowUp": { "kind": "refusal" atau 
     testing: "Fokus pada cara sebuah tes memberi bukti atas satu perilaku. Beri masukan, aksi, dan assertion, atau skenario singkat jika membandingkan jenis tes. Result menjelaskan apa yang lulus atau gagal dan mengapa. Pengaturan job dan gerbang rilis masuk CI/CD.",
   };
 
+  const qualityNote = category === "negosiasi"
+    ? "Untuk skenario pembeli dengan batas harga, nyatakan di example dengan pola ‘Anggaran maksimal kamu Rp500.000.’ memakai jumlah yang sesuai. Gunakan format Rp dengan nominal lengkap untuk semua harga; harga dan biaya tambahan harus dihitung dalam satu total akhir. Cek result dan yourReply terhadap batas itu. Jika harga lawan di atas batas, pertahankan tawaran yang masih masuk anggaran, minta pilihan yang lebih murah, atau tolak dengan sopan. Jangan menaikkan batas, mengiyakan harga yang sudah melewatinya, atau menyarankan patungan atau cicilan sebagai cara melampauinya. Lawan bicara boleh menyebut angka di atas batas di theirReply."
+    : category === "ieltsvocab" || category === "ieltssentences"
+      ? "Cek grammar contoh bahasa Inggris sebelum mengirim. Cocokkan subjek, kata kerja, dan penanda waktunya. Untuk tren yang berlanjut sampai sekarang, gunakan bentuk seperti ‘The rate has remained stable over the past year.’ Untuk periode yang sudah selesai, gunakan bentuk seperti ‘The rate remained stable in 2022.’ Present simple boleh untuk kebiasaan atau kondisi umum tanpa periode lampau. Pertahankan arti dan periode itu dalam terjemahan."
+      : "";
+
   const userMessage = `Kategori: ${category}
 Subtopik: ${subtopic}
 Sudut pandang jika sesuai subtopik: ${randomAngle}
@@ -549,6 +555,7 @@ Judul sebelumnya: ${JSON.stringify(avoid)}
 Contoh terakhir: ${JSON.stringify(recentExamples)}
 
 ${categorySpecificRules[category]}
+${qualityNote}
 ${frameworkNote}`;
 
   return [

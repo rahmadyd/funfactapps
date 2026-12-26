@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { hasJapanese } from "./japanese";
+import { getPracticeContentIssue } from "./practice-content";
 
 export const PYTHON_FRAMEWORKS = ["fastapi", "flask", "gradio", "streamlit", "chainlit", "nicegui", "django"] as const;
 
@@ -165,6 +166,10 @@ export const PracticeFactSchema = FactSchema
   .refine((fact) => fact.category !== "negosiasi" || Boolean(fact.negotiationFollowUp), {
     path: ["negotiationFollowUp"],
     message: "Beri satu contoh penolakan atau tawaran balik, lalu satu jawaban yang cocok.",
+  })
+  .superRefine((fact, context) => {
+    const issue = getPracticeContentIssue(fact);
+    if (issue) context.addIssue({ code: z.ZodIssueCode.custom, ...issue });
   });
 
 export const FACT_REQUEST_TIMEOUT_MS = 6000;

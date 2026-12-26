@@ -7,6 +7,7 @@ import SessionComplete from "@/components/SessionComplete";
 import Favorites from "@/components/Favorites";
 import { CategorySchema, FACT_REQUEST_TIMEOUT_MS, FactSchema, usesIllustratedDeck, type Category, type Fact } from "@/lib/schema";
 import { pickSeedFact } from "@/lib/seed-facts";
+import { getPracticeContentIssue } from "@/lib/practice-content";
 import {
   getFavorites,
   addToRecent,
@@ -152,7 +153,7 @@ export default function HomePage() {
       if (response.ok) {
         const data = await response.json();
         const parsed = FactSchema.safeParse(data?.fact);
-        if (parsed.success && parsed.data.category === category && performance.now() < deadline) {
+        if (parsed.success && parsed.data.category === category && !getPracticeContentIssue(parsed.data) && performance.now() < deadline) {
           finish(parsed.data, data.source === "ai" ? "ai" : "seed");
           return;
         }
@@ -189,7 +190,8 @@ export default function HomePage() {
     setQuickNoteState(getQuickNote());
     setRecentTopics(getRecentTopics());
     const savedSession = getStudySession();
-    if (savedSession?.fact.category === initialTopic && (!usesIllustratedDeck(initialTopic) || savedSession.fact.illustration)) {
+    if (savedSession?.fact.category === initialTopic && !getPracticeContentIssue(savedSession.fact)
+        && (!usesIllustratedDeck(initialTopic) || savedSession.fact.illustration)) {
       const fact = savedSession.fact;
       setCurrentFact(fact);
       addToRecent(fact);
@@ -306,6 +308,12 @@ export default function HomePage() {
       setLastTopic(category.data);
       addRecentTopic(category.data);
       setSessionCount(0);
+    }
+    if (getPracticeContentIssue(fact)) {
+      setSessionStatus("reading");
+      focusNextCard.current = true;
+      loadCard(category.data);
+      return;
     }
     setCurrentFact(fact);
     setSource("seed");
