@@ -551,7 +551,7 @@ export default function FactCard({
   const [bodyExpanded, setBodyExpanded] = useState(false);
   const [showMoreActions, setShowMoreActions] = useState(false);
   const negotiationFollowUp = getNegotiationFollowUp(fact);
-  const followUpLabel = negotiationFollowUp?.kind === "counteroffer" ? "Kalau dia nawar balik" : "Kalau dia menolak";
+  const followUpLabel = negotiationFollowUp?.kind === "counteroffer" ? "Kalau dia punya usul lain" : "Kalau dia keberatan";
 
   // Reset on new fact
   useEffect(() => {
@@ -881,7 +881,7 @@ export default function FactCard({
             <div className="flex items-center justify-between mb-2">
               {isConversationPractice ? (
                 <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  {isNegotiation ? "Kalimat yang bisa kamu pakai" : "Contoh jawaban"}
+                  {isNegotiation ? "Cara mulai ngobrol" : "Contoh jawaban"}
                 </h3>
               ) : (
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider">

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { buildMessages, pickCategory, pickPythonSkill, pickSubtopic } from "@/lib/prompts";
+import { allowsNegotiationMoney, buildMessages, pickCategory, pickPythonSkill, pickSubtopic } from "@/lib/prompts";
+import { mentionsNegotiationMoney } from "@/lib/practice-content";
 import { PracticeFactSchema, CATEGORIES, FACT_REQUEST_TIMEOUT_MS, PythonSkillSchema, usesIllustratedDeck } from "@/lib/schema";
 import { normalizeCardText, pickSeedFact } from "@/lib/seed-facts";
 import seed from "@/data/seed-facts.json";
@@ -239,6 +240,10 @@ export async function POST(req: Request) {
 
         if (validated.data.category !== cat) {
           errors.push(`[attempt ${attempt + 1}] Unexpected category: ${validated.data.category}`);
+          continue;
+        }
+        if (cat === "negosiasi" && !allowsNegotiationMoney(subtopic) && mentionsNegotiationMoney(validated.data)) {
+          errors.push(`[attempt ${attempt + 1}] Money example does not fit this negotiation subtopic.`);
           continue;
         }
         if (pythonSkill && validated.data.pythonSkill !== pythonSkill) {

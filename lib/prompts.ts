@@ -389,17 +389,30 @@ export const interviewSubtopics = [
   "Bertanya balik tentang pekerjaan sehari-hari atau tahap berikutnya",
 ];
 
+const monetaryNegotiationSubtopics = [
+  "Sepakati pembagian biaya kegiatan bareng teman kalau anggarannya beda",
+  "Bahas ekspektasi gaji atau fasilitas kerja yang sesuai dengan tanggung jawab",
+];
+
+export function allowsNegotiationMoney(subtopic: string): boolean {
+  return monetaryNegotiationSubtopics.includes(subtopic);
+}
+
 const negosiasiSubtopics = [
-  "Menawar harga barang bekas dengan anggaran yang jelas",
-  "Menanggapi penawaran gaji dengan menyampaikan ekspektasi berdasarkan tanggung jawab",
-  "Menawarkan tenggat realistis atau mengirim bagian yang dibutuhkan lebih awal",
-  "Menyesuaikan lingkup kerja freelance saat ada permintaan tambahan",
-  "Negosiasi ulang pembagian tugas rumah atau tugas kelompok",
-  "Menawarkan pertukaran jadwal dengan rekan kerja",
-  "Membuat kesepakatan tempat atau biaya untuk rencana bareng teman",
-  "Mengajukan alternatif saat usul pertama ditolak",
-  "Meminta waktu untuk memikirkan tawaran sebelum menjawab",
-  "Menolak dengan sopan saat batas kebutuhanmu tidak terpenuhi",
+  "Cari kegiatan atau tempat yang sama-sama nyaman saat beda pilihan dengan teman",
+  "Tanya kebutuhan orang lain dulu sebelum memberi usul saat obrolan buntu",
+  "Sampaikan kebutuhan untuk fokus atau istirahat ke orang serumah",
+  "Bicarakan ulang pembagian tugas rumah dengan teman serumah atau keluarga",
+  "Sepakati cara ngobrol yang cocok saat satu orang lebih suka chat dan yang lain telepon",
+  "Tolak ajakan dengan ramah dan tawarkan pilihan lain jika memang mau",
+  "Minta waktu untuk memikirkan permintaan sebelum berjanji",
+  "Pilih prioritas dengan atasan saat dua tugas harus dikerjakan bersamaan",
+  "Tawarkan tenggat kerja yang realistis dengan satu alternatif yang bisa ditepati",
+  "Minta kesempatan ikut satu tugas baru untuk belajar tanpa melepas tanggung jawab sekarang",
+  "Sepakati bantuan yang bisa diberikan saat rekan kerja kewalahan",
+  "Bahas pembagian peran saat dua orang di tim ingin mengerjakan bagian yang sama",
+  "Cari waktu pengganti atau cara lain untuk menyampaikan masukan ke rekan kerja",
+  ...monetaryNegotiationSubtopics,
 ];
 
 export function pickCategory(requestedCategory: string): Category {
@@ -503,7 +516,7 @@ ${category === "negosiasi" ? '  "negotiationFollowUp": { "kind": "refusal" atau 
 }`;
 
   const categorySpecificRules: Record<Category, string> = {
-    negosiasi: "Buat satu latihan negosiasi pemula untuk subtopik terpilih. Judul menyebut satu situasi, body memberi satu cara menyikapinya, dan example memuat satu konteks konkret dengan exampleFormat text. Di result, tulis satu kalimat pendek yang bisa langsung diucapkan, maksimal 150 karakter. Tambahkan paling banyak satu kalimat pendek di baris kedua jika perlu. Isi negotiationFollowUp dengan tepat satu kelanjutan untuk percakapan yang sama. Gunakan kind refusal saat mereka menolak, atau counteroffer saat mereka mengajukan tawaran lain. Isi theirReply dengan ucapan mereka setelah result, lalu yourReply dengan ucapan yang bisa dipakai pembaca. Masing-masing satu kalimat pendek maksimal 150 karakter, tanpa label atau tanda kutip. Pertahankan orang, angka, waktu, dan batas dari situasi awal. Balas tawaran dengan satu langkah wajar, misalnya beri alternatif, minta waktu, atau akhiri dengan sopan jika batasnya tidak cocok. Pakai aku atau saya sesuai lawan bicara. Di why, jelaskan satu alasan praktis. Di howTo, tulis tepat satu latihan kecil. Di usage, beri satu kalimat tentang kapan ini berguna. Gunakan situasi fiktif dan hindari ancaman, manipulasi, jargon, kutipan, skor, serta daftar panjang.",
+    negosiasi: "Buat satu latihan ngobrol untuk mencari kesepakatan dalam situasi yang dipilih. Negosiasi bisa sesederhana dua orang yang beda pilihan, butuh bantuan, atau pengin menyampaikan batas. Judul menyebut situasi, body memberi satu pegangan, dan example menjelaskan kebutuhan kedua orang dalam maksimal dua kalimat pendek dengan exampleFormat text. Simpan dialog untuk result dan negotiationFollowUp. Di result, tulis satu pembuka yang bisa langsung diucapkan, maksimal 150 karakter, dengan satu kalimat tambahan di baris kedua hanya jika perlu. Pakai aku dan kamu untuk obrolan sehari-hari, atau saya saat lebih cocok di tempat kerja. Dalam negotiationFollowUp, gunakan kind refusal kalau orangnya keberatan atau menolak, atau counteroffer kalau dia punya usul lain. Isi theirReply dengan ucapan dia dan yourReply dengan satu balasan yang natural. Masing-masing satu kalimat pendek maksimal 150 karakter, tanpa label atau tanda kutip. Tanggapi kebutuhan orang lain sambil tetap jujur soal kebutuhan dan batas sendiri. Kalau belum ketemu pilihan yang bisa dijalani, contoh boleh minta waktu, tanya satu hal, atau menolak dengan ramah. Jangan menyetujui jadwal, beban kerja, atau biaya yang melebihi batas awal. Tulis why, howTo, dan usage singkat, dengan tepat satu latihan kecil di howTo. Hindari cerita jual-beli jika subtopik hanya membahas pilihan, tugas, waktu, atau relasi.",
     fastapi: "Tunjukkan satu bagian kecil API FastAPI, misalnya menghubungkan URL GET ke fungsi atau membaca nilai query. Cantumkan URL yang dipakai dan hasil JSON-nya.",
     flask: "Tunjukkan satu route Flask dengan balasan teks, nilai di jalur URL, atau parameter query. Cantumkan contoh URL dan respons yang sesuai.",
     gradio: "Tunjukkan Gradio Interface yang menghubungkan satu fungsi Python ke masukan dan keluaran sederhana. Pakai fungsi lokal dan jelaskan aksi pengguna sebelum menyebut hasil.",
@@ -543,7 +556,7 @@ ${category === "negosiasi" ? '  "negotiationFollowUp": { "kind": "refusal" atau 
   };
 
   const qualityNote = category === "negosiasi"
-    ? "Untuk skenario pembeli dengan batas harga, nyatakan di example dengan pola ‘Anggaran maksimal kamu Rp500.000.’ memakai jumlah yang sesuai. Gunakan format Rp dengan nominal lengkap untuk semua harga; harga dan biaya tambahan harus dihitung dalam satu total akhir. Cek result dan yourReply terhadap batas itu. Jika harga lawan di atas batas, pertahankan tawaran yang masih masuk anggaran, minta pilihan yang lebih murah, atau tolak dengan sopan. Jangan menaikkan batas, mengiyakan harga yang sudah melewatinya, atau menyarankan patungan atau cicilan sebagai cara melampauinya. Lawan bicara boleh menyebut angka di atas batas di theirReply."
+    ? "Batasi example hingga 240 karakter dan dua baris. Ceritakan situasinya dari sudut pandang pembaca dengan ‘kamu’, misalnya ‘Kamu mau belajar, tapi temanmu sedang menelepon.’ Simpan ucapan aku atau saya untuk dialog. Gunakan sapaan yang konsisten sepanjang dialog. Bawa uang ke percakapan hanya kalau memang bagian dari subtopik. Jika ada batas pengeluaran pembaca, nyatakan di example dengan pola ‘Anggaran maksimal kamu Rp500.000.’ memakai jumlah yang sesuai. Pakai format Rp dengan nominal lengkap. Hitung satu total yang mencakup biaya tambahan sebelum menyetujui apa pun, dan pastikan result serta yourReply tetap di bawah atau tepat di batas. Jika belum tahu totalnya, cari tahu dulu atau tolak dengan ramah. Gunakan angka di atas batas hanya untuk menggambarkan usul lawan bicara, bukan sebagai kesepakatan."
     : category === "ieltsvocab" || category === "ieltssentences"
       ? "Cek grammar contoh bahasa Inggris sebelum mengirim. Cocokkan subjek, kata kerja, dan penanda waktunya. Untuk tren yang berlanjut sampai sekarang, gunakan bentuk seperti ‘The rate has remained stable over the past year.’ Untuk periode yang sudah selesai, gunakan bentuk seperti ‘The rate remained stable in 2022.’ Present simple boleh untuk kebiasaan atau kondisi umum tanpa periode lampau. Pertahankan arti dan periode itu dalam terjemahan."
       : "";

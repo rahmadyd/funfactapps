@@ -163,6 +163,14 @@ export const PracticeFactSchema = FactSchema
     path: ["result"],
     message: "Beri satu atau dua kalimat singkat dan satu langkah latihan.",
   })
+  .refine((fact) => fact.category !== "negosiasi" || (
+    fact.example.trim().length <= 240 && fact.example.trim().split(/\r?\n/).length <= 2
+    && !/^\s*(?:aku|kamu|dia|atasan|klien|teman|rekan(?: kerja)?|keluarga)\s*:/im.test(fact.example)
+    && !/^\s*(?:aku|saya)\s+/im.test(fact.example)
+  ), {
+    path: ["example"],
+    message: "Tulis satu situasi singkat dalam paling banyak dua baris dan simpan percakapan di bagian dialog.",
+  })
   .refine((fact) => fact.category !== "negosiasi" || Boolean(fact.negotiationFollowUp), {
     path: ["negotiationFollowUp"],
     message: "Beri satu contoh penolakan atau tawaran balik, lalu satu jawaban yang cocok.",

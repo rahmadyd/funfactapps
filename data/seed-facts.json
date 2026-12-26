@@ -1925,21 +1925,21 @@
   },
   {
     "category": "negosiasi",
-    "title": "Saat klien minta tambahan di luar kesepakatan",
-    "body": "Bicarakan waktu atau biaya tambahannya sebelum mulai mengerjakan.",
-    "example": "Klien memesan dua ilustrasi dan sekarang minta satu versi tambahan.",
+    "title": "Saat klien minta versi tambahan",
+    "body": "Tanya bagian mana yang perlu didahulukan saat waktu untuk mengerjakan terbatas.",
+    "example": "Klien minta versi ketiga dari ilustrasimu. Kamu cuma punya waktu untuk menuntaskan dua versi sebelum rapat.",
     "exampleFormat": "text",
-    "result": "Saya bisa buat versi tambahannya.\nBoleh kita sepakati dulu biaya dan jadwal untuk versi itu?",
+    "result": "Saya bisa siapkan dua versi sebelum rapat, versi mana yang paling penting buat dibawa?",
     "negotiationFollowUp": {
-      "kind": "refusal",
-      "theirReply": "Kami nggak punya anggaran tambahan untuk versi itu.",
-      "yourReply": "Kalau begitu, kita bisa tukar salah satu dari dua ilustrasi yang disepakati dengan versi itu."
+      "kind": "counteroffer",
+      "theirReply": "Kalau versi barunya diprioritaskan, salah satu versi awal bisa menyusul?",
+      "yourReply": "Bisa, kita dahulukan versi baru dan saya konfirmasi versi mana yang menyusul."
     },
-    "why": "Kalian bisa memutuskan tambahannya dengan tahu apa yang berubah.",
+    "why": "Kalian bisa memilih prioritas sambil menjaga jumlah versi yang sanggup kamu selesaikan.",
     "howTo": [
-      "Coba sebut satu permintaan tambahan yang biasanya butuh waktu ekstra."
+      "Sebut satu tugas tambahan yang bisa ditukar dengan tugas lama."
     ],
-    "usage": "Pakai saat jumlah pekerjaan bertambah setelah kesepakatan awal."
+    "usage": "Pakai ketika ada permintaan baru yang perlu masuk ke jadwal yang sudah penuh."
   },
   {
     "category": "negosiasi",
@@ -1979,39 +1979,39 @@
   },
   {
     "category": "negosiasi",
-    "title": "Cari rencana bareng teman sesuai anggaran",
-    "body": "Bilang anggaranmu dan usulkan satu kegiatan yang tetap enak dilakukan bareng.",
-    "example": "Temanmu ngajak makan di tempat mahal, tapi kamu lagi membatasi pengeluaran.",
+    "title": "Pilih tempat yang enak buat ngobrol",
+    "body": "Jelasin kenapa satu tempat kurang cocok, lalu tanya apakah ada pilihan yang nyaman buat kalian.",
+    "example": "Temanmu pengin ke kafe baru yang ramai. Kamu pengin tempat yang tenang supaya bisa ngobrol.",
     "exampleFormat": "text",
-    "result": "Aku lagi pengin hemat, gimana kalau kita makan di warung dekat sini?",
+    "result": "Aku pengin tempat yang lebih tenang biar kita bisa ngobrol, gimana kalau cari tempat yang nggak terlalu ramai?",
     "negotiationFollowUp": {
       "kind": "counteroffer",
-      "theirReply": "Kalau tetap ke tempat itu, gimana kalau patungan satu menu?",
-      "yourReply": "Boleh kita cek harganya dulu supaya bagianku tetap masuk budget?"
+      "theirReply": "Kalau tetap ke kafe itu tapi kita duduk di teras belakang gimana?",
+      "yourReply": "Boleh, kita coba terasnya dulu dan pindah tempat kalau ternyata masih bising, ya?"
     },
-    "why": "Temanmu tahu kebutuhanmu dan masih punya pilihan untuk ketemu.",
+    "why": "Usul teras memberi temanmu kesempatan mencoba kafenya dan tetap menjawab kebutuhanmu.",
     "howTo": [
-      "Coba pilih satu tempat yang nyaman buat anggaranmu."
+      "Sebut satu hal yang bikin tempat ketemuan nyaman buatmu."
     ],
-    "usage": "Pakai saat kamu mau tetap ikut dengan biaya yang sesuai."
+    "usage": "Pakai saat kalian pengin ketemu tapi punya preferensi tempat yang beda."
   },
   {
     "category": "negosiasi",
-    "title": "Saat tawaran pertama ditolak",
-    "body": "Tanya apakah ada hal lain yang bisa disesuaikan.",
-    "example": "Penyewa studio menolak potongan harga untuk kelas gambar, tapi kamu bisa memilih jam lain.",
+    "title": "Kalau kamu lebih nyaman ngobrol lewat chat",
+    "body": "Sampaikan cara yang nyaman buatmu dan tanyakan apa yang orang lain butuhkan.",
+    "example": "Temanmu pengin menelepon untuk bahas rencana besok. Kamu lagi di tempat yang ramai dan lebih gampang baca chat.",
     "exampleFormat": "text",
-    "result": "Kalau harganya tetap, ada pilihan jam lain yang biayanya lebih rendah?",
+    "result": "Boleh bahas lewat chat dulu? Aku lagi di tempat ramai dan susah dengar telepon.",
     "negotiationFollowUp": {
       "kind": "counteroffer",
-      "theirReply": "Harga itu cuma bisa kalau kamu ambil jam pagi.",
-      "yourReply": "Boleh kirim pilihan jam paginya supaya saya bisa cek jadwal?"
+      "theirReply": "Kalau aku kirim pesan suara pendek aja, bisa?",
+      "yourReply": "Boleh, aku dengarkan setelah sampai dan balas lewat chat, ya?"
     },
-    "why": "Kamu membuka pilihan lewat jadwal tanpa mengulang tawaran yang sama.",
+    "why": "Kalian bisa tetap ngobrol dengan cara yang cocok untuk kondisi saat itu.",
     "howTo": [
-      "Coba pilih satu hal yang bisa kamu ubah selain harga."
+      "Pilih satu cara lain yang nyaman saat kamu belum bisa ditelepon."
     ],
-    "usage": "Pakai saat masih ada pilihan waktu, ukuran, atau lingkup yang bisa dibahas."
+    "usage": "Pakai saat cara ngobrol yang disukai kalian berbeda."
   },
   {
     "category": "negosiasi",
@@ -3633,6 +3633,96 @@
       "Ganti jamnya dengan waktu yang paling kamu butuhkan."
     ],
     "usage": "Pakai saat satu fasilitas dibutuhkan dua orang."
+  },
+  {
+    "category": "negosiasi",
+    "title": "Tanya dulu apa yang paling penting buat dia",
+    "body": "Kalau belum ketemu pilihan, cari tahu dulu bagian mana yang susah diubah buat dia.",
+    "example": "Kamu pengin pulang lebih awal setelah kumpul. Temanmu minta kalian bertahan sampai malam.",
+    "exampleFormat": "text",
+    "result": "Yang paling penting buat kamu aku ikut dari awal, atau aku ada pas acaranya selesai?",
+    "negotiationFollowUp": {
+      "kind": "refusal",
+      "theirReply": "Aku penginnya kamu ikut sampai akhir karena mau foto bareng.",
+      "yourReply": "Aku tetap perlu pulang lebih awal, tapi bisa nggak kita foto sebelum aku pergi?"
+    },
+    "why": "Setelah tahu alasan temanmu, kamu bisa menawarkan cara lain yang cocok dengan batasmu.",
+    "howTo": [
+      "Latih satu pertanyaan yang membantu kamu tahu alasan di balik permintaan."
+    ],
+    "usage": "Pakai saat permintaan orang lain bertabrakan dengan waktumu."
+  },
+  {
+    "category": "negosiasi",
+    "title": "Minta suasana tenang tanpa nyuruh orang berhenti",
+    "body": "Sebutkan kebutuhanmu dan kapan kamu membutuhkannya.",
+    "example": "Kamu perlu fokus untuk rapat daring selama setengah jam. Adikmu lagi menonton video di ruangan yang sama.",
+    "exampleFormat": "text",
+    "result": "Aku ada rapat setengah jam, boleh kecilin suaranya sampai selesai?",
+    "negotiationFollowUp": {
+      "kind": "counteroffer",
+      "theirReply": "Aku masih mau nonton, tapi bisa pakai headset.",
+      "yourReply": "Boleh, makasih ya, pakai headset sudah cukup buat aku bisa fokus."
+    },
+    "why": "Kalian berdua bisa lanjut melakukan hal masing-masing.",
+    "howTo": [
+      "Coba sebut kebutuhanmu dan berapa lama kamu membutuhkannya."
+    ],
+    "usage": "Pakai saat aktivitasmu dan aktivitas orang lain berbenturan di ruangan yang sama."
+  },
+  {
+    "category": "negosiasi",
+    "title": "Pilih prioritas dengan atasan saat tugas numpuk",
+    "body": "Sebutkan apa yang sanggup kamu selesaikan, lalu minta keputusan soal prioritas.",
+    "example": "Atasan minta laporan dan pengecekan data selesai hari ini. Kamu cuma punya waktu untuk menyelesaikan salah satunya.",
+    "exampleFormat": "text",
+    "result": "Hari ini saya bisa bereskan salah satu dulu, mana yang lebih penting buat tim?",
+    "negotiationFollowUp": {
+      "kind": "counteroffer",
+      "theirReply": "Pengecekan data dulu, tapi ringkasan laporan dua poin sebelum pulang bisa?",
+      "yourReply": "Saya bisa selesaikan pengecekan hari ini dan kirim ringkasan besok pagi kalau waktunya cocok."
+    },
+    "why": "Kamu memberi pilihan yang jelas sambil menjaga batas waktu yang benar-benar tersedia.",
+    "howTo": [
+      "Coba sebut dua tugas dan minta dipilih yang paling mendesak."
+    ],
+    "usage": "Pakai saat dua tugas bersaing untuk waktu yang sama."
+  },
+  {
+    "category": "negosiasi",
+    "title": "Minta kesempatan nyoba tugas baru di kerjaan",
+    "body": "Mulai dari satu bagian kecil yang bisa kamu belajar bareng rekan.",
+    "example": "Kamu pengin belajar memandu rapat tim. Rekanmu biasanya memimpin dan masih perlu menjaga rapat tetap singkat.",
+    "exampleFormat": "text",
+    "result": "Boleh aku coba buka rapat berikutnya? Bagian diskusinya tetap kamu yang pimpin.",
+    "negotiationFollowUp": {
+      "kind": "counteroffer",
+      "theirReply": "Kalau kamu rangkum keputusan di akhir dulu gimana?",
+      "yourReply": "Boleh, aku siapkan catatan singkat supaya bisa rangkum keputusan di akhir."
+    },
+    "why": "Satu bagian kecil memberi kamu kesempatan mencoba tanpa mengubah seluruh cara rapat.",
+    "howTo": [
+      "Pilih satu bagian tugas baru yang realistis buat dicoba."
+    ],
+    "usage": "Pakai saat ingin belajar peran baru dalam pekerjaan."
+  },
+  {
+    "category": "negosiasi",
+    "title": "Bantu rekan tanpa mengambil semua tugasnya",
+    "body": "Tawarkan satu bantuan yang jelas, sesuai waktu yang kamu punya.",
+    "example": "Rekanmu minta ditemani mengerjakan presentasi. Kamu hanya punya waktu dua puluh menit.",
+    "exampleFormat": "text",
+    "result": "Aku bisa bantu cek bagian pembuka selama dua puluh menit, itu cukup membantu nggak?",
+    "negotiationFollowUp": {
+      "kind": "refusal",
+      "theirReply": "Aku sebenarnya lebih perlu bantuan ngerapihin slide hasil.",
+      "yourReply": "Oke, kita pakai dua puluh menit itu buat cek slide hasil aja."
+    },
+    "why": "Kamu menyesuaikan bantuan dengan kebutuhan rekanmu sambil tetap menjaga batas waktumu.",
+    "howTo": [
+      "Pilih satu bentuk bantuan yang sanggup kamu tawarkan."
+    ],
+    "usage": "Pakai saat ingin membantu rekan yang kewalahan tanpa mengambil seluruh tugas."
   },
   {
     "category": "sql",

@@ -46,6 +46,12 @@ function budgetViolation(fact: Fact): string | undefined {
   ))) return "negotiationFollowUp";
 }
 
+export function mentionsNegotiationMoney(fact: Fact): boolean {
+  const text = [fact.title, fact.body, fact.example, fact.result,
+    fact.negotiationFollowUp?.theirReply, fact.negotiationFollowUp?.yourReply].join(" ");
+  return /\b(?:anggaran(?:ku|mu|nya)?|budget(?:ku|mu|nya)?|gaji|harga|biaya|bayar|pembayaran|ongkir|cicilan|patungan|rupiah)\b|\brp\.?\s*\d/i.test(text);
+}
+
 const continuingPeriod = /\b(?:(?:over|in|during|throughout|for)\s+the\s+(?:past|last)\s+(?:\w+\s+){0,2}(?:days?|weeks?|months?|quarters?|years?|decades?)|since\s+(?:\d{4}|last\s+\w+))\b/i;
 const presentTrend = /\b(?:(?:remains?|stays?|is|are)\s+(?:largely\s+|relatively\s+)?(?:stable|steady|constant|flat|unchanged)|(?:rises|falls|increases|decreases|declines))\b/i;
 const perfectTrend = /\b(?:has|have)\s+(?:risen|fallen|increased|decreased|declined|remained|stayed)\b/i;
