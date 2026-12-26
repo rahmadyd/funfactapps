@@ -153,7 +153,8 @@ export default function HomePage() {
       if (response.ok) {
         const data = await response.json();
         const parsed = FactSchema.safeParse(data?.fact);
-        if (parsed.success && parsed.data.category === category && !getPracticeContentIssue(parsed.data) && performance.now() < deadline) {
+        if (parsed.success && parsed.data.category === category && !getPracticeContentIssue(parsed.data)
+            && (category !== "interview" || parsed.data.interviewHints) && performance.now() < deadline) {
           finish(parsed.data, data.source === "ai" ? "ai" : "seed");
           return;
         }
@@ -191,6 +192,7 @@ export default function HomePage() {
     setRecentTopics(getRecentTopics());
     const savedSession = getStudySession();
     if (savedSession?.fact.category === initialTopic && !getPracticeContentIssue(savedSession.fact)
+        && (initialTopic !== "interview" || savedSession.fact.interviewHints)
         && (!usesIllustratedDeck(initialTopic) || savedSession.fact.illustration)) {
       const fact = savedSession.fact;
       setCurrentFact(fact);
@@ -545,9 +547,15 @@ export default function HomePage() {
             {/* Main Fact Card */}
             <main ref={cardContainer} tabIndex={-1} aria-label="Kartu belajar" className="mb-6 scroll-mt-4 outline-none" aria-busy={isLoading}>
               {isInterview && (
-                <div className="max-w-2xl mx-auto mb-4 rounded-xl border border-indigo-200/60 dark:border-indigo-800/60 bg-indigo-50/60 dark:bg-indigo-950/25 px-4 py-3 text-sm leading-relaxed text-indigo-950 dark:text-indigo-100">
-                  <p>Boleh langsung lihat contoh jawaban. Satu kalimat sudah cukup buat mulai latihan.</p>
-                </div>
+                <details className="mx-auto mb-4 max-w-2xl rounded-xl border border-zinc-200 px-4 text-sm text-zinc-700 dark:border-zinc-700 dark:text-zinc-300">
+                  <summary className="cursor-pointer py-3 font-medium">Gambaran interview kerja</summary>
+                  <ol className="list-decimal space-y-1 pb-2 pl-5 leading-relaxed">
+                    <li>Mulai dari kenalan singkat.</li>
+                    <li>Obrolannya lanjut ke alasan melamar dan pengalamanmu.</li>
+                    <li>Biasanya kamu dapat kesempatan tanya balik.</li>
+                  </ol>
+                  <p className="pb-3 leading-relaxed">Kalau blank, kamu boleh minta jeda. Buat latihan ini, satu kalimat dulu juga cukup.</p>
+                </details>
               )}
               {isLoading ? <FactCardSkeleton /> : currentFact?.category === selectedCategory ? (
                 <FactCard

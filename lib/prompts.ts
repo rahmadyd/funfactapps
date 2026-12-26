@@ -377,16 +377,20 @@ export const confidenceSubtopics = [
 ];
 
 export const interviewSubtopics = [
-  "Perkenalan di awal interview AI Engineer dengan satu pengalaman yang relevan",
-  "Menjelaskan ketertarikan pada posisi AI Engineer dengan kata sehari-hari",
-  "Menceritakan satu proyek kecil lewat tujuan, bagian yang kamu kerjakan, dan hal yang kamu pelajari",
-  "Menjawab jika belum punya pengalaman kerja formal",
+  "Kenalan singkat dengan satu kegiatan dan pengalaman yang relevan",
+  "Menjelaskan alasan melamar dari satu tugas di lowongan",
+  "Menceritakan satu pengalaman dan bagian yang kamu kerjakan",
+  "Menjawab dengan contoh dari kuliah, kegiatan, atau tanggung jawab sehari-hari jika belum pernah kerja formal",
   "Meminta waktu sebentar untuk berpikir saat blank",
-  "Meminta pewawancara mengulang atau memperjelas pertanyaan",
-  "Mengakui belum pernah mencoba sesuatu dan menjelaskan langkah pertama untuk belajar",
-  "Bercerita tentang kesalahan dengan konteks, tindakan, dan hasil",
-  "Menjelaskan perbedaan pendapat tanpa menyalahkan orang lain",
-  "Bertanya balik tentang pekerjaan sehari-hari atau tahap berikutnya",
+  "Meminta pewawancara mengulang atau memperjelas satu pertanyaan",
+  "Menjawab dengan jujur saat belum pernah menggunakan cara atau alat kerja tertentu",
+  "Bercerita tentang satu kesalahan kecil dan tindakan untuk membenahinya",
+  "Menjelaskan cara bekerja sama saat ada beda pendapat",
+  "Menyebut satu kebiasaan kerja yang jadi kekuatanmu dengan contoh kecil",
+  "Menyebut satu hal yang sedang diperbaiki dan langkah yang sudah dicoba",
+  "Menjelaskan cara menentukan prioritas saat ada dua tugas",
+  "Bertanya balik tentang tugas awal atau cara tim membantu orang baru belajar",
+  "Menutup obrolan dan menanyakan tahap berikutnya dengan singkat",
 ];
 
 const monetaryNegotiationSubtopics = [
@@ -509,7 +513,7 @@ ${skill ? `  "pythonSkill": "${skill}",\n` : ""}  "title": string,
   "example": string,
   "exampleFormat": "code" atau "text",
 ${categoryUsesCode(category) ? '  "codeWalkthrough": array penjelasan per baris jika exampleFormat code,\n' : ""}${category === "japanese" ? '  "japaneseExamples": array objek { japanese: string, romaji: string, label: string (wajib untuk dua contoh) },\n' : ""}  "result": string,
-${category === "negosiasi" ? '  "negotiationFollowUp": { "kind": "refusal" atau "counteroffer", "theirReply": string, "yourReply": string },\n' : ""}  "why": string,
+${category === "interview" ? '  "interviewHints": array berisi 1 atau 2 petunjuk singkat,\n' : ""}${category === "negosiasi" ? '  "negotiationFollowUp": { "kind": "refusal" atau "counteroffer", "theirReply": string, "yourReply": string },\n' : ""}  "why": string,
   "howTo": array berisi satu string,
   "usage": string,
   "quote": string (opsional)
@@ -544,7 +548,7 @@ ${category === "negosiasi" ? '  "negotiationFollowUp": { "kind": "refusal" atau 
     docker: "Fokus pada image, container, volume, dan jaringan lokal container. Beri perintah, potongan konfigurasi, atau perbandingan skenario. Result menunjukkan efek pada image atau container. Hindari angka ukuran atau performa tanpa data pada contoh.",
     publicspeaking: "Pusatkan kartu pada hal yang bisa didengar audiens, seperti urutan pesan, jeda, atau cara menjawab. Beri satu situasi serta kalimat yang wajar diucapkan atau latihan singkat. Untuk membandingkan dua cara bicara, gunakan penanda ❌ Hindari: dan ✔ Coba bilang:. Result menyebut perbedaan yang bisa diamati, misalnya poin utama disebut lebih awal. Jangan menjamin reaksi orang lain.",
     confidence: "Pusatkan kartu pada latihan perilaku yang dilakukan dan diamati sendiri. Beri satu latihan ringan dengan patokan sederhana, misalnya berapa percobaan dilakukan atau apa yang terasa lebih mudah setelahnya. Jelaskan kegunaan latihan tanpa mengarang mekanisme biologis, menjanjikan efek instan, atau menyamakan keberhasilan dengan persetujuan orang lain.",
-    interview: "Latih satu momen interview untuk posisi AI Engineer, seperti kenalan, alasan tertarik, cerita proyek, kerja sama, atau merespons saat belum tahu. Pakai konteks AI hanya saat membantu membayangkan situasinya. Hindari soal coding, rumus, arsitektur model, dan hafalan istilah. Pakai exampleFormat text. Di example, beri satu pertanyaan yang wajar dengan konteks pendek jika perlu. Di result, beri contoh jawaban lisan yang natural dengan saya. Baris pertama harus satu kalimat pendek yang langsung menjawab atau membantu membuka jawaban. Tambahkan maksimal dua kalimat pendek jika perlu, satu kalimat per baris. Untuk minta jeda atau klarifikasi, satu kalimat sudah cukup. Pakai teks polos tanpa label, daftar, atau tanda kutip yang membungkus jawaban. Untuk cerita proyek, boleh pakai contoh dari latihan pribadi, kuliah, atau magang. Di why, tulis satu kalimat tentang apa yang membuat jawaban jelas. Di howTo, beri tepat satu latihan opsional, misalnya ucapkan satu kalimat dan ganti satu detail dengan pengalaman sendiri. Jangan mengarang pengalaman untuk pengguna, memberi nilai, mewajibkan hafalan atau timer, menjanjikan kelulusan, atau menambahkan quote.",
+    interview: "Buat satu kartu interview kerja umum untuk pemula yang gugup dan perlu tahu mau ngomong apa. Pertanyaan dan contoh harus relevan lintas jenis pekerjaan, tanpa jabatan khusus, soal teknis, atau jargon. Pakai exampleFormat text. Di example, tulis satu pertanyaan yang wajar dengan konteks pendek hanya bila perlu, maksimal 220 karakter. Di interviewHints, beri satu atau dua petunjuk yang membantu pembaca memilih isi jawaban, maksimal 80 karakter tiap petunjuk. Contoh petunjuk: Sebut satu kegiatanmu sekarang, atau Pilih satu tanggung jawab yang pernah kamu pegang. Gunakan kata konkret, tanpa label atau mengulang pertanyaan. Di result, beri contoh jawaban lisan dengan saya. Baris pertama harus satu kalimat pendek yang bisa langsung diucapkan. Tambahkan maksimal dua kalimat pendek di baris terpisah hanya bila membantu, maksimal 140 karakter tiap baris. Untuk minta jeda atau minta ulang pertanyaan, satu kalimat sudah cukup. Contoh pengalaman bisa dari kegiatan, tugas kuliah, relawan, atau magang. Di why, jelaskan singkat apa yang bikin jawaban jelas. Di howTo, beri tepat satu latihan opsional yang bisa dimulai dari satu kalimat. Lewati hafalan, timer, penilaian, jaminan kelulusan, dan quote.",
     javascript: "Fokus pada perilaku bahasa JavaScript atau sistem tipe TypeScript. Beri kode dan keluaran yang cocok. Untuk pemeriksaan tipe, sebut hasil kompilasi atau diagnosis dan bedakan dari perilaku runtime. Jadikan fitur bahasa sebagai fokus, bukan framework atau API khusus Node.js.",
     dsa: "Fokus pada operasi struktur data atau langkah algoritma. Beri masukan kecil dan pseudocode atau simulasi singkat, lalu tunjukkan keluaran atau urutan langkah. Jika menyebut kompleksitas, jelaskan asumsi dan kasusnya.",
     programminglogic: "Latih cara menelusuri satu keputusan, perubahan nilai, atau pengulangan. Pakai exampleFormat code dan 2-6 baris Python 3 yang bisa langsung jalan tanpa impor atau input ketik. Pakai nilai kecil dan situasi sehari-hari. Di body, ajak pembaca menebak satu hal sebelum membuka hasil. Di codeWalkthrough, bantu ikuti urutan baris dengan satu kalimat per baris. Simpan keluaran persis di result. Di why, jelaskan langkah yang menentukan hasil dengan kalimat singkat. Di howTo, beri satu perubahan kecil yang bisa dicoba. Hindari framework, struktur data lanjutan, dan teori kompleksitas.",

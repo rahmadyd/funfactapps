@@ -94,6 +94,7 @@ export const FactSchema = z.object({
     label: nonEmptyText.max(36).optional(),
   })).min(1).max(2).optional(),
   result: workedContent,
+  interviewHints: z.array(nonEmptyText.max(80)).min(1).max(2).optional(),
   negotiationFollowUp: z.object({
     kind: z.enum(["refusal", "counteroffer"]),
     theirReply: spokenLine,
@@ -174,6 +175,17 @@ export const PracticeFactSchema = FactSchema
   .refine((fact) => fact.category !== "negosiasi" || Boolean(fact.negotiationFollowUp), {
     path: ["negotiationFollowUp"],
     message: "Beri satu contoh penolakan atau tawaran balik, lalu satu jawaban yang cocok.",
+  })
+  .refine((fact) => {
+    if (fact.category !== "interview") return true;
+    const lines = fact.result.trim().split(/\r?\n/);
+    return fact.exampleFormat === "text" && fact.example.trim().length <= 220
+      && fact.interviewHints?.length && fact.howTo.length === 1 && lines.length <= 3
+      && lines.every((line) => line.trim().length > 0 && line.trim().length <= 140)
+      && !/\b(?:AI engineer|machine learning engineer|coding test|soal coding)\b/i.test(`${fact.title} ${fact.example} ${fact.result}`);
+  }, {
+    path: ["interviewHints"],
+    message: "Buat satu pertanyaan interview kerja umum dengan kisi-kisi singkat dan contoh jawaban pendek.",
   })
   .superRefine((fact, context) => {
     const issue = getPracticeContentIssue(fact);

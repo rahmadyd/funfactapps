@@ -590,10 +590,11 @@ export default function FactCard({
 
   const handleCopyFact = async () => {
     try {
+      const hints = fact.interviewHints ? `\n\nKisi-kisi jawaban\n${fact.interviewHints.map((hint) => `- ${hint}`).join("\n")}` : "";
       const followUpText = negotiationFollowUp
         ? `\n\n${followUpLabel}\nDia: ${negotiationFollowUp.theirReply}\nKamu bisa jawab: ${negotiationFollowUp.yourReply}`
         : "";
-      const shareText = `💡 ${fact.title}\n\n${fact.body}\n\nContoh:\n${fact.example}\n\n${fact.result}${followUpText}\n\nVia Fun Fact Acak`;
+      const shareText = `💡 ${fact.title}\n\n${fact.body}\n\nContoh:\n${fact.example}${hints}\n\n${fact.result}${followUpText}\n\nVia Fun Fact Acak`;
       await navigator.clipboard.writeText(shareText);
       setCopiedFact(true);
       setTimeout(() => setCopiedFact(false), 2000);
@@ -760,7 +761,7 @@ export default function FactCard({
       </h2>
 
       {/* Inti kartu */}
-      {!isEnglishPhrase && (
+      {!isEnglishPhrase && !isInterview && (
         <div className="mb-5 p-4 sm:p-5 bg-gradient-to-br from-amber-50/50 via-zinc-50 to-amber-50/20 dark:from-amber-950/20 dark:via-zinc-900 dark:to-amber-950/10 border border-amber-200/70 dark:border-amber-800/40 rounded-2xl shadow-xs">
           <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
             <span className="flex items-center justify-center w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-xs shadow-xs">💡</span>
@@ -871,6 +872,15 @@ export default function FactCard({
           </section>
         )}
       </div>
+
+      {isInterview && (
+        <section className="mb-5 rounded-xl border border-indigo-200/60 bg-indigo-50/50 px-4 py-3 dark:border-indigo-800/60 dark:bg-indigo-950/25 sm:px-5">
+          <h3 className="mb-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Kisi-kisi jawaban</h3>
+          <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+            {(fact.interviewHints ?? [fact.body]).map((hint, index) => <li key={index}>{formatInlineMarkdown(hint)}</li>)}
+          </ul>
+        </section>
+      )}
 
       {/* 3. Tebak & Lihat Hasilnya */}
       <div className="mb-5 border border-zinc-200/90 dark:border-zinc-700 rounded-xl overflow-hidden bg-white dark:bg-zinc-900">
